@@ -51,6 +51,14 @@ Each new quiz (or quiz set) gets its **own** Apps Script file, e.g. `Portfolio/q
 
 ---
 
+## Unit 4 Python lessons — per-lesson pattern
+
+Each new Unit 4 lesson (4.1 Thonny & REPL, 4.2 Variables & Types, …) ships as:
+- `Lesson_0N_<Name>.html` deck: objectives → content → (video slide) → activity slide → **Exit Ticket slide** (3–4 paper questions, one per objective, "Show Answers" button).
+- `Activity_0N_<Name>.html`: 🟢 Core (8AER stops here, ends in a check-off) / 🔵 Stretch / 🟣 Challenge, then questions.
+- `Review_4.N.html`: 5-minute warm-up for the day after the lesson, one question per slide with reveal. **Cumulative:** ~3 items from lesson N plus 1–2 highlights from each earlier lesson (new examples, not repeats). Add its card to the "Daily Warm-Up Reviews" section of the Unit 4 index.
+- Run every code answer through real Python before publishing.
+
 ## Git workflow
 
 - Single-developer repo: work directly on `main`. Don't create feature branches. The site deploys from `main`.

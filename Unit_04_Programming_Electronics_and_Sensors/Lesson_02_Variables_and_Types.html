@@ -279,6 +279,20 @@
         .type-card h3 { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; margin-bottom: 4px; }
         .type-card p { font-size: 1rem; margin-bottom: 8px; }
         @media (max-width: 900px) { .type-grid { grid-template-columns: 1fr 1fr; } }
+        /* Exit ticket */
+        .ticket-grid { display: grid; gap: 14px; max-width: 980px; margin: 18px auto 0; text-align: left; }
+        .ticket-q {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,255,0.25);
+            border-left: 5px solid #00d4ff; border-radius: 10px; padding: 12px 18px;
+        }
+        .ticket-q p { margin-bottom: 4px; color: #e0e6f0; font-size: 1.12rem; }
+        .ticket-q .qn { font-family: 'Orbitron', sans-serif; font-weight: 900; color: #ff9500; margin-right: 10px; }
+        .ticket-q .code-block { display: inline-block; margin: 6px 0 2px; padding: 8px 16px; font-size: 1rem; line-height: 1.5; }
+        .ticket-ans { display: none; color: #50fa7b; font-weight: 700; margin-top: 4px; font-size: 1.02rem; }
+        .ticket-ans code { color: #50fa7b; background: rgba(80,250,123,0.12); }
+        .ticket-grid.show-answers .ticket-ans { display: block; }
+        .ticket-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 900px) { .ticket-grid.cols-2 { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -571,9 +585,41 @@ Distance: 225 cm</span></div>
     </div>
 </div>
 
+<!-- ─────────────────────────────────────────── SLIDE 10: Exit Ticket -->
+<div class="slide">
+    <div class="slide-content" style="text-align:center;">
+        <h2>Exit Ticket</h2>
+        <p style="max-width:780px; margin:0 auto;">On paper: your name and an answer to each question. Hand it to Mr. B on your way out. No Thonny, no notes.</p>
+        <div class="ticket-grid cols-2" id="ticket">
+            <div class="ticket-q">
+                <p><span class="qn">1</span>What prints?</p>
+                <div class="code-block">speed <span class="op">=</span> <span class="num">20</span>
+speed <span class="op">=</span> speed <span class="op">+</span> <span class="num">10</span>
+<span class="fn">print</span>(speed <span class="op">*</span> <span class="num">2</span>)</div>
+                <div class="ticket-ans">✓ <code>60</code>. speed becomes 30, then 30 × 2.</div>
+            </div>
+            <div class="ticket-q">
+                <p><span class="qn">2</span>Name the type of each: <code>45</code> &nbsp; <code>45.0</code> &nbsp; <code>"45"</code> &nbsp; <code>True</code></p>
+                <div class="ticket-ans">✓ int, float, str, bool</div>
+            </div>
+            <div class="ticket-q">
+                <p><span class="qn">3</span>This crashes. Fix line 2 using <code>str()</code>.</p>
+                <div class="code-block">laps <span class="op">=</span> <span class="num">3</span>
+<span class="fn">print</span>(<span class="str">"Laps: "</span> <span class="op">+</span> laps)</div>
+                <div class="ticket-ans">✓ <code>print("Laps: " + str(laps))</code></div>
+            </div>
+            <div class="ticket-q">
+                <p><span class="qn">4</span>Why is <code>MAX_SPEED</code> written in all caps?</p>
+                <div class="ticket-ans">✓ It's a constant: set once at the top and never changed while the program runs.</div>
+            </div>
+        </div>
+        <button class="reveal-btn" style="margin-top:16px;" onclick="document.getElementById('ticket').classList.toggle('show-answers')">Show Answers →</button>
+    </div>
+</div>
+
 </div><!-- /presentation -->
 
-<div class="slide-number" id="slideNum">1 / 9</div>
+<div class="slide-number" id="slideNum">1 / 10</div>
 
 <div class="controls">
     <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>

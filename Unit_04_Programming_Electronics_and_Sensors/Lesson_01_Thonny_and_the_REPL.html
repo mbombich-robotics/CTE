@@ -270,6 +270,20 @@
             background: #000; box-shadow: 0 0 30px rgba(0,212,255,0.25);
         }
         .video-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+        /* Exit ticket */
+        .ticket-grid { display: grid; gap: 14px; max-width: 980px; margin: 18px auto 0; text-align: left; }
+        .ticket-q {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,255,0.25);
+            border-left: 5px solid #00d4ff; border-radius: 10px; padding: 12px 18px;
+        }
+        .ticket-q p { margin-bottom: 4px; color: #e0e6f0; font-size: 1.12rem; }
+        .ticket-q .qn { font-family: 'Orbitron', sans-serif; font-weight: 900; color: #ff9500; margin-right: 10px; }
+        .ticket-q .code-block { display: inline-block; margin: 6px 0 2px; padding: 8px 16px; font-size: 1rem; line-height: 1.5; }
+        .ticket-ans { display: none; color: #50fa7b; font-weight: 700; margin-top: 4px; font-size: 1.02rem; }
+        .ticket-ans code { color: #50fa7b; background: rgba(80,250,123,0.12); }
+        .ticket-grid.show-answers .ticket-ans { display: block; }
+        .ticket-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 900px) { .ticket-grid.cols-2 { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -555,9 +569,36 @@
     </div>
 </div>
 
+<!-- ─────────────────────────────────────────── SLIDE 10: Exit Ticket -->
+<div class="slide">
+    <div class="slide-content" style="text-align:center;">
+        <h2>Exit Ticket</h2>
+        <p style="max-width:780px; margin:0 auto;">On paper: your name and an answer to each question. Hand it to Mr. B on your way out. No Thonny, no notes.</p>
+        <div class="ticket-grid" id="ticket">
+            <div class="ticket-q">
+                <p><span class="qn">1</span>In the Shell, what does each line give?</p>
+                <div class="code-block"><span class="op">&gt;&gt;&gt; </span><span class="num">17</span> <span class="op">//</span> <span class="num">5</span>
+<span class="op">&gt;&gt;&gt; </span><span class="num">17</span> <span class="op">%</span> <span class="num">5</span></div>
+                <div class="ticket-ans">✓ <code>3</code> and <code>2</code>. 17 ÷ 5 = 3 remainder 2.</div>
+            </div>
+            <div class="ticket-q">
+                <p><span class="qn">2</span>You want to keep a 5-line program. Do you type it in the Shell or the Editor? Which keys save it and run it?</p>
+                <div class="ticket-ans">✓ The Editor. <code>Ctrl + S</code> saves, <code>F5</code> runs.</div>
+            </div>
+            <div class="ticket-q">
+                <p><span class="qn">3</span>This program crashes with <code>SyntaxError: '(' was never closed</code>. Which line is broken, and what's the fix?</p>
+                <div class="code-block"><span class="fn">print</span>(<span class="str">"Robot ready"</span>)
+<span class="fn">print</span>(<span class="str">"Speed:"</span>, <span class="num">30</span>, <span class="str">"cm/s"</span></div>
+                <div class="ticket-ans">✓ Line 2. Add the missing <code>)</code> at the end.</div>
+            </div>
+        </div>
+        <button class="reveal-btn" style="margin-top:16px;" onclick="document.getElementById('ticket').classList.toggle('show-answers')">Show Answers →</button>
+    </div>
+</div>
+
 </div><!-- /presentation -->
 
-<div class="slide-number" id="slideNum">1 / 9</div>
+<div class="slide-number" id="slideNum">1 / 10</div>
 
 <div class="controls">
     <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
