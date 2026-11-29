@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Activity 4.2 — Variables &amp; Types</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Mono:wght@400;700&family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #0a0e27;
+            color: #e0e6f0;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ── LAYOUT ── */
+        .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+        /* ── SIDEBAR NAV ── */
+        .sidebar {
+            position: sticky; top: 0; height: 100vh;
+            background: #0d1117;
+            border-right: 1px solid rgba(0,212,255,0.15);
+            overflow-y: auto; padding: 24px 0;
+            display: flex; flex-direction: column; gap: 0;
+        }
+        .sidebar-title {
+            font-family: 'Orbitron', sans-serif; font-size: 0.7rem;
+            font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+            color: #6272a4; padding: 0 20px 16px; border-bottom: 1px solid rgba(0,212,255,0.1);
+            margin-bottom: 8px;
+        }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 20px; text-decoration: none;
+            color: #6272a4; font-size: 0.88rem; font-weight: 500;
+            transition: color 0.15s, background 0.15s;
+            border-left: 3px solid transparent;
+        }
+        .nav-item:hover { color: #b8c5d6; background: rgba(0,212,255,0.04); }
+        .nav-item.active { color: #00d4ff; border-left-color: #00d4ff; background: rgba(0,212,255,0.07); }
+        .nav-num {
+            flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.3);
+            color: #00d4ff; font-family: 'Space Mono', monospace; font-size: 0.72rem;
+            font-weight: 700; display: flex; align-items: center; justify-content: center;
+        }
+        .nav-item.active .nav-num { background: #00d4ff; color: #0a0e27; }
+        .nav-divider { height: 1px; background: rgba(0,212,255,0.08); margin: 8px 20px; }
+        .sidebar-links { margin-top: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+        .sidebar-links a {
+            font-size: 0.8rem; color: #6272a4; text-decoration: none;
+            padding: 6px 10px; border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 6px; text-align: center; transition: color 0.15s, border-color 0.15s;
+        }
+        .sidebar-links a:hover { color: #00d4ff; border-color: rgba(0,212,255,0.4); }
+
+        /* ── MAIN CONTENT ── */
+        main { padding: 40px 48px 80px; max-width: 860px; }
+
+        .activity-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid rgba(0,212,255,0.15); }
+        .activity-header h1 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 700;
+            color: #00d4ff; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .header-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+        .meta-tag {
+            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 3px 10px; border-radius: 4px;
+        }
+        .meta-time { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.3); }
+        .meta-level { background: rgba(80,250,123,0.12); color: #50fa7b; border: 1px solid rgba(80,250,123,0.3); }
+
+        /* ── TIER KEY ── */
+        .tier-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+        .tier-key div { border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; color: #b8c5d6; }
+        .tier-key strong { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .key-core      { background: rgba(80,250,123,0.07); border: 1px solid rgba(80,250,123,0.35); }
+        .key-core strong { color: #50fa7b; }
+        .key-stretch   { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.35); }
+        .key-stretch strong { color: #00d4ff; }
+        .key-challenge { background: rgba(189,147,249,0.07); border: 1px solid rgba(189,147,249,0.35); }
+        .key-challenge strong { color: #bd93f9; }
+
+        /* ── SECTIONS ── */
+        section { margin-bottom: 56px; scroll-margin-top: 24px; }
+
+        .section-header {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+            padding-bottom: 12px; border-bottom: 2px solid rgba(0,212,255,0.2);
+        }
+        .section-num {
+            flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0e27; font-family: 'Orbitron', sans-serif; font-weight: 900;
+            font-size: 1rem; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 16px rgba(0,212,255,0.4);
+        }
+        .section-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700;
+            color: #00d4ff; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .section-time { font-size: 0.8rem; color: #6272a4; margin-left: auto; font-family: 'Space Mono', monospace; }
+
+        .tier-tag {
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle;
+        }
+        .tag-core      { background: rgba(80,250,123,0.12); color: #50fa7b; border: 1px solid rgba(80,250,123,0.35); }
+        .tag-stretch   { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.35); }
+        .tag-challenge { background: rgba(189,147,249,0.12); color: #bd93f9; border: 1px solid rgba(189,147,249,0.35); }
+
+        p { color: #b8c5d6; margin-bottom: 12px; }
+
+        /* ── STEPS ── */
+        .steps { display: flex; flex-direction: column; gap: 16px; margin: 16px 0; }
+        .step {
+            display: flex; gap: 16px; align-items: flex-start;
+            background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 10px; padding: 16px 18px;
+        }
+        .step-n {
+            flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+            background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.4);
+            color: #00d4ff; font-family: 'Space Mono', monospace; font-size: 0.82rem;
+            font-weight: 700; display: flex; align-items: center; justify-content: center;
+        }
+        .step-body { flex: 1; min-width: 0; }
+        .step-body > strong { display: block; color: #e0e6f0; font-size: 1rem; margin-bottom: 5px; }
+        .step-body p { font-size: 0.95rem; margin-bottom: 0; }
+
+        /* ── CODE BLOCKS ── */
+        .code-wrap { position: relative; margin: 14px 0; }
+        .code-label {
+            position: absolute; top: -10px; left: 14px; z-index: 1;
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 4px;
+            background: #0a0e27; color: #6272a4; border: 1px solid rgba(0,212,255,0.2);
+        }
+        pre {
+            background: #0d1117; border: 1.5px solid rgba(0,212,255,0.25); border-radius: 10px;
+            padding: 18px 20px; overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.75;
+            color: #e0e6f0; font-variant-ligatures: none;
+        }
+        .copy-btn {
+            position: absolute; top: 8px; right: 10px;
+            background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.25);
+            color: #6272a4; font-family: 'Space Mono', monospace; font-size: 0.7rem;
+            padding: 3px 8px; border-radius: 4px; cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .copy-btn:hover { color: #00d4ff; background: rgba(0,212,255,0.2); }
+        .copy-btn.copied { color: #50fa7b; border-color: rgba(80,250,123,0.4); }
+
+        .kw  { color: #ff79c6; }
+        .fn  { color: #8be9fd; }
+        .str { color: #f1fa8c; }
+        .num { color: #bd93f9; }
+        .cm  { color: #6272a4; font-style: italic; }
+        .op  { color: #b8c5d6; }
+        .out { color: #50fa7b; }
+        .err { color: #ff5555; }
+
+        /* ── CALLOUT BOXES ── */
+        .callout {
+            border-radius: 10px; padding: 16px 18px; margin: 16px 0;
+            display: flex; gap: 14px; align-items: flex-start;
+        }
+        .callout-icon { font-size: 1.3rem; flex-shrink: 0; line-height: 1.4; }
+        .callout-body p { margin-bottom: 0; font-size: 0.95rem; }
+        .callout-body > strong { display: block; margin-bottom: 4px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .callout-warn { background: rgba(255,149,0,0.08); border: 1px solid rgba(255,149,0,0.35); }
+        .callout-warn strong { color: #ff9500; }
+        .callout-info { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.25); }
+        .callout-info strong { color: #00d4ff; }
+
+        /* ── DONE-WHEN LINE ── */
+        .done-when {
+            background: rgba(80,250,123,0.06); border-left: 3px solid #50fa7b;
+            padding: 10px 14px; margin: 12px 0 0; border-radius: 0 8px 8px 0;
+            font-size: 0.92rem; color: #b8c5d6;
+        }
+        .done-when b { color: #50fa7b; white-space: nowrap; margin-right: 6px; }
+
+        /* ── CHECKPOINT ── */
+        .checkpoint {
+            background: linear-gradient(135deg, rgba(80,250,123,0.1), rgba(80,250,123,0.04));
+            border: 2px solid #50fa7b; border-radius: 10px; padding: 16px 20px;
+            margin: 24px 0; display: flex; gap: 14px; align-items: center;
+        }
+        .checkpoint-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .checkpoint-body strong { color: #50fa7b; display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+        .checkpoint-body p { color: #b8c5d6; font-size: 0.95rem; margin: 0; }
+
+        /* ── EXERCISES ── */
+        .challenge-set { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; }
+        .challenge { border-radius: 10px; padding: 16px 18px; }
+        .challenge.stretch   { background: rgba(0,212,255,0.05); border: 1.5px solid rgba(0,212,255,0.3); }
+        .challenge.challenge-x { background: rgba(189,147,249,0.05); border: 1.5px solid rgba(189,147,249,0.3); }
+        .challenge-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+        .challenge-num {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+            padding: 2px 7px; border-radius: 4px;
+        }
+        .stretch .challenge-num     { color: #00d4ff; background: rgba(0,212,255,0.12); }
+        .challenge-x .challenge-num { color: #bd93f9; background: rgba(189,147,249,0.12); }
+        .challenge-title { font-weight: 700; color: #e0e6f0; font-size: 1rem; }
+        .challenge p { font-size: 0.95rem; margin-bottom: 6px; }
+        .challenge p:last-child { margin-bottom: 0; }
+
+        /* Predict table */
+        .predict { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; }
+        .predict th {
+            text-align: left; padding: 8px 12px; color: #00d4ff; font-family: 'Space Mono', monospace;
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+            border-bottom: 1px solid rgba(0,212,255,0.3);
+        }
+        .predict td { padding: 8px 12px; border-bottom: 1px solid rgba(0,212,255,0.1); color: #b8c5d6; }
+        .predict td:first-child { font-family: 'JetBrains Mono', monospace; color: #e0e6f0; white-space: nowrap; }
+        .blank { display: inline-block; min-width: 90px; border-bottom: 1px dashed #6272a4; }
+
+        /* ── QUESTIONS ── */
+        .question-set { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+        .question {
+            background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 10px; padding: 16px 18px;
+        }
+        .question-num {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+            color: #00d4ff; margin-bottom: 6px; display: block;
+        }
+        .question p { font-size: 0.95rem; margin-bottom: 0; }
+
+        code {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+            color: #00d4ff; background: rgba(0,212,255,0.1);
+            padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+            font-variant-ligatures: none;
+        }
+
+        @media (max-width: 720px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 12px; }
+            .sidebar-title { display: none; }
+            .nav-item { padding: 6px 12px; border-left: none; border-bottom: 2px solid transparent; }
+            .nav-item.active { border-bottom-color: #00d4ff; border-left-color: transparent; }
+            .sidebar-links { display: none; }
+            main { padding: 24px 16px 60px; }
+            .tier-key { grid-template-columns: 1fr; }
+        }
+        .back-link {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #67e3ff;
+            text-decoration: none;
+            background: rgba(0,212,255,0.15);
+            border: 1px solid rgba(0,212,255,0.35);
+            padding: 5px 12px;
+            border-radius: 20px;
+            z-index: 100;
+            transition: background 0.2s;
+        }
+        .back-link:hover { background: rgba(0,212,255,0.3); }
+    </style>
+</head>
+<body>
+        <a href="index.html" class="back-link">← Unit 4</a>
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar">
+    <div class="sidebar-title">Activity 4.2</div>
+    <a href="#shell"     class="nav-item active"><span class="nav-num">1</span> Variables</a>
+    <a href="#types"     class="nav-item"><span class="nav-num">2</span> The Four Types</a>
+    <a href="#trip"      class="nav-item"><span class="nav-num">3</span> trip.py</a>
+    <a href="#errors"    class="nav-item"><span class="nav-num">4</span> Fix the Bugs</a>
+    <div class="nav-divider"></div>
+    <a href="#stretch"   class="nav-item"><span class="nav-num">S</span> Stretch</a>
+    <a href="#challenge" class="nav-item"><span class="nav-num">★</span> Challenge</a>
+    <a href="#questions" class="nav-item"><span class="nav-num">?</span> Questions</a>
+    <div class="sidebar-links">
+        <a href="Lesson_02_Variables_and_Types.html">← Lesson 4.2</a>
+    </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+    <div class="activity-header">
+        <h1>Activity 4.2 — Variables &amp; Types</h1>
+        <p style="color:#6272a4; margin-bottom:0;">Work at your own pace. Finish all the Core parts (1–4), show Mr. B, then keep going with Stretch and Challenge.</p>
+        <div class="header-meta">
+            <span class="meta-tag meta-time">~40 minutes</span>
+            <span class="meta-tag meta-level">Lesson 4.2</span>
+        </div>
+        <div class="tier-key">
+            <div class="key-core"><strong>🟢 Core</strong>Everyone does these.</div>
+            <div class="key-stretch"><strong>🔵 Stretch</strong>Same skills, less help.</div>
+            <div class="key-challenge"><strong>🟣 Challenge</strong>Figure it out yourself.</div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════ PART 1: VARIABLES IN THE SHELL -->
+    <section id="shell">
+        <div class="section-header">
+            <div class="section-num">1</div>
+            <div class="section-title">Variables in the Shell <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>Open Thonny and check that the bottom-right corner says <code>Local Python 3</code>. Click in the <strong style="color:#ff9500">Shell</strong> and type each line. The green lines show what Python should answer.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">Shell — one line at a time</div>
+<pre><span class="op">&gt;&gt;&gt; </span>speed <span class="op">=</span> <span class="num">30</span>
+<span class="op">&gt;&gt;&gt; </span>speed
+<span class="out">30</span>
+<span class="op">&gt;&gt;&gt; </span>seconds <span class="op">=</span> <span class="num">4</span>
+<span class="op">&gt;&gt;&gt; </span>speed <span class="op">*</span> seconds
+<span class="out">120</span>
+<span class="op">&gt;&gt;&gt; </span>speed <span class="op">=</span> <span class="num">45</span>
+<span class="op">&gt;&gt;&gt; </span>speed <span class="op">*</span> seconds
+<span class="out">180</span>
+<span class="op">&gt;&gt;&gt; </span>speed <span class="op">=</span> speed <span class="op">+</span> <span class="num">5</span>
+<span class="op">&gt;&gt;&gt; </span>speed
+<span class="out">50</span></pre>
+        </div>
+
+        <div class="callout callout-info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-body">
+                <strong>Nothing printed?</strong>
+                <p>That's normal. <code>speed = 30</code> just stores a value, so there's nothing to show. Type the name by itself to see what's inside.</p>
+            </div>
+        </div>
+
+        <p style="margin-top:20px;"><strong style="color:#e0e6f0;">Now use variables to answer these.</strong> Make the variables first, then do the math with the <em>names</em>, not the numbers.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">a</div>
+                <div class="step-body">
+                    <p>Make <code>lap = 250</code> (cm) and <code>speed = 25</code> (cm/s). How many seconds does one lap take?</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">b</div>
+                <div class="step-body">
+                    <p>Make <code>laps = 3</code>. How many cm is the whole race?</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">c</div>
+                <div class="step-body">
+                    <p>Type <code>lap = lap + 50</code>, then redo a. What changed, and why didn't you have to type 300?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> you've got answers to a, b and c. (Check: a is <code>10.0</code>.)</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 2: TYPES -->
+    <section id="types">
+        <div class="section-header">
+            <div class="section-num">2</div>
+            <div class="section-title">The Four Types <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~8 min</div>
+        </div>
+
+        <p>Type each line into the Shell and write down the type Python reports.</p>
+
+        <table class="predict">
+            <thead><tr><th>Type this</th><th>Python says</th></tr></thead>
+            <tbody>
+                <tr><td>type(30)</td><td><span class="blank"></span></td></tr>
+                <tr><td>type(42.5)</td><td><span class="blank"></span></td></tr>
+                <tr><td>type("Rover")</td><td><span class="blank"></span></td></tr>
+                <tr><td>type(True)</td><td><span class="blank"></span></td></tr>
+                <tr><td>type("30")</td><td><span class="blank"></span></td></tr>
+                <tr><td>type(10 / 2)</td><td><span class="blank"></span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout callout-warn">
+            <div class="callout-icon">⚠</div>
+            <div class="callout-body">
+                <strong>Capital T, capital F</strong>
+                <p><code>True</code> and <code>False</code> need a capital letter. Try <code>wall_ahead = true</code> and read the error.</p>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> all six rows are filled in, and you can say why <code>"30"</code> and <code>10 / 2</code> aren't <code>int</code>.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 3: TRIP.PY -->
+    <section id="trip">
+        <div class="section-header">
+            <div class="section-num">3</div>
+            <div class="section-title">Build trip.py <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Type this in the editor and save it as <code>trip.py</code></strong>
+                    <p>Save it in your <code>robot-python</code> folder, then run it with F5.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-wrap">
+            <div class="code-label">trip.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="cm"># trip.py — how far does the robot go?</span>
+SPEED <span class="op">=</span> <span class="num">30</span>       <span class="cm"># cm/s</span>
+seconds <span class="op">=</span> <span class="num">5</span>
+
+distance <span class="op">=</span> SPEED <span class="op">*</span> seconds
+<span class="fn">print</span>(<span class="str">"Speed:"</span>, SPEED, <span class="str">"cm/s"</span>)
+<span class="fn">print</span>(<span class="str">"Time:"</span>, seconds, <span class="str">"s"</span>)
+<span class="fn">print</span>(<span class="str">"Distance:"</span>, distance, <span class="str">"cm"</span>)</pre>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Change only the top two values</strong>
+                    <p>Set <code>SPEED = 45</code> and <code>seconds = 8</code>. Run it. Every line of output updates.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <div class="step-body">
+                    <strong>Add a top-speed constant</strong>
+                    <p>Add <code>MAX_SPEED = 100</code> under <code>SPEED</code>. At the bottom, print what percent of top speed the robot is using: <code>SPEED * 100 / MAX_SPEED</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> <code>trip.py</code> prints four lines. With <code>SPEED = 45</code> and <code>seconds = 8</code> you should see <code>Distance: 360 cm</code> and <code>45.0</code> percent.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 4: FIX THE BUGS -->
+    <section id="errors">
+        <div class="section-header">
+            <div class="section-num">4</div>
+            <div class="section-title">Fix the Bugs <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>Each program has <strong style="color:#ff9500">one bug</strong>. Copy it into a new file, run it, read the last line of the error, then fix it.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">Bug 1</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre>speed <span class="op">=</span> <span class="num">30</span>
+<span class="fn">print</span>(Speed <span class="op">*</span> <span class="num">2</span>)</pre>
+        </div>
+
+        <div class="code-wrap">
+            <div class="code-label">Bug 2</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre>2nd_speed <span class="op">=</span> <span class="num">40</span>
+<span class="fn">print</span>(2nd_speed)</pre>
+        </div>
+
+        <div class="code-wrap">
+            <div class="code-label">Bug 3</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre>distance <span class="op">=</span> <span class="num">120</span>
+<span class="fn">print</span>(<span class="str">"Distance: "</span> <span class="op">+</span> distance <span class="op">+</span> <span class="str">" cm"</span>)</pre>
+        </div>
+
+        <div class="callout callout-warn">
+            <div class="callout-icon">⚠</div>
+            <div class="callout-body">
+                <strong>Hint for Bug 3</strong>
+                <p>There are two ways to fix it. One uses commas. The other uses a function from today's lesson.</p>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> all three run with no error, and you can say what each error message meant.</div>
+
+        <div class="checkpoint">
+            <div class="checkpoint-icon">✋</div>
+            <div class="checkpoint-body">
+                <strong>Core check-off — show Mr. B</strong>
+                <p>Show your answers to 1a–c and your type table, run <code>trip.py</code>, and explain how you fixed each bug. Then move on to Stretch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ STRETCH -->
+    <section id="stretch">
+        <div class="section-header">
+            <div class="section-num">S</div>
+            <div class="section-title">Stretch <span class="tier-tag tag-stretch">Stretch</span></div>
+            <div class="section-time">finish Core first</div>
+        </div>
+
+        <div class="challenge-set">
+            <div class="challenge stretch">
+                <div class="challenge-header">
+                    <span class="challenge-num">S1</span>
+                    <span class="challenge-title">Predict the value and the type</span>
+                </div>
+                <p>Write your prediction first. Then check the value in the Shell, and check the type with <code>type()</code>.</p>
+                <table class="predict">
+                    <thead><tr><th>Line</th><th>Value</th><th>Type</th></tr></thead>
+                    <tbody>
+                        <tr><td>7.0</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                        <tr><td>7 / 7</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                        <tr><td>7 // 7</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                        <tr><td>int("7")</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                        <tr><td>str(7) + "7"</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                        <tr><td>int(9.99)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                        <tr><td>False</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="challenge stretch">
+                <div class="challenge-header">
+                    <span class="challenge-num">S2</span>
+                    <span class="challenge-title">Ask for the numbers</span>
+                </div>
+                <p><code>input()</code> shows a question in the Shell and waits for you to type an answer. Save this as <code>trip_ask.py</code> and run it:</p>
+                <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre>speed <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Speed in cm/s? "</span>)
+seconds <span class="op">=</span> <span class="fn">input</span>(<span class="str">"Seconds? "</span>)
+<span class="fn">print</span>(<span class="str">"Distance:"</span>, speed <span class="op">*</span> seconds, <span class="str">"cm"</span>)</pre>
+                </div>
+                <p>It crashes. Use <code>type(speed)</code> in the Shell after it runs to find out why, then fix it so it works with decimals like <code>12.5</code> too.</p>
+                <p style="color:#6272a4;">(The robot has no keyboard, so you won't use <code>input()</code> on it. It's handy for practice on the computer.)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ CHALLENGE -->
+    <section id="challenge">
+        <div class="section-header">
+            <div class="section-num">★</div>
+            <div class="section-title">Challenge <span class="tier-tag tag-challenge">Challenge</span></div>
+            <div class="section-time">finish Stretch first</div>
+        </div>
+
+        <div class="challenge-set">
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X1</span>
+                    <span class="challenge-title">Swap the wheels</span>
+                </div>
+                <p>Start with <code>left = 30</code> and <code>right = 45</code>. Swap them so <code>left</code> holds 45 and <code>right</code> holds 30, <strong>without typing 30 or 45 again</strong>. Why doesn't <code>left = right</code> then <code>right = left</code> work?</p>
+                <p>Bonus: Python can do the whole swap in one line. Find out how.</p>
+            </div>
+
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X2</span>
+                    <span class="challenge-title">How fast is 100 cm/s?</span>
+                </div>
+                <p>Write <code>convert.py</code> with a constant <code>CM_PER_MILE = 160934.4</code>. Convert the robot's top speed (100 cm/s) to miles per hour and round it to 2 decimals. Is the robot faster than you walking (about 3 mph)?</p>
+                <p>Bonus: add <code>CM_PER_INCH = 2.54</code> and print how many inches the robot covers in one second.</p>
+            </div>
+
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X3</span>
+                    <span class="challenge-title">round() is weird</span>
+                </div>
+                <p>Try <code>round(1.5)</code>, <code>round(2.5)</code>, <code>round(3.5)</code> and <code>round(4.5)</code>. Something doesn't match what you learned in math class. Find the pattern, then look up <em>why</em> Python does it. Also compare <code>int(-2.7)</code> with <code>round(-2.7)</code>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ QUESTIONS -->
+    <section id="questions">
+        <div class="section-header">
+            <div class="section-num">?</div>
+            <div class="section-title">Check Your Understanding</div>
+        </div>
+
+        <p>Answer from memory first, then check.</p>
+
+        <div class="question-set">
+            <div class="question">
+                <span class="question-num">Q1</span>
+                <p>What does <code>=</code> mean in Python? How is <code>x = x + 2</code> different from an equation in math class?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q2</span>
+                <p>Name the four types from today and give a robot example of each.</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q3</span>
+                <p>Why would you name something <code>MAX_SPEED</code> instead of <code>max_speed</code>?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q4</span>
+                <p><code>int(3.9)</code> gives 3 but <code>round(3.9)</code> gives 4. What does each one do?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q5</span>
+                <p>In <code>trip.py</code>, why is it better to write <code>SPEED * seconds</code> than <code>30 * 5</code>?</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+</div><!-- /layout -->
+
+<script>
+    function copyCode(btn) {
+        const pre = btn.closest('.code-wrap').querySelector('pre');
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+        });
+    }
+
+    // Highlight active nav item on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                navItems.forEach(n => n.classList.remove('active'));
+                const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+                if (active) active.classList.add('active');
+            }
+        });
+    }, { threshold: 0.3 });
+    sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
