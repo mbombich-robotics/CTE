@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Activity 4.4 — Loops &amp; Lists</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Mono:wght@400;700&family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #0a0e27;
+            color: #e0e6f0;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ── LAYOUT ── */
+        .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+        /* ── SIDEBAR NAV ── */
+        .sidebar {
+            position: sticky; top: 0; height: 100vh;
+            background: #0d1117;
+            border-right: 1px solid rgba(0,212,255,0.15);
+            overflow-y: auto; padding: 24px 0;
+            display: flex; flex-direction: column; gap: 0;
+        }
+        .sidebar-title {
+            font-family: 'Orbitron', sans-serif; font-size: 0.7rem;
+            font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+            color: #6272a4; padding: 0 20px 16px; border-bottom: 1px solid rgba(0,212,255,0.1);
+            margin-bottom: 8px;
+        }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 20px; text-decoration: none;
+            color: #6272a4; font-size: 0.88rem; font-weight: 500;
+            transition: color 0.15s, background 0.15s;
+            border-left: 3px solid transparent;
+        }
+        .nav-item:hover { color: #b8c5d6; background: rgba(0,212,255,0.04); }
+        .nav-item.active { color: #00d4ff; border-left-color: #00d4ff; background: rgba(0,212,255,0.07); }
+        .nav-num {
+            flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.3);
+            color: #00d4ff; font-family: 'Space Mono', monospace; font-size: 0.72rem;
+            font-weight: 700; display: flex; align-items: center; justify-content: center;
+        }
+        .nav-item.active .nav-num { background: #00d4ff; color: #0a0e27; }
+        .nav-divider { height: 1px; background: rgba(0,212,255,0.08); margin: 8px 20px; }
+        .sidebar-links { margin-top: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+        .sidebar-links a {
+            font-size: 0.8rem; color: #6272a4; text-decoration: none;
+            padding: 6px 10px; border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 6px; text-align: center; transition: color 0.15s, border-color 0.15s;
+        }
+        .sidebar-links a:hover { color: #00d4ff; border-color: rgba(0,212,255,0.4); }
+
+        /* ── MAIN CONTENT ── */
+        main { padding: 40px 48px 80px; max-width: 860px; }
+
+        .activity-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid rgba(0,212,255,0.15); }
+        .activity-header h1 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 700;
+            color: #00d4ff; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .header-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+        .meta-tag {
+            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 3px 10px; border-radius: 4px;
+        }
+        .meta-time { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.3); }
+        .meta-level { background: rgba(80,250,123,0.12); color: #50fa7b; border: 1px solid rgba(80,250,123,0.3); }
+
+        /* ── TIER KEY ── */
+        .tier-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+        .tier-key div { border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; color: #b8c5d6; }
+        .tier-key strong { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .key-core      { background: rgba(80,250,123,0.07); border: 1px solid rgba(80,250,123,0.35); }
+        .key-core strong { color: #50fa7b; }
+        .key-stretch   { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.35); }
+        .key-stretch strong { color: #00d4ff; }
+        .key-challenge { background: rgba(189,147,249,0.07); border: 1px solid rgba(189,147,249,0.35); }
+        .key-challenge strong { color: #bd93f9; }
+
+        /* ── SECTIONS ── */
+        section { margin-bottom: 56px; scroll-margin-top: 24px; }
+
+        .section-header {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+            padding-bottom: 12px; border-bottom: 2px solid rgba(0,212,255,0.2);
+        }
+        .section-num {
+            flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0e27; font-family: 'Orbitron', sans-serif; font-weight: 900;
+            font-size: 1rem; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 16px rgba(0,212,255,0.4);
+        }
+        .section-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700;
+            color: #00d4ff; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .section-time { font-size: 0.8rem; color: #6272a4; margin-left: auto; font-family: 'Space Mono', monospace; }
+
+        .tier-tag {
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle;
+        }
+        .tag-core      { background: rgba(80,250,123,0.12); color: #50fa7b; border: 1px solid rgba(80,250,123,0.35); }
+        .tag-stretch   { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.35); }
+        .tag-challenge { background: rgba(189,147,249,0.12); color: #bd93f9; border: 1px solid rgba(189,147,249,0.35); }
+
+        p { color: #b8c5d6; margin-bottom: 12px; }
+
+        /* ── STEPS ── */
+        .steps { display: flex; flex-direction: column; gap: 16px; margin: 16px 0; }
+        .step {
+            display: flex; gap: 16px; align-items: flex-start;
+            background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 10px; padding: 16px 18px;
+        }
+        .step-n {
+            flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+            background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.4);
+            color: #00d4ff; font-family: 'Space Mono', monospace; font-size: 0.82rem;
+            font-weight: 700; display: flex; align-items: center; justify-content: center;
+        }
+        .step-body { flex: 1; min-width: 0; }
+        .step-body > strong { display: block; color: #e0e6f0; font-size: 1rem; margin-bottom: 5px; }
+        .step-body p { font-size: 0.95rem; margin-bottom: 0; }
+
+        /* ── CODE BLOCKS ── */
+        .code-wrap { position: relative; margin: 14px 0; }
+        .code-label {
+            position: absolute; top: -10px; left: 14px; z-index: 1;
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 4px;
+            background: #0a0e27; color: #6272a4; border: 1px solid rgba(0,212,255,0.2);
+        }
+        pre {
+            background: #0d1117; border: 1.5px solid rgba(0,212,255,0.25); border-radius: 10px;
+            padding: 18px 20px; overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.75;
+            color: #e0e6f0; font-variant-ligatures: none;
+        }
+        .copy-btn {
+            position: absolute; top: 8px; right: 10px;
+            background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.25);
+            color: #6272a4; font-family: 'Space Mono', monospace; font-size: 0.7rem;
+            padding: 3px 8px; border-radius: 4px; cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .copy-btn:hover { color: #00d4ff; background: rgba(0,212,255,0.2); }
+        .copy-btn.copied { color: #50fa7b; border-color: rgba(80,250,123,0.4); }
+
+        .kw  { color: #ff79c6; }
+        .fn  { color: #8be9fd; }
+        .str { color: #f1fa8c; }
+        .num { color: #bd93f9; }
+        .cm  { color: #6272a4; font-style: italic; }
+        .op  { color: #b8c5d6; }
+        .out { color: #50fa7b; }
+        .err { color: #ff5555; }
+
+        /* ── CALLOUT BOXES ── */
+        .callout {
+            border-radius: 10px; padding: 16px 18px; margin: 16px 0;
+            display: flex; gap: 14px; align-items: flex-start;
+        }
+        .callout-icon { font-size: 1.3rem; flex-shrink: 0; line-height: 1.4; }
+        .callout-body p { margin-bottom: 0; font-size: 0.95rem; }
+        .callout-body > strong { display: block; margin-bottom: 4px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .callout-warn { background: rgba(255,149,0,0.08); border: 1px solid rgba(255,149,0,0.35); }
+        .callout-warn strong { color: #ff9500; }
+        .callout-info { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.25); }
+        .callout-info strong { color: #00d4ff; }
+
+        /* ── DONE-WHEN LINE ── */
+        .done-when {
+            background: rgba(80,250,123,0.06); border-left: 3px solid #50fa7b;
+            padding: 10px 14px; margin: 12px 0 0; border-radius: 0 8px 8px 0;
+            font-size: 0.92rem; color: #b8c5d6;
+        }
+        .done-when b { color: #50fa7b; white-space: nowrap; margin-right: 6px; }
+
+        /* ── CHECKPOINT ── */
+        .checkpoint {
+            background: linear-gradient(135deg, rgba(80,250,123,0.1), rgba(80,250,123,0.04));
+            border: 2px solid #50fa7b; border-radius: 10px; padding: 16px 20px;
+            margin: 24px 0; display: flex; gap: 14px; align-items: center;
+        }
+        .checkpoint-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .checkpoint-body strong { color: #50fa7b; display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+        .checkpoint-body p { color: #b8c5d6; font-size: 0.95rem; margin: 0; }
+
+        /* ── EXERCISES ── */
+        .challenge-set { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; }
+        .challenge { border-radius: 10px; padding: 16px 18px; }
+        .challenge.stretch   { background: rgba(0,212,255,0.05); border: 1.5px solid rgba(0,212,255,0.3); }
+        .challenge.challenge-x { background: rgba(189,147,249,0.05); border: 1.5px solid rgba(189,147,249,0.3); }
+        .challenge-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+        .challenge-num {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+            padding: 2px 7px; border-radius: 4px;
+        }
+        .stretch .challenge-num     { color: #00d4ff; background: rgba(0,212,255,0.12); }
+        .challenge-x .challenge-num { color: #bd93f9; background: rgba(189,147,249,0.12); }
+        .challenge-title { font-weight: 700; color: #e0e6f0; font-size: 1rem; }
+        .challenge p { font-size: 0.95rem; margin-bottom: 6px; }
+        .challenge p:last-child { margin-bottom: 0; }
+
+        /* Predict table */
+        .predict { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; }
+        .predict th {
+            text-align: left; padding: 8px 12px; color: #00d4ff; font-family: 'Space Mono', monospace;
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+            border-bottom: 1px solid rgba(0,212,255,0.3);
+        }
+        .predict td { padding: 8px 12px; border-bottom: 1px solid rgba(0,212,255,0.1); color: #b8c5d6; }
+        .predict td:first-child { font-family: 'JetBrains Mono', monospace; color: #e0e6f0; white-space: nowrap; font-variant-ligatures: none; }
+        .blank { display: inline-block; min-width: 90px; border-bottom: 1px dashed #6272a4; }
+
+        /* ── QUESTIONS ── */
+        .question-set { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+        .question {
+            background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 10px; padding: 16px 18px;
+        }
+        .question-num {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+            color: #00d4ff; margin-bottom: 6px; display: block;
+        }
+        .question p { font-size: 0.95rem; margin-bottom: 0; }
+
+        code {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+            color: #00d4ff; background: rgba(0,212,255,0.1);
+            padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+            font-variant-ligatures: none;
+        }
+
+        @media (max-width: 720px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 12px; }
+            .sidebar-title { display: none; }
+            .nav-item { padding: 6px 12px; border-left: none; border-bottom: 2px solid transparent; }
+            .nav-item.active { border-bottom-color: #00d4ff; border-left-color: transparent; }
+            .sidebar-links { display: none; }
+            main { padding: 24px 16px 60px; }
+            .tier-key { grid-template-columns: 1fr; }
+        }
+        .back-link {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #67e3ff;
+            text-decoration: none;
+            background: rgba(0,212,255,0.15);
+            border: 1px solid rgba(0,212,255,0.35);
+            padding: 5px 12px;
+            border-radius: 20px;
+            z-index: 100;
+            transition: background 0.2s;
+        }
+        .back-link:hover { background: rgba(0,212,255,0.3); }
+    </style>
+</head>
+<body>
+        <a href="index.html" class="back-link">← Unit 4</a>
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar">
+    <div class="sidebar-title">Activity 4.4</div>
+    <a href="#range"     class="nav-item active"><span class="nav-num">1</span> Predict range()</a>
+    <a href="#square"    class="nav-item"><span class="nav-num">2</span> Plan a Square</a>
+    <a href="#while"     class="nav-item"><span class="nav-num">3</span> Stop Before the Wall</a>
+    <a href="#lists"     class="nav-item"><span class="nav-num">4</span> Check the Readings</a>
+    <div class="nav-divider"></div>
+    <a href="#stretch"   class="nav-item"><span class="nav-num">S</span> Stretch</a>
+    <a href="#challenge" class="nav-item"><span class="nav-num">★</span> Challenge</a>
+    <a href="#questions" class="nav-item"><span class="nav-num">?</span> Questions</a>
+    <div class="sidebar-links">
+        <a href="Lesson_04_Loops_and_Lists.html">← Lesson 4.4</a>
+    </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+    <div class="activity-header">
+        <h1>Activity 4.4 — Loops &amp; Lists</h1>
+        <p style="color:#6272a4; margin-bottom:0;">Work at your own pace. Finish all the Core parts (1–4), show Mr. B, then keep going with Stretch and Challenge.</p>
+        <div class="header-meta">
+            <span class="meta-tag meta-time">~40 minutes</span>
+            <span class="meta-tag meta-level">Lesson 4.4</span>
+        </div>
+        <div class="tier-key">
+            <div class="key-core"><strong>🟢 Core</strong>Everyone does these.</div>
+            <div class="key-stretch"><strong>🔵 Stretch</strong>Same skills, less help.</div>
+            <div class="key-challenge"><strong>🟣 Challenge</strong>Figure it out yourself.</div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════ PART 1: RANGE -->
+    <section id="range">
+        <div class="section-header">
+            <div class="section-num">1</div>
+            <div class="section-title">Predict range() <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~8 min</div>
+        </div>
+
+        <p>Make a new file <code>count.py</code>. For each row, write your prediction first. Then put the loop in your file, run it, and write what really printed.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">count.py — change the range each time</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(i)</pre>
+        </div>
+
+        <table class="predict">
+            <thead><tr><th>Range</th><th>My prediction</th><th>Actual</th></tr></thead>
+            <tbody>
+                <tr><td>range(5)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>range(1, 6)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>range(3, 7)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>range(0, 101, 25)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>range(10, 0, -2)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">✎</div>
+                <div class="step-body">
+                    <p>Now write your own range that prints exactly <code>1</code> through <code>10</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> the table is full and your 1–10 loop prints 10 numbers. (Check: <code>range(0, 101, 25)</code> ends at 100.)</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 2: SQUARE -->
+    <section id="square">
+        <div class="section-header">
+            <div class="section-num">2</div>
+            <div class="section-title">Plan a Square <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>Soon your robot will drive a square. Before it moves, write the plan. Save this as <code>square.py</code> and run it.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">square.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="cm"># square.py — plan a square</span>
+SIDE <span class="op">=</span> <span class="num">50</span>        <span class="cm"># cm</span>
+total <span class="op">=</span> <span class="num">0</span>
+
+<span class="kw">for</span> side <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">5</span>):
+    <span class="fn">print</span>(<span class="str">"Side"</span>, side, <span class="str">": drive"</span>, SIDE, <span class="str">"cm, turn 90"</span>)
+    total <span class="op">=</span> total <span class="op">+</span> SIDE
+<span class="fn">print</span>(<span class="str">"Total:"</span>, total, <span class="str">"cm"</span>)</pre>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Run it</strong>
+                    <p>You should see 4 sides and <code>Total: 200 cm</code>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Indent the last line</strong>
+                    <p>Put 4 spaces in front of the <code>print("Total:"...)</code> line and run it again. What changed? Why? Then put it back.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <div class="step-body">
+                    <strong>Make it a triangle</strong>
+                    <p>A triangle has 3 sides and turns 120°. Change only what you need to.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> you can explain what indenting the last line did, and your triangle prints 3 sides with <code>Total: 150 cm</code>.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 3: WHILE -->
+    <section id="while">
+        <div class="section-header">
+            <div class="section-num">3</div>
+            <div class="section-title">Stop Before the Wall <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>The robot starts 120 cm from a wall and gets 25 cm closer each step. Save this as <code>approach.py</code>.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">approach.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre>dist <span class="op">=</span> <span class="num">120</span>
+
+<span class="kw">while</span> dist <span class="op">&gt;</span> <span class="num">20</span>:
+    <span class="fn">print</span>(dist)
+    dist <span class="op">=</span> dist <span class="op">-</span> <span class="num">25</span>
+<span class="fn">print</span>(<span class="str">"Stopped at"</span>, dist)</pre>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Predict, then run</strong>
+                    <p>Write down every number you think will print, then run it. How many times did the loop go around?</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Break it on purpose</strong>
+                    <p>Put a <code>#</code> in front of the <code>dist = dist - 25</code> line so Python skips it. Run it. When the Shell fills up, press the red <strong>Stop</strong> 🛑. Then remove the <code>#</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout callout-warn">
+            <div class="callout-icon">⚠</div>
+            <div class="callout-body">
+                <strong>Why it never stopped</strong>
+                <p>A <code>while</code> loop only ends when its question turns False. If nothing inside the loop changes <code>dist</code>, the answer never changes.</p>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> your prediction matches (Check: it ends with <code>Stopped at 20</code>), and you've stopped a never-ending loop with the Stop button.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 4: LISTS -->
+    <section id="lists">
+        <div class="section-header">
+            <div class="section-num">4</div>
+            <div class="section-title">Check the Readings <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>First, in the <strong style="color:#ff9500">Shell</strong>:</p>
+
+        <div class="code-wrap">
+            <div class="code-label">Shell</div>
+<pre><span class="op">&gt;&gt;&gt; </span>readings <span class="op">=</span> [<span class="num">42</span>, <span class="num">35</span>, <span class="num">18</span>, <span class="num">60</span>, <span class="num">12</span>]
+<span class="op">&gt;&gt;&gt; </span>readings[<span class="num">0</span>]
+<span class="op">&gt;&gt;&gt; </span>readings[<span class="num">4</span>]
+<span class="op">&gt;&gt;&gt; </span><span class="fn">len</span>(readings)
+<span class="op">&gt;&gt;&gt; </span>readings[<span class="num">5</span>]</pre>
+        </div>
+
+        <p>The last one crashes. Read the error. Why is there no <code>readings[5]</code>?</p>
+
+        <p style="margin-top:18px;">Now save this as <code>readings.py</code> and fill in the blank so it counts the close readings.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">readings.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre>readings <span class="op">=</span> [<span class="num">42</span>, <span class="num">35</span>, <span class="num">18</span>, <span class="num">60</span>, <span class="num">12</span>]
+close <span class="op">=</span> <span class="num">0</span>
+
+<span class="kw">for</span> d <span class="kw">in</span> readings:
+    <span class="kw">if</span> d <span class="op">&lt;</span> <span class="num">20</span>:
+        <span class="fn">print</span>(d, <span class="str">"TOO CLOSE"</span>)
+        close <span class="op">=</span> ______
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(d, <span class="str">"ok"</span>)
+<span class="fn">print</span>(<span class="str">"Too close:"</span>, close)</pre>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> it prints all five readings and ends with <code>Too close: 2</code>.</div>
+
+        <div class="checkpoint">
+            <div class="checkpoint-icon">✋</div>
+            <div class="checkpoint-body">
+                <strong>Core check-off — show Mr. B</strong>
+                <p>Show your range table, run your triangle and <code>readings.py</code>, and explain why the <code>while</code> loop never stopped. Then move on to Stretch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ STRETCH -->
+    <section id="stretch">
+        <div class="section-header">
+            <div class="section-num">S</div>
+            <div class="section-title">Stretch <span class="tier-tag tag-stretch">Stretch</span></div>
+            <div class="section-time">finish Core first</div>
+        </div>
+
+        <div class="challenge-set">
+            <div class="challenge stretch">
+                <div class="challenge-header">
+                    <span class="challenge-num">S1</span>
+                    <span class="challenge-title">The 4.1 table, in three lines</span>
+                </div>
+                <p>Remember <code>table.py</code> from Activity 4.1, where you typed a line for every second? Rewrite it with a loop: a robot at <code>SPEED = 30</code> cm/s, every second from 1 to 10. Your whole program should be about three lines.</p>
+                <p>Then change it to 45 cm/s. How many numbers did you change this time?</p>
+            </div>
+
+            <div class="challenge stretch">
+                <div class="challenge-header">
+                    <span class="challenge-num">S2</span>
+                    <span class="challenge-title">Average, but skip the -1s</span>
+                </div>
+                <p>Write <code>average.py</code> that finds the average of <code>readings = [42, 35, -1, 18, 60]</code>. A <code>-1</code> means "no reading," so it must not count. Keep two running totals: the sum and how many good readings.</p>
+                <p>Check: the average of the good readings is <code>38.75</code>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ CHALLENGE -->
+    <section id="challenge">
+        <div class="section-header">
+            <div class="section-num">★</div>
+            <div class="section-title">Challenge <span class="tier-tag tag-challenge">Challenge</span></div>
+            <div class="section-time">finish Stretch first</div>
+        </div>
+
+        <div class="challenge-set">
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X1</span>
+                    <span class="challenge-title">Closest thing, no min()</span>
+                </div>
+                <p>Find the smallest reading in <code>[42, 35, -1, 18, 60]</code> with a loop, <strong>without</strong> using <code>min()</code>, and ignoring <code>-1</code>. Hint: keep a variable for "smallest so far." What should it start at?</p>
+            </div>
+
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X2</span>
+                    <span class="challenge-title">Stop early with break</span>
+                </div>
+                <p>Look up Python's <code>break</code>. Write a loop that goes through <code>[42, 35, 18, 60, 12]</code> and prints the <strong>position</strong> of the first reading under 20, then stops looking. (It should say position 2, not 4.)</p>
+            </div>
+
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X3</span>
+                    <span class="challenge-title">Plan a spiral</span>
+                </div>
+                <p>A square spiral drives 10 cm, turns, 20 cm, turns, 30 cm… Print the plan for 8 sides using one loop, then print the total distance. Bonus: make it spiral <em>inward</em> instead.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ QUESTIONS -->
+    <section id="questions">
+        <div class="section-header">
+            <div class="section-num">?</div>
+            <div class="section-title">Check Your Understanding</div>
+        </div>
+
+        <p>Answer from memory first, then check.</p>
+
+        <div class="question-set">
+            <div class="question">
+                <span class="question-num">Q1</span>
+                <p>What numbers does <code>range(2, 6)</code> give? Why isn't 6 one of them?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q2</span>
+                <p>When would you use a <code>for</code> loop, and when would you use a <code>while</code> loop? Give a robot example of each.</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q3</span>
+                <p>What makes a <code>while</code> loop run forever? How do you stop it in Thonny?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q4</span>
+                <p>A list has 5 items. What's the position of the first one, and of the last one?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q5</span>
+                <p>Why does the robot's program use <code>Wait()</code> instead of <code>time.sleep()</code>?</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+</div><!-- /layout -->
+
+<script>
+    function copyCode(btn) {
+        const pre = btn.closest('.code-wrap').querySelector('pre');
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+        });
+    }
+
+    // Highlight active nav item on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                navItems.forEach(n => n.classList.remove('active'));
+                const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+                if (active) active.classList.add('active');
+            }
+        });
+    }, { threshold: 0.3 });
+    sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
