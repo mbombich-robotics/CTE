@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Activity 4.6 — Bench Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Mono:wght@400;700&family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #0a0e27;
+            color: #e0e6f0;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ── LAYOUT ── */
+        .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+        /* ── SIDEBAR NAV ── */
+        .sidebar {
+            position: sticky; top: 0; height: 100vh;
+            background: #0d1117;
+            border-right: 1px solid rgba(0,212,255,0.15);
+            overflow-y: auto; padding: 24px 0;
+            display: flex; flex-direction: column; gap: 0;
+        }
+        .sidebar-title {
+            font-family: 'Orbitron', sans-serif; font-size: 0.7rem;
+            font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+            color: #6272a4; padding: 0 20px 16px; border-bottom: 1px solid rgba(0,212,255,0.1);
+            margin-bottom: 8px;
+        }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 20px; text-decoration: none;
+            color: #6272a4; font-size: 0.88rem; font-weight: 500;
+            transition: color 0.15s, background 0.15s;
+            border-left: 3px solid transparent;
+        }
+        .nav-item:hover { color: #b8c5d6; background: rgba(0,212,255,0.04); }
+        .nav-item.active { color: #00d4ff; border-left-color: #00d4ff; background: rgba(0,212,255,0.07); }
+        .nav-num {
+            flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.3);
+            color: #00d4ff; font-family: 'Space Mono', monospace; font-size: 0.72rem;
+            font-weight: 700; display: flex; align-items: center; justify-content: center;
+        }
+        .nav-item.active .nav-num { background: #00d4ff; color: #0a0e27; }
+        .nav-divider { height: 1px; background: rgba(0,212,255,0.08); margin: 8px 20px; }
+        .sidebar-links { margin-top: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+        .sidebar-links a {
+            font-size: 0.8rem; color: #6272a4; text-decoration: none;
+            padding: 6px 10px; border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 6px; text-align: center; transition: color 0.15s, border-color 0.15s;
+        }
+        .sidebar-links a:hover { color: #00d4ff; border-color: rgba(0,212,255,0.4); }
+
+        /* ── MAIN CONTENT ── */
+        main { padding: 40px 48px 80px; max-width: 860px; }
+
+        .activity-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid rgba(0,212,255,0.15); }
+        .activity-header h1 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 700;
+            color: #00d4ff; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .header-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+        .meta-tag {
+            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 3px 10px; border-radius: 4px;
+        }
+        .meta-time { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.3); }
+        .meta-level { background: rgba(80,250,123,0.12); color: #50fa7b; border: 1px solid rgba(80,250,123,0.3); }
+
+        /* ── TIER KEY ── */
+        .tier-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+        .tier-key div { border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; color: #b8c5d6; }
+        .tier-key strong { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .key-core      { background: rgba(80,250,123,0.07); border: 1px solid rgba(80,250,123,0.35); }
+        .key-core strong { color: #50fa7b; }
+        .key-stretch   { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.35); }
+        .key-stretch strong { color: #00d4ff; }
+        .key-challenge { background: rgba(189,147,249,0.07); border: 1px solid rgba(189,147,249,0.35); }
+        .key-challenge strong { color: #bd93f9; }
+
+        /* ── SECTIONS ── */
+        section { margin-bottom: 56px; scroll-margin-top: 24px; }
+
+        .section-header {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+            padding-bottom: 12px; border-bottom: 2px solid rgba(0,212,255,0.2);
+        }
+        .section-num {
+            flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0e27; font-family: 'Orbitron', sans-serif; font-weight: 900;
+            font-size: 1rem; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 16px rgba(0,212,255,0.4);
+        }
+        .section-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700;
+            color: #00d4ff; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .section-time { font-size: 0.8rem; color: #6272a4; margin-left: auto; font-family: 'Space Mono', monospace; }
+
+        .tier-tag {
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle;
+        }
+        .tag-core      { background: rgba(80,250,123,0.12); color: #50fa7b; border: 1px solid rgba(80,250,123,0.35); }
+        .tag-stretch   { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.35); }
+        .tag-challenge { background: rgba(189,147,249,0.12); color: #bd93f9; border: 1px solid rgba(189,147,249,0.35); }
+
+        p { color: #b8c5d6; margin-bottom: 12px; }
+
+        /* ── STEPS ── */
+        .steps { display: flex; flex-direction: column; gap: 16px; margin: 16px 0; }
+        .step {
+            display: flex; gap: 16px; align-items: flex-start;
+            background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 10px; padding: 16px 18px;
+        }
+        .step-n {
+            flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+            background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.4);
+            color: #00d4ff; font-family: 'Space Mono', monospace; font-size: 0.82rem;
+            font-weight: 700; display: flex; align-items: center; justify-content: center;
+        }
+        .step-body { flex: 1; min-width: 0; }
+        .step-body > strong { display: block; color: #e0e6f0; font-size: 1rem; margin-bottom: 5px; }
+        .step-body p { font-size: 0.95rem; margin-bottom: 0; }
+
+        /* ── CODE BLOCKS ── */
+        .code-wrap { position: relative; margin: 14px 0; }
+        .code-label {
+            position: absolute; top: -10px; left: 14px; z-index: 1;
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 4px;
+            background: #0a0e27; color: #6272a4; border: 1px solid rgba(0,212,255,0.2);
+        }
+        pre {
+            background: #0d1117; border: 1.5px solid rgba(0,212,255,0.25); border-radius: 10px;
+            padding: 18px 20px; overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.75;
+            color: #e0e6f0; font-variant-ligatures: none;
+        }
+        .copy-btn {
+            position: absolute; top: 8px; right: 10px;
+            background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.25);
+            color: #6272a4; font-family: 'Space Mono', monospace; font-size: 0.7rem;
+            padding: 3px 8px; border-radius: 4px; cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .copy-btn:hover { color: #00d4ff; background: rgba(0,212,255,0.2); }
+        .copy-btn.copied { color: #50fa7b; border-color: rgba(80,250,123,0.4); }
+
+        .kw  { color: #ff79c6; }
+        .fn  { color: #8be9fd; }
+        .str { color: #f1fa8c; }
+        .num { color: #bd93f9; }
+        .cm  { color: #6272a4; font-style: italic; }
+        .op  { color: #b8c5d6; }
+        .out { color: #50fa7b; }
+        .err { color: #ff5555; }
+
+        /* ── CALLOUT BOXES ── */
+        .callout {
+            border-radius: 10px; padding: 16px 18px; margin: 16px 0;
+            display: flex; gap: 14px; align-items: flex-start;
+        }
+        .callout-icon { font-size: 1.3rem; flex-shrink: 0; line-height: 1.4; }
+        .callout-body p { margin-bottom: 0; font-size: 0.95rem; }
+        .callout-body > strong { display: block; margin-bottom: 4px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .callout-warn { background: rgba(255,149,0,0.08); border: 1px solid rgba(255,149,0,0.35); }
+        .callout-warn strong { color: #ff9500; }
+        .callout-info { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.25); }
+        .callout-info strong { color: #00d4ff; }
+
+        /* ── DONE-WHEN LINE ── */
+        .done-when {
+            background: rgba(80,250,123,0.06); border-left: 3px solid #50fa7b;
+            padding: 10px 14px; margin: 12px 0 0; border-radius: 0 8px 8px 0;
+            font-size: 0.92rem; color: #b8c5d6;
+        }
+        .done-when b { color: #50fa7b; white-space: nowrap; margin-right: 6px; }
+
+        /* ── CHECKPOINT ── */
+        .checkpoint {
+            background: linear-gradient(135deg, rgba(80,250,123,0.1), rgba(80,250,123,0.04));
+            border: 2px solid #50fa7b; border-radius: 10px; padding: 16px 20px;
+            margin: 24px 0; display: flex; gap: 14px; align-items: center;
+        }
+        .checkpoint-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .checkpoint-body strong { color: #50fa7b; display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+        .checkpoint-body p { color: #b8c5d6; font-size: 0.95rem; margin: 0; }
+
+        /* ── EXERCISES ── */
+        .challenge-set { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; }
+        .challenge { border-radius: 10px; padding: 16px 18px; }
+        .challenge.stretch   { background: rgba(0,212,255,0.05); border: 1.5px solid rgba(0,212,255,0.3); }
+        .challenge.challenge-x { background: rgba(189,147,249,0.05); border: 1.5px solid rgba(189,147,249,0.3); }
+        .challenge-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+        .challenge-num {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+            padding: 2px 7px; border-radius: 4px;
+        }
+        .stretch .challenge-num     { color: #00d4ff; background: rgba(0,212,255,0.12); }
+        .challenge-x .challenge-num { color: #bd93f9; background: rgba(189,147,249,0.12); }
+        .challenge-title { font-weight: 700; color: #e0e6f0; font-size: 1rem; }
+        .challenge p { font-size: 0.95rem; margin-bottom: 6px; }
+        .challenge p:last-child { margin-bottom: 0; }
+
+        /* Predict table */
+        .predict { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; }
+        .predict th {
+            text-align: left; padding: 8px 12px; color: #00d4ff; font-family: 'Space Mono', monospace;
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+            border-bottom: 1px solid rgba(0,212,255,0.3);
+        }
+        .predict td { padding: 8px 12px; border-bottom: 1px solid rgba(0,212,255,0.1); color: #b8c5d6; }
+        .predict td:first-child { font-family: 'JetBrains Mono', monospace; color: #e0e6f0; white-space: nowrap; font-variant-ligatures: none; }
+        .blank { display: inline-block; min-width: 90px; border-bottom: 1px dashed #6272a4; }
+
+        /* ── QUESTIONS ── */
+        .question-set { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+        .question {
+            background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 10px; padding: 16px 18px;
+        }
+        .question-num {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+            color: #00d4ff; margin-bottom: 6px; display: block;
+        }
+        .question p { font-size: 0.95rem; margin-bottom: 0; }
+
+        code {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+            color: #00d4ff; background: rgba(0,212,255,0.1);
+            padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+            font-variant-ligatures: none;
+        }
+
+        @media (max-width: 720px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 12px; }
+            .sidebar-title { display: none; }
+            .nav-item { padding: 6px 12px; border-left: none; border-bottom: 2px solid transparent; }
+            .nav-item.active { border-bottom-color: #00d4ff; border-left-color: transparent; }
+            .sidebar-links { display: none; }
+            main { padding: 24px 16px 60px; }
+            .tier-key { grid-template-columns: 1fr; }
+        }
+        .back-link {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #67e3ff;
+            text-decoration: none;
+            background: rgba(0,212,255,0.15);
+            border: 1px solid rgba(0,212,255,0.35);
+            padding: 5px 12px;
+            border-radius: 20px;
+            z-index: 100;
+            transition: background 0.2s;
+        }
+        .back-link:hover { background: rgba(0,212,255,0.3); }
+    </style>
+</head>
+<body>
+        <a href="index.html" class="back-link">← Unit 4</a>
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar">
+    <div class="sidebar-title">Activity 4.6</div>
+    <a href="#connect"   class="nav-item active"><span class="nav-num">1</span> Connect</a>
+    <a href="#sensors"   class="nav-item"><span class="nav-num">2</span> Sensor Check</a>
+    <a href="#motors"    class="nav-item"><span class="nav-num">3</span> Motor Check</a>
+    <a href="#mainpy"    class="nav-item"><span class="nav-num">4</span> First main.py</a>
+    <div class="nav-divider"></div>
+    <a href="#stretch"   class="nav-item"><span class="nav-num">S</span> Stretch</a>
+    <a href="#challenge" class="nav-item"><span class="nav-num">★</span> Challenge</a>
+    <a href="#questions" class="nav-item"><span class="nav-num">?</span> Questions</a>
+    <div class="sidebar-links">
+        <a href="Lesson_06_Meet_the_Robot.html">← Lesson 4.6</a>
+    </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+    <div class="activity-header">
+        <h1>Activity 4.6 — Bench Test</h1>
+        <p style="color:#6272a4; margin-bottom:0;">Work at your own pace. Finish all the Core parts (1–4), show Mr. B, then keep going with Stretch and Challenge.</p>
+        <div class="header-meta">
+            <span class="meta-tag meta-time">~40 minutes</span>
+            <span class="meta-tag meta-level">Lesson 4.6</span>
+        </div>
+        <div class="tier-key">
+            <div class="key-core"><strong>🟢 Core</strong>Everyone does these.</div>
+            <div class="key-stretch"><strong>🔵 Stretch</strong>Same skills, less help.</div>
+            <div class="key-challenge"><strong>🟣 Challenge</strong>Figure it out yourself.</div>
+        </div>
+    </div>
+
+    <div class="callout callout-warn">
+        <div class="callout-icon">⚠</div>
+        <div class="callout-body">
+            <strong>Robot on blocks the whole time</strong>
+            <p>Wheels in the air before you plug in. Keep hands, hair and cables away from the wheels. Thonny's red Stop button ends your program at any time.</p>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════ PART 1: CONNECT -->
+    <section id="connect">
+        <div class="section-header">
+            <div class="section-num">1</div>
+            <div class="section-title">Connect to the Pico <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~5 min</div>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Plug in</strong>
+                    <p>Robot on blocks, then connect the Pico to your laptop with the USB cable. The wheels might start moving: the Pico runs whatever <code>main.py</code> is already on it.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Switch Thonny to the Pico</strong>
+                    <p>Click the bottom-right corner of Thonny and choose <code>MicroPython (Raspberry Pi Pico)</code>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <div class="step-body">
+                    <strong>Click the red Stop button</strong>
+                    <p>This stops any program that's running and gives you a <code>&gt;&gt;&gt;</code> prompt in the Shell. Type <code>print("Hello from the Pico")</code>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">4</div>
+                <div class="step-body">
+                    <strong>Look at the Pico's files</strong>
+                    <p><strong>View → Files.</strong> Find the <code>lib</code> folder (the robot library: never edit it) and <code>main.py</code> (your program).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> the Pico answered your <code>print</code>, and you found <code>lib</code> and <code>main.py</code> in the Files view.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 2: SENSORS -->
+    <section id="sensors">
+        <div class="section-header">
+            <div class="section-num">2</div>
+            <div class="section-title">Sensor Check <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>In the Shell, wake the robot up:</p>
+
+        <div class="code-wrap">
+            <div class="code-label">Shell</div>
+<pre><span class="op">&gt;&gt;&gt; </span><span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="op">&gt;&gt;&gt; </span><span class="fn">RobotStart</span>()
+<span class="out">Robot ready (library ...)</span></pre>
+        </div>
+
+        <p>Now test each sensor. Hold your hand (or a notebook) in front of it at the distances below, and call the function each time. A ruler helps.</p>
+
+        <table class="predict">
+            <thead><tr><th>Function</th><th>Hand ~10 cm</th><th>Hand ~30 cm</th><th>Nothing there</th></tr></thead>
+            <tbody>
+                <tr><td>FwdDist()</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>LeftDist()</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>RightDist()</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout callout-info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-body">
+                <strong>Shortcut</strong>
+                <p>Press the <strong>up arrow</strong> in the Shell to bring back your last line, then Enter. Much faster than retyping.</p>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> all three sensors change when your hand moves. If one always says <code>-1</code>, tell Mr. B.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 3: MOTORS -->
+    <section id="motors">
+        <div class="section-header">
+            <div class="section-num">3</div>
+            <div class="section-title">Motor Check <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>Type each command in the Shell and watch the wheels. Each one should run for about a second and then stop by itself.</p>
+
+        <table class="predict">
+            <thead><tr><th>Command</th><th>Which wheel(s)?</th><th>Forward or back?</th></tr></thead>
+            <tbody>
+                <tr><td>LeftMtrSpd(20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>RightMtrSpd(20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>DriveSpd(20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>DriveSpd(-20, -20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>DriveSpd(-20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+            </tbody>
+        </table>
+
+        <p>Now read the wheels' <em>actual</em> speed. Type it all on <strong>one line</strong> so the robot doesn't time out between commands:</p>
+
+        <div class="code-wrap">
+            <div class="code-label">Shell — one line</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="fn">DriveSpd</span>(<span class="num">30</span>, <span class="num">30</span>); <span class="fn">Wait</span>(<span class="num">800</span>); <span class="fn">print</span>(<span class="fn">LeftMtrAct</span>(), <span class="fn">RightMtrAct</span>())</pre>
+        </div>
+
+        <p>Wait 2 seconds, then type <code>print(RobotStatus())</code>. Find the words <strong>SAFETY STOP</strong> at the end. What made it happen?</p>
+
+        <div class="done-when"><b>✓ Done when:</b> the table is full, both actual speeds are close to 30, and you can explain the SAFETY STOP.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 4: MAIN.PY -->
+    <section id="mainpy">
+        <div class="section-header">
+            <div class="section-num">4</div>
+            <div class="section-title">Your First main.py <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>Type this in the <strong style="color:#00d4ff">editor</strong>:</p>
+
+        <div class="code-wrap">
+            <div class="code-label">main.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="cm"># main.py — first run</span>
+<span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()
+
+<span class="fn">print</span>(<span class="str">"Hello from the robot!"</span>)
+<span class="fn">DriveSpd</span>(<span class="num">20</span>, <span class="num">20</span>)
+<span class="fn">Wait</span>(<span class="num">2000</span>)
+<span class="fn">Stop</span>()
+<span class="fn">print</span>(<span class="fn">RobotStatus</span>())</pre>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Save it on the robot</strong>
+                    <p><code>Ctrl + S</code> → choose <strong>Raspberry Pi Pico</strong> → name it <code>main.py</code> → yes, replace the old one.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Run it (F5)</strong>
+                    <p>Both wheels spin forward for 2 seconds, then stop, then the status line prints.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <div class="step-body">
+                    <strong>Practice the emergency stop</strong>
+                    <p>Change <code>Wait(2000)</code> to <code>Wait(10000)</code>. Save, run, and click the red <strong>Stop</strong> button while the wheels are turning. They should stop within about a second. Then change it back to 2000 and save.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> <code>main.py</code> is saved <strong>on the Pico</strong>, runs for 2 seconds, and you've stopped it early with the Stop button.</div>
+
+        <div class="checkpoint">
+            <div class="checkpoint-icon">✋</div>
+            <div class="checkpoint-body">
+                <strong>Core check-off — show Mr. B</strong>
+                <p>Show your sensor and motor tables, then run <code>main.py</code> from the Pico. Then move on to Stretch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ STRETCH -->
+    <section id="stretch">
+        <div class="section-header">
+            <div class="section-num">S</div>
+            <div class="section-title">Stretch <span class="tier-tag tag-stretch">Stretch</span></div>
+            <div class="section-time">finish Core first</div>
+        </div>
+
+        <div class="challenge-set">
+            <div class="challenge stretch">
+                <div class="challenge-header">
+                    <span class="challenge-num">S1</span>
+                    <span class="challenge-title">Sensor logger</span>
+                </div>
+                <p>Change <code>main.py</code> so it prints <code>FwdDist()</code> 20 times, a quarter second apart (<code>Wait(250)</code>). Run it and slowly move your hand toward the sensor and away. Use a <code>for</code> loop.</p>
+                <p>Bonus: print all three distances on each line.</p>
+            </div>
+
+            <div class="challenge stretch">
+                <div class="challenge-header">
+                    <span class="challenge-num">S2</span>
+                    <span class="challenge-title">Asked vs. actual</span>
+                </div>
+                <p>Loop through the speeds <code>[10, 20, 40, 60]</code>. For each one: set both wheels to that speed, <code>Wait(1500)</code>, then print the speed you asked for and both actual speeds. <code>Stop()</code> at the end. How close does the robot get?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ CHALLENGE -->
+    <section id="challenge">
+        <div class="section-header">
+            <div class="section-num">★</div>
+            <div class="section-title">Challenge <span class="tier-tag tag-challenge">Challenge</span></div>
+            <div class="section-time">finish Stretch first</div>
+        </div>
+
+        <div class="challenge-set">
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X1</span>
+                    <span class="challenge-title">Follow my hand</span>
+                </div>
+                <p>Write a <code>while True</code> loop that reads <code>FwdDist()</code> and controls the wheels: hand very close (under 15 cm) → back up slowly; hand 15–40 cm → forward slowly; nothing there or farther → stop. Don't forget the <code>-1</code> case and a <code>Wait(50)</code>. Stop it with the red button.</p>
+            </div>
+
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X2</span>
+                    <span class="challenge-title">Catch time.sleep() in the act</span>
+                </div>
+                <p>Add <code>import time</code>. Start the wheels, use <code>time.sleep(3)</code>, then <code>print(RobotStatus())</code>. How long did the wheels really turn? Swap in <code>Wait(3000)</code> and compare. Explain the difference in one sentence.</p>
+            </div>
+
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X3</span>
+                    <span class="challenge-title">Do the wheels match?</span>
+                </div>
+                <p>At <code>DriveSpd(30, 30)</code>, take 10 readings of each wheel's actual speed (100 ms apart) and print each wheel's average. Are they the same? What would a small difference do to a robot trying to drive straight?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ QUESTIONS -->
+    <section id="questions">
+        <div class="section-header">
+            <div class="section-num">?</div>
+            <div class="section-title">Check Your Understanding</div>
+        </div>
+
+        <p>Answer from memory first, then check.</p>
+
+        <div class="question-set">
+            <div class="question">
+                <span class="question-num">Q1</span>
+                <p>What do you click in Thonny to talk to the robot instead of the laptop?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q2</span>
+                <p>Which two lines go at the top of every robot program, and why does the order matter?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q3</span>
+                <p>A sensor returns <code>-1</code>. Give two different reasons that could happen.</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q4</span>
+                <p>Why do the wheels stop after about a second when you type <code>DriveSpd(20, 20)</code> in the Shell?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q5</span>
+                <p>Where must your program be saved, and with what name, so the robot runs it without a laptop?</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+</div><!-- /layout -->
+
+<script>
+    function copyCode(btn) {
+        const pre = btn.closest('.code-wrap').querySelector('pre');
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+        });
+    }
+
+    // Highlight active nav item on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                navItems.forEach(n => n.classList.remove('active'));
+                const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+                if (active) active.classList.add('active');
+            }
+        });
+    }, { threshold: 0.3 });
+    sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
