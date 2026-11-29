@@ -15,8 +15,8 @@ from datetime import date
 
 # Monday / Wednesday / Friday  (7-Period Day, 50-min classes)
 MWF_BELLS = [
-
-    ("08:22", "08:24"),   # 1st  — 8AER   MS bell 8:32 · 10-min lead for 8th graders
+    ("07:05", "07:06"),   # test
+    ("07:30", "07:32"),   # 1st Bell
     ("09:20", "09:22"),   # 2nd  — DBL
     ("10:15", "10:17"),   # 3rd  — PREP   (your planning period — no students)
     ("11:09", "11:11"),   # 4th  — DBL
@@ -28,8 +28,9 @@ MWF_BELLS = [
 
 # Tuesday / Thursday  (30-Min Tutorial Day, 43-min classes)
 TTH_BELLS = [
-    ("07:07", "07:08"),   # test
-    ("08:22", "08:24"),   # 1st  — 8AER   MS bell 8:32 · 10-min lead for 8th graders
+    ("07:05", "07:06"),   # test
+    ("07:30", "07:32"),   # 1st Bell
+    ("08:18", "08:20"),   # 1st  — 8AER   MS bell 8:32 · 10-min lead for 8th graders
     ("09:08", "09:10"),   # 2nd  — DBL
     ("09:56", "09:58"),   # 3rd  — PREP   (your planning period — no students)
     ("10:44", "10:46"),   # 4th  — DBL
@@ -46,6 +47,7 @@ TTH_BELLS = [
 # HS bells: 8:02 · 8:31 · 9:00 · 9:29 · 9:58 · 10:27 · 10:56
 # MS 8th-grade 1st hour ends 8:12 on half days → 10-min lead = ON at 8:02
 HALF_DAY_BELLS = [
+    ("07:30", "07:32"),   # 1st Bell
     ("08:02", "08:04"),   # 1st  — 8AER   MS half-day bell 8:12 · 10-min lead
     ("08:29", "08:31"),   # 2nd  — DBL
     ("08:58", "09:00"),   # 3rd  — PREP
@@ -77,6 +79,7 @@ SPECIAL_DAYS: dict[date, str] = {
     date(2026,  9,  8): "mwf",         # No Tutorial
     date(2026,  9, 30): "half_day",    # 1/2 day students (a.m.) / PLC
     date(2026,  10, 2): "assembly",    # 1/2 day students (a.m.) / PLC
+    date(2026,  11, 6): "assembly",    # Flex Friday
     date(2026, 11, 11): "half_day",    # 1/2 day students (a.m.) / PD
     date(2027,  1, 13): "half_day",    # 1/2 day students (a.m.) / PLC
     date(2027,  3, 10): "half_day",    # 1/2 day students (a.m.) / PD
