@@ -59,6 +59,12 @@ Each new Unit 4 lesson (4.1 Thonny & REPL, 4.2 Variables & Types, …) ships as:
 - `Review_4.N.html`: 5-minute warm-up for the day after the lesson, one question per slide with reveal. **Cumulative:** ~3 items from lesson N plus 1–2 highlights from each earlier lesson (new examples, not repeats). Add its card to the "Daily Warm-Up Reviews" section of the Unit 4 index.
 - Run every code answer through real Python before publishing.
 
+**Robot classroom setup** (for robot lessons 4.6+):
+- Students use **desktop computers**, never "laptop". In lesson text say "computer" (matches Thonny's "This computer").
+- Each robot is shared by a **group** of students in one period (not across periods).
+- Program file names include the **writer's name** (individual accountability). Each student writes their own version of the simpler programs (drive straight, drive a square).
+- Planned for later (not yet taught): store several programs on the Pico and make `main.py` a one-line launcher (`import <program>`).
+
 ## Git workflow
 
 - Single-developer repo: work directly on `main`. Don't create feature branches. The site deploys from `main`.
