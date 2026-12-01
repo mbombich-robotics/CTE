@@ -6,7 +6,7 @@
 // ============================================
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.9.81',
+    VERSION: 'v2.9.82',
 
     // Google OAuth Client ID (same as student portals)
     GOOGLE_CLIENT_ID: '1002661691088-8g0dskdehhmgc8jigbua15l3ih7td4ka.apps.googleusercontent.com',
@@ -24,7 +24,6 @@ const CONFIG = {
             apiUrl: 'https://script.google.com/macros/s/AKfycbxKkugJxRzBOUzSF52btnOa8PmE_B87Fi0vJSA8s-L179KWlA71jUgUhjdUMzNomRgE/exec',
             currentAppVersion: 'v2.14.78',
             hasTeams: false,
-            totalDeliverables: 10,
             totalPoints: 755,
             deliverablePoints: {
                 0: 20, 10: 10, 11: 28,
@@ -48,7 +47,6 @@ const CONFIG = {
             apiUrl: 'https://script.google.com/macros/s/AKfycbz9JkbfmqlgDdcpCBSIiEifnTu6HK1Q1-KJi0KYdB16u-UnLVZZdxeDPqeHQErrvE-y/exec',
             currentAppVersion: 'v2.14.78',
             hasTeams: false,
-            totalDeliverables: 10,   // TODO: trim when 8th grade pacing is finalized
             totalPoints: 755,        // TODO: update when pacing is finalized
             deliverablePoints: {
                 0: 20, 10: 10, 11: 24,
@@ -69,7 +67,6 @@ const CONFIG = {
             apiUrl: 'https://script.google.com/macros/s/AKfycbxdoDufO0qoot1SekT6O8l8pPCCQLcOY49vxnb0SnNqd4ebtrRYgOyb-LLmk0-Tj-BCfw/exec',
             currentAppVersion: 'v2.14.78',
             hasTeams: false,
-            totalDeliverables: 7,    // TODO: update when D&B Lab deliverables are defined
             totalPoints: 0,          // TODO: update when D&B Lab grading is defined
             deliverablePoints: {
                 0: 20, 10: 10, 11: 28,
@@ -432,7 +429,25 @@ function isDeliverableRequired(courseId, deliverableId) {
     return !(weekSettings[courseId]?.skipDeliverables || []).includes(deliverableId);
 }
 
-// Returns the deliverable record due in a given week for a course (or null)
+// Every required deliverable whose deadline has passed. Deadline = the due date in
+// schedule-data.json when there is one (active course only), otherwise Friday 3 PM
+// of the deliverable's week (only for weeks up to the current week). Drives both the
+// "done/due" count and the Behind badge, so the two always agree.
+function dueDeliverablesSoFar(courseId) {
+    const dueDates = courseId === state.activeCourse ? (state.deliverableDueDates || {}) : {};
+    const start = CONFIG.SEMESTER_START;   // parsed as UTC midnight; rebuild as a local date
+    const now = new Date();
+    return (TRACK_DELIVERABLES[courseId] || []).filter(d => {
+        if (!isDeliverableRequired(courseId, d.id)) return false;
+        if (dueDates[d.id]) return now > new Date(dueDates[d.id]);
+        if (d.week == null || d.week > state.currentWeek) return false;   // no week (e.g. D6.0) = not scheduled yet
+        const friday = new Date(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate() + (d.week - 1) * 7 + 4, 15, 0, 0);
+        return now > friday;
+    });
+}
+
+// Returns the first deliverable record due in a given week for a course (or null).
+// Still used by the all-classes overview; student status uses dueDeliverablesSoFar().
 function deliverableForWeek(courseId, week) {
     return (TRACK_DELIVERABLES[courseId] || []).find(d => d.week === week) ?? null;
 }
@@ -787,6 +802,7 @@ function processStudentData() {
     }
 
     const course = CONFIG.COURSES[state.activeCourse];
+    const dueList = dueDeliverablesSoFar(state.activeCourse);
 
     state.students = state.rawData.students.map(row => {
         const email = row[0];
@@ -883,26 +899,12 @@ function processStudentData() {
         // Previously this compared counts (expected vs total completed), which let a student
         // appear on-track if they had SOME completed items even if the specific past-due one
         // was missing. Now we check each expected deliverable by ID.
-        let deliverablesBehind = 0;
-        const missingTitles = [];   // sent with reminder emails so they match this count
-        for (let week = 1; week <= state.currentWeek; week++) {
-            const weekStart = new Date(CONFIG.SEMESTER_START);
-            weekStart.setDate(weekStart.getDate() + (week - 1) * 7);
-            const fridayDeadline = new Date(weekStart);
-            fridayDeadline.setDate(fridayDeadline.getDate() + 4);
-            fridayDeadline.setHours(15, 0, 0, 0);
-
-            if (new Date() > fridayDeadline) {
-                const dueDeliverable = deliverableForWeek(state.activeCourse, week);
-                if (dueDeliverable !== null
-                    && isDeliverableRequired(state.activeCourse, dueDeliverable.id)
-                    && !completedIdSet.has(dueDeliverable.id)) {
-                    deliverablesBehind++;
-                    missingTitles.push(dueDeliverable.label);
-                }
-            }
-        }
-        const totalBehind = deliverablesBehind;
+        // Every deliverable past its deadline is checked (not just the first one in its week).
+        const missing = dueList.filter(d => !completedIdSet.has(d.id));
+        const missingTitles = missing.map(d => d.label);   // sent with reminder emails so they match this count
+        const dueCount = dueList.length;
+        const dueDone = dueCount - missing.length;
+        const totalBehind = missing.length;
 
         let status = 'on-track';
         if (totalBehind >= 4) status = 'very-behind';
@@ -916,6 +918,8 @@ function processStudentData() {
             team,
             period,
             completedDeliverables,
+            dueCount,
+            dueDone,
             draftDeliverables,
             ungradedDeliverables,
             ungradedTotal: ungradedDeliverables,
@@ -1001,7 +1005,7 @@ function renderStudentTable(students) {
             <td>${formatPeriod(s.period)}</td>
             ${course.hasTeams ? `<td>${formatTeam(s.team)}</td>` : ''}
             <td>
-                ${s.completedDeliverables}/${course.totalDeliverables}
+                <span title="${s.dueDone} of ${s.dueCount} due so far · ${s.completedDeliverables} submitted in all">${s.dueDone}/${s.dueCount}</span>
                 ${s.draftDeliverables > 0 ? `<span style="color: var(--warning); font-size: 12px;"> (+${s.draftDeliverables} draft)</span>` : ''}
             </td>
             <td>${s.points}</td>
@@ -1873,7 +1877,7 @@ function exportCSV() {
         const row = [s.name, s.email, formatPeriod(s.period)];
         if (course.hasTeams) row.push(formatTeam(s.team));
         row.push(
-            `${s.completedDeliverables}/${course.totalDeliverables}`,
+            `${s.dueDone}/${s.dueCount}`,
             s.points,
             s.progress + '%',
             formatStatus(s.status)
