@@ -19,7 +19,7 @@
 // ============================================
 // CONFIGURATION
 // ============================================
-const BACKEND_VERSION = 'v2.14.93';
+const BACKEND_VERSION = 'v2.14.94';
 
 // Shared secret — must match CONFIG.TEACHER_TOKEN in teacher-portal.js
 const TEACHER_TOKEN = 'rp-portal-teach-2026';
@@ -853,11 +853,11 @@ function saveReflection(student, week, reflection) {
     student.email,
     student.name,
     week,
-    contributions,
+    sheetText_(contributions),
     reflection.evidenceLinks || '',
-    reflection.challenges || '',
-    reflection.solutions || '',
-    goals,
+    sheetText_(reflection.challenges || ''),
+    sheetText_(reflection.solutions || ''),
+    sheetText_(goals),
     reflection.submittedAt || new Date().toISOString(),
     20, // Points for weekly reflection
     rubricTotal // Self-assessment score (column K)
@@ -908,9 +908,9 @@ function saveDeliverable(student, id, deliverable) {
       student.name,
       id,
       titles[id] || `Deliverable ${id}`,
-      deliverable.content || '',
-      deliverable.links || '',
-      deliverable.selfAssessment || '',
+      sheetText_(deliverable.content || ''),
+      sheetText_(deliverable.links || ''),
+      sheetText_(deliverable.selfAssessment || ''),
       deliverable.status,
       deliverable.submittedAt || new Date().toISOString()
     ];
@@ -921,9 +921,9 @@ function saveDeliverable(student, id, deliverable) {
       student.name,
       id,
       titles[id] || `Deliverable ${id}`,
-      deliverable.content || '',
-      deliverable.links || '',
-      deliverable.selfAssessment || '',
+      sheetText_(deliverable.content || ''),
+      sheetText_(deliverable.links || ''),
+      sheetText_(deliverable.selfAssessment || ''),
       deliverable.status,
       deliverable.submittedAt || new Date().toISOString(),
       '' // Grade (teacher fills in)
@@ -934,11 +934,13 @@ function saveDeliverable(student, id, deliverable) {
   // CAD Quiz practicals are graded by Verify Work before submit, so record that
   // score as the grade. A grade already in the sheet (e.g. teacher override) wins.
   const existingGrade = rowIndex <= data.length ? data[rowIndex - 1][9] : '';
-  if (CAD_PRACTICAL_IDS.indexOf(Number(id)) !== -1 && deliverable.status === 'completed' &&
+  const isPracticalId = CAD_PRACTICAL_IDS.indexOf(Number(id)) !== -1;
+  if ((isPracticalId || SCORE_ON_SUBMIT_IDS.indexOf(Number(id)) !== -1) && deliverable.status === 'completed' &&
       (existingGrade === '' || existingGrade === null || existingGrade === undefined)) {
     const score = latestPracticalScore(student.email, id);
     if (score !== '') {
-      sheet.getRange(rowIndex, 10, 1, 3).setValues([[score, 'Verify Work screenshot check: ' + score + '/' + practicalMax(id), new Date().toISOString()]]);
+      const note = isPracticalId ? 'Verify Work screenshot check: ' : 'Verify Work check: ';
+      sheet.getRange(rowIndex, 10, 1, 3).setValues([[score, note + score + '/' + practicalMax(id), new Date().toISOString()]]);
     }
   }
 }
@@ -946,6 +948,20 @@ function saveDeliverable(student, id, deliverable) {
 // Screenshot-checked deliverables (Verify Work -> score recorded on submit):
 // CAD Quiz practicals 28 / 426 and DBL Fusion tutorials 427 (D2.6) / 428 (D2.7).
 const CAD_PRACTICAL_IDS = [28, 426, 427, 428];
+
+// Rubric-checked doc deliverables whose latest Verify Work score also becomes the
+// grade on submit (normal daily feedback limit, not the practical check limit).
+// DBL P2.0 LED Dimensions + Test Fit Log (480, out of 10).
+const SCORE_ON_SUBMIT_IDS = [480];
+
+/**
+ * Google Sheets treats text starting with = + - @ as a formula (D7.1's "=== ..."
+ * content showed up as #ERROR!). A leading apostrophe stores it as plain text;
+ * getValues() returns it without the apostrophe.
+ */
+function sheetText_(v) {
+  return (typeof v === 'string' && /^[=+\-@]/.test(v)) ? "'" + v : v;
+}
 
 /**
  * Teacher records a student's email-submitted deliverable.
@@ -3051,7 +3067,13 @@ function handleGetDocAIFeedback(data) {
         ' | score ' + practicalScore + '/' + practicalMax(deliverableId));
       return { success: true, grades: grades, checksUsed: practicalChecksUsed + 1, checkLimit: CAD_PRACTICAL_CHECK_LIMIT };
     } else {
-      logActivity('DOC_AI_FEEDBACK', email, 'D' + deliverableId + ' | use ' + (usedToday + 1) + '/' + DAILY_AI_FEEDBACK_LIMIT + ' today');
+      // Deliverables graded on submit also log the score, so saveDeliverable can record it.
+      var scoreNote = '';
+      if (SCORE_ON_SUBMIT_IDS.indexOf(deliverableId) !== -1) {
+        var fbScore = Object.keys(grades).reduce(function(sum, k) { return sum + (Number(grades[k].score) || 0); }, 0);
+        scoreNote = ' | score ' + fbScore + '/' + practicalMax(deliverableId);
+      }
+      logActivity('DOC_AI_FEEDBACK', email, 'D' + deliverableId + ' | use ' + (usedToday + 1) + '/' + DAILY_AI_FEEDBACK_LIMIT + ' today' + scoreNote);
     }
 
     return { success: true, grades: grades, usedToday: usedToday + 1, dailyLimit: DAILY_AI_FEEDBACK_LIMIT };
@@ -3092,8 +3114,9 @@ function countPracticalChecks(email, deliverableId) {
 }
 
 /**
- * Score from a student's most recent Verify Work check on a CAD Quiz practical,
- * read from the Log sheet so the grade never comes from the browser. '' if none.
+ * Score from a student's most recent scored Verify Work check (CAD Quiz practicals,
+ * plus SCORE_ON_SUBMIT_IDS like P2.0), read from the Log sheet so the grade never
+ * comes from the browser. Log rows without a score are skipped. '' if none.
  */
 function latestPracticalScore(email, deliverableId) {
   email = (email || '').toString().toLowerCase().trim();
@@ -3104,11 +3127,11 @@ function latestPracticalScore(email, deliverableId) {
   var values = sheet.getDataRange().getValues();
   for (var i = values.length - 1; i >= 1; i--) {
     var details = (values[i][3] || '').toString();
-    if (values[i][1] === 'DOC_AI_PRACTICAL' &&
+    if ((values[i][1] === 'DOC_AI_PRACTICAL' || values[i][1] === 'DOC_AI_FEEDBACK') &&
         (values[i][2] || '').toString().toLowerCase().trim() === email &&
         details.indexOf(prefix) === 0) {
       var m = details.match(/\| score (\d+)\//);
-      return m ? Number(m[1]) : '';
+      if (m) return Number(m[1]);
     }
   }
   return '';
