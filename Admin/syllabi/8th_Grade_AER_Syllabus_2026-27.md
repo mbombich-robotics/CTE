@@ -1,9 +1,10 @@
 # Applied Engineering & Robotics (8th Grade) — Syllabus
 
-**School Year:** 2026–2027  
+**Course Dates:** One semester (Semester 1 or Semester 2), 2026–27  
 **Instructor:** Matt Bombich  
 **Email:** mbombich@vicksburgschools.org  
 **Room:** 70  
+**School:** Vicksburg High School · 501 East Highway Street, Vicksburg, MI 49097 · (269) 321-1100  
 **Office Hours:** Monday–Thursday, 2:45–3:15 pm  
 **Prerequisites:** None — curiosity required.
 
@@ -75,6 +76,12 @@ All materials and tools are provided. You do not need to purchase anything.
 *Exact pacing is posted on the [Class Hub](https://mbombich-robotics.github.io/CTE/hub.html). Weeks are approximate.*
 
 *\* Unit 5 (AI & Machine Learning) is not included in the 8th grade course. The one-semester format requires a condensed scope; Unit 5 is covered in the full-year high school course.*
+
+---
+
+## Safety Training
+
+Every student completes shop safety training before the build phase: PPE, 5S, lockout/tagout, safety data sheets, and hands-on certification on the drill press, 3D printers, and hand tools. You must pass the safety tests before you use a machine.
 
 ---
 

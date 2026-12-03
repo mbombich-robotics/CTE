@@ -1,9 +1,10 @@
 # Applied Engineering & Robotics — Syllabus
 
-**School Year:** 2026–2027  
+**Course Dates:** Full year (Semesters 1–2), 2026–27  
 **Instructor:** Matt Bombich  
 **Email:** mbombich@vicksburgschools.org  
 **Room:** 70  
+**School:** Vicksburg High School · 501 East Highway Street, Vicksburg, MI 49097 · (269) 321-1100  
 **Office Hours:** Monday–Thursday, 2:45–3:15 pm  
 **Prerequisites:** None — basic math and science helpful.
 
@@ -16,7 +17,15 @@ Applied Engineering & Robotics is a full-year, project-based course where you de
 Work follows the Engineering Design Process: you do not just assemble kits. You model every component in CAD, iterate based on testing and measurements, write code that controls motors and sensors, and document your decisions in a digital portfolio. By the end of the year you will have a portfolio of engineering work you can use in future courses, job applications, and college admissions.
 
 **Academic Credits:** 4th year related math / 3rd year science  
-**College Credit:** Pending KVCC articulation agreement
+**College Credit:** Pending KVCC articulation agreement (see Postsecondary Connections)
+
+---
+
+## Postsecondary Connections
+
+**College Credit:** Many colleges in Michigan now provide credit for students who complete CTE programs. The Michigan Department of Education website lists which colleges offer credit and how to request it. Articulation requirements vary among institutions. More information: [Michigan Statewide Postsecondary Credit Agreements](https://www.michigan.gov/mde/resources/career-development-resources/articulation-agreements).
+
+**Available Postsecondary Credentials:** _[TO DO: list the state-approved credential(s) students can earn in this program]_
 
 ---
 
@@ -87,6 +96,12 @@ Students returning for a second year work at Level 2 (B-track) or Level 3 (A-tra
 ### Student Leadership
 
 FIRST Robotics is available to students at all levels as an opportunity to apply engineering skills in a competitive team environment and develop teamwork, time management, and professional communication. The Capstone Project includes a formal presentation of your engineering work to a real audience.
+
+---
+
+## Safety Training
+
+Every student completes shop safety training before the build phase: PPE, 5S, lockout/tagout, safety data sheets, and hands-on certification on the drill press, CNC, and other shop tools. You must pass the safety tests before you use a machine.
 
 ---
 

@@ -1,12 +1,12 @@
 # Design and Build Lab — Syllabus
 
-**School Year:** 2026–2027  
+**Course Dates:** Full year (Semesters 1–2), 2026–27  
 **Instructor:** Matt Bombich  
 **Email:** mbombich@vicksburgschools.org  
 **Room:** 70  
+**School:** Vicksburg High School · 501 East Highway Street, Vicksburg, MI 49097 · (269) 321-1100  
 **Office Hours:** Monday–Thursday, 2:45–3:15 pm  
 **Prerequisites:** None — open to all students.  
-**College Credit:** Pending KVCC articulation agreement
 
 ---
 
@@ -15,6 +15,17 @@
 Design and Build Lab is a full-year, project-based course where you use professional design and fabrication tools to make real things. Projects range from precision CAD-modeled parts to laser-cut signs, silicone molds, and student-designed automated systems. You will use the Engineering Design Process, Autodesk Fusion CAD software, 3D printers, CNC machines, a laser cutter, and basic electronics — guided by a portfolio that tracks your work all year.
 
 Every project is designed to build a specific set of skills, and skills compound across the year. By the end, you will have a portfolio of finished work that demonstrates what you can design, make, and solve.
+
+**Academic Credits:** 4th year related math / 3rd year science  
+**College Credit:** Pending KVCC articulation agreement (see Postsecondary Connections)
+
+---
+
+## Postsecondary Connections
+
+**College Credit:** Many colleges in Michigan now provide credit for students who complete CTE programs. The Michigan Department of Education website lists which colleges offer credit and how to request it. Articulation requirements vary among institutions. More information: [Michigan Statewide Postsecondary Credit Agreements](https://www.michigan.gov/mde/resources/career-development-resources/articulation-agreements).
+
+**Available Postsecondary Credentials:** _[TO DO: list the state-approved credential(s) students can earn in this program]_
 
 ---
 
@@ -39,7 +50,7 @@ All materials are provided for class projects. Personal project materials may re
 |----------|-------|
 | **Software** | Autodesk Fusion (CAD), Google Workspace |
 | **Fabrication** | Bambu and Creality 3D printers (PLA, PETG), CNC router, laser cutter/engraver, plasma CNC, drill press, hand tools, calipers |
-| **Electronics** | Soldering irons, LEDs, resistors, power supplies, Arduino (P5 only) |
+| **Electronics** | Breadboards, soldering irons, LEDs and addressable LED strips, resistors, switches, motors, power supplies |
 | **Materials** | Acrylic, MDF, polycarbonate, silicone casting compound, misc. hardware |
 | **Safety** | Safety glasses, gloves, hearing protection (provided) |
 | **Resources** | Class portfolio site, class hub |
@@ -69,20 +80,30 @@ All materials are provided for class projects. Personal project materials may re
 
 Projects are completed roughly in sequence. Earlier projects build skills used in later ones.
 
-| Project | Title | Core Skills |
+| Project / Unit | Title | Core Skills |
 |---------|-------|-------------|
-| P1 | Fidget Spinner | CAD modeling, 3D printing, iterative fit/finish, individual |
-| P2 | LED Sign / Wall Art | CNC/plasma cutting, basic circuits, soldering, team project |
-| P3 | Acrylic Ornament | Laser cutting/engraving, CNC, finishing, intro circuits, individual |
-| P4 | Silicone Molds | CAD mold design, 3D printing, casting and demolding, individual |
-| P5 | Automated Plant Watering | Arduino, sensors, relay control, enclosure design, team project |
-| P6 | Capstone | Student-driven; all skills; team project |
+| P1 | Fidget Spinner & Doorstop Challenge | CAD modeling, 3D printing, caliper measurement, iterative fit, wedge physics |
+| Unit 3 | Shop Safety | PPE, 5S, LOTO, SDS, tool certification |
+| Unit 7 | Electrical Systems | Ohm's law, breadboards, LED circuits, components |
+| — | Fusion 360 Modeling | Tutorial models, reverse engineering an LED light |
+| P2 | Christmas Ornament & Gift | Fusion 360, 3D printing, LED integration, laser engraving, individual |
+| P3 | LED Sign & Wall Art | CNC router/plasma cutting, addressable LED lighting |
+| P4 | Silicone Mold Making | CAD mold design, 3D printing, casting and demolding, individual |
+| Unit 8 | Mechanisms | Linkages, gears, troubleshooting a mechanism |
+| P5 | Useless Box | Mechanism design, switch and motor circuit, enclosure CAD, laser engraving, individual |
+| P6 | Capstone | Student-driven; all skills; formal presentation |
 
 *Pacing for each project is posted on the [Class Hub](https://mbombich-robotics.github.io/CTE/hub.html).*
 
 ### Student Leadership
 
 FIRST Robotics is available to students at all levels as an opportunity to apply engineering skills in a competitive team environment and develop teamwork, time management, and professional communication. The Capstone Project includes a formal presentation of your engineering work to a real audience.
+
+---
+
+## Safety Training
+
+Every student completes shop safety training before the build phase: PPE, 5S, lockout/tagout, safety data sheets, and hands-on certification on the drill press, CNC router, plasma CNC, laser cutter, and other shop tools. You must pass the safety tests before you use a machine.
 
 ---
 
