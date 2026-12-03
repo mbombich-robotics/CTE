@@ -6,7 +6,7 @@
 // ============================================
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.9.82',
+    VERSION: 'v2.9.83',
 
     // Google OAuth Client ID (same as student portals)
     GOOGLE_CLIENT_ID: '1002661691088-8g0dskdehhmgc8jigbua15l3ih7td4ka.apps.googleusercontent.com',
@@ -735,7 +735,7 @@ async function loadCourseData() {
     `;
 
     const controller = new AbortController();
-    const fetchTimeout = setTimeout(() => controller.abort(), 35000); // 35-second hard timeout
+    const fetchTimeout = setTimeout(() => controller.abort(), 60000); // 60-second hard timeout
 
     try {
         const [response, scheduleResponse] = await Promise.all([
@@ -759,7 +759,7 @@ async function loadCourseData() {
             <tr>
                 <td colspan="8" class="empty-state">
                     <i class="fas fa-exclamation-triangle"></i>
-                    <p>${isTimeout ? 'Request timed out (>35s). The backend may be overloaded — try again in a moment.' : 'Failed to load data. Please try again.'}</p>
+                    <p>${isTimeout ? 'Request timed out (>60s). The backend may be overloaded — try again in a moment.' : 'Failed to load data. Please try again.'}</p>
                 </td>
             </tr>
         `;

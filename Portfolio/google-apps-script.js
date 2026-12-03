@@ -19,7 +19,7 @@
 // ============================================
 // CONFIGURATION
 // ============================================
-const BACKEND_VERSION = 'v2.14.94';
+const BACKEND_VERSION = 'v2.14.95';
 
 // Shared secret — must match CONFIG.TEACHER_TOKEN in teacher-portal.js
 const TEACHER_TOKEN = 'rp-portal-teach-2026';
@@ -900,6 +900,9 @@ function saveDeliverable(student, id, deliverable) {
       break;
     }
   }
+  // Was it already submitted before this sync? Used below so the Verify Work score
+  // lookup (a Log sheet scan) runs once at submit, not on every later sync.
+  const wasCompleted = rowIndex > 0 && data[rowIndex - 1][7] === 'completed';
 
   if (rowIndex > 0) {
     // Update content columns (A-I) but PRESERVE grade, feedback, and graded-at columns
@@ -935,7 +938,7 @@ function saveDeliverable(student, id, deliverable) {
   // score as the grade. A grade already in the sheet (e.g. teacher override) wins.
   const existingGrade = rowIndex <= data.length ? data[rowIndex - 1][9] : '';
   const isPracticalId = CAD_PRACTICAL_IDS.indexOf(Number(id)) !== -1;
-  if ((isPracticalId || SCORE_ON_SUBMIT_IDS.indexOf(Number(id)) !== -1) && deliverable.status === 'completed' &&
+  if ((isPracticalId || SCORE_ON_SUBMIT_IDS.indexOf(Number(id)) !== -1) && deliverable.status === 'completed' && !wasCompleted &&
       (existingGrade === '' || existingGrade === null || existingGrade === undefined)) {
     const score = latestPracticalScore(student.email, id);
     if (score !== '') {
@@ -3124,11 +3127,14 @@ function latestPracticalScore(email, deliverableId) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAMES.LOG);
   if (!sheet) return '';
   var prefix = 'D' + deliverableId + ' |';
-  var values = sheet.getDataRange().getValues();
-  for (var i = values.length - 1; i >= 1; i--) {
-    var details = (values[i][3] || '').toString();
-    if ((values[i][1] === 'DOC_AI_PRACTICAL' || values[i][1] === 'DOC_AI_FEEDBACK') &&
-        (values[i][2] || '').toString().toLowerCase().trim() === email &&
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) return '';
+  // Read only Type, Email, Details (columns B-D); the Log sheet grows with every sync.
+  var values = sheet.getRange(2, 2, lastRow - 1, 3).getValues();
+  for (var i = values.length - 1; i >= 0; i--) {
+    var details = (values[i][2] || '').toString();
+    if ((values[i][0] === 'DOC_AI_PRACTICAL' || values[i][0] === 'DOC_AI_FEEDBACK') &&
+        (values[i][1] || '').toString().toLowerCase().trim() === email &&
         details.indexOf(prefix) === 0) {
       var m = details.match(/\| score (\d+)\//);
       if (m) return Number(m[1]);
