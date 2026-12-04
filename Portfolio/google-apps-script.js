@@ -19,7 +19,7 @@
 // ============================================
 // CONFIGURATION
 // ============================================
-const BACKEND_VERSION = 'v2.14.95';
+const BACKEND_VERSION = 'v2.14.96';
 
 // Shared secret — must match CONFIG.TEACHER_TOKEN in teacher-portal.js
 const TEACHER_TOKEN = 'rp-portal-teach-2026';
@@ -2934,13 +2934,13 @@ function handleCreateDeliverableDoc(data) {
   var deliverableTitle = data.deliverableTitle || '';
 
   // Some deliverables reuse another deliverable's template
-  // (DBL D2.2 reuses the Design Brief; DBL D2.7 reuses the D2.6 screenshot doc, DELIVERABLE_DOC_TEMPLATE_427)
-  var TEMPLATE_ALIASES = { 422: 11, 428: 427 };
+  // (DBL D2.2 reuses the Design Brief; DBL D2.7 and P2.2 reuse the D2.6 screenshot doc, DELIVERABLE_DOC_TEMPLATE_427)
+  var TEMPLATE_ALIASES = { 422: 11, 428: 427, 483: 427 };
   var templateLookupId = TEMPLATE_ALIASES[deliverableId] || deliverableId;
 
   // Look up template: specific key first, then shared component fallback.
-  // CAD Quiz practicals (28, 426), DBL D2.6 / D2.7 (427, 428), P2.0 (480) and P2.1 (482) never fall back to Component.
-  var NO_COMPONENT_FALLBACK = [28, 426, 427, 428, 480, 482];
+  // CAD Quiz practicals (28, 426), DBL D2.6 / D2.7 (427, 428), P2.0 (480), P2.1 (482) and P2.2 (483) never fall back to Component.
+  var NO_COMPONENT_FALLBACK = [28, 426, 427, 428, 480, 482, 483];
   var props      = PropertiesService.getScriptProperties();
   var templateId = props.getProperty('DELIVERABLE_DOC_TEMPLATE_' + templateLookupId)
                 || (NO_COMPONENT_FALLBACK.indexOf(deliverableId) === -1

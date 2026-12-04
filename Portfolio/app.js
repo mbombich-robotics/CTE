@@ -14,7 +14,7 @@ const URL_TRACK = _rawTrack;
 
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.14.91',
+    VERSION: 'v2.14.92',
 
     // Backend URL - swapped at login via setBackendForCourse(); default is HS AE&R
     SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbyDV5If2s_zHp2louBI8pE2J3rnC46q7OXEUWkGKCVgLP05iWjNN0x-4UKGzuBBGRLw/exec',
@@ -1037,7 +1037,8 @@ const DELIVERABLES = [
         points: 10,
         phase: 'ornament',
         tracks: ['dbl'],
-        description: 'Your finished ornament/gift model, sliced and ready to print. Turn it in before your final print goes in the queue.',
+        type: 'googleDoc',             // template: reuses DELIVERABLE_DOC_TEMPLATE_427 (D2.6/D2.7 screenshot doc)
+        description: 'Your finished ornament/gift model, sliced and ready to print. Paste both screenshots into your doc (<strong>Win+Shift+S</strong> then <strong>Ctrl+V</strong>). Turn it in before your final print goes in the queue.',
         requirements: [
             'F360 screenshot: final model in isometric view, with the LED in its pocket',
             'Bambu Studio screenshot: slicing preview showing 100 g of filament or less'
