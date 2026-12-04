@@ -307,59 +307,69 @@
         </div>
     </div>
 
-    <!-- ═══════════════════════════ PART 1: VARIABLES IN THE SHELL -->
+    <!-- ═══════════════════════════ PART 1: VARIABLES IN THE EDITOR -->
     <section id="shell">
         <div class="section-header">
             <div class="section-num">1</div>
-            <div class="section-title">Variables in the Shell <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-title">Variables in the Editor <span class="tier-tag tag-core">Core</span></div>
             <div class="section-time">~10 min</div>
         </div>
 
-        <p>Open Thonny and check that the bottom-right corner says <code>Local Python 3</code>. Click in the <strong style="color:#ff9500">Shell</strong> and type each line. The green lines show what Python should answer.</p>
+        <p>Open Thonny and check that the bottom-right corner says <code>Local Python 3</code>. Click <strong>copy</strong>, paste into a new file in the <strong style="color:#ff9500">editor</strong>, save it as <code>variables.py</code> in your <code>robot-python</code> folder, and run it with F5.</p>
 
         <div class="code-wrap">
-            <div class="code-label">Shell — one line at a time</div>
-<pre><span class="op">&gt;&gt;&gt; </span>speed <span class="op">=</span> <span class="num">30</span>
-<span class="op">&gt;&gt;&gt; </span>speed
-<span class="out">30</span>
-<span class="op">&gt;&gt;&gt; </span>seconds <span class="op">=</span> <span class="num">4</span>
-<span class="op">&gt;&gt;&gt; </span>speed <span class="op">*</span> seconds
-<span class="out">120</span>
-<span class="op">&gt;&gt;&gt; </span>speed <span class="op">=</span> <span class="num">45</span>
-<span class="op">&gt;&gt;&gt; </span>speed <span class="op">*</span> seconds
-<span class="out">180</span>
-<span class="op">&gt;&gt;&gt; </span>speed <span class="op">=</span> speed <span class="op">+</span> <span class="num">5</span>
-<span class="op">&gt;&gt;&gt; </span>speed
-<span class="out">50</span></pre>
+            <div class="code-label">variables.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre>speed <span class="op">=</span> <span class="num">30</span>
+seconds <span class="op">=</span> <span class="num">4</span>
+<span class="fn">print</span>(speed <span class="op">*</span> seconds)
+
+speed <span class="op">=</span> <span class="num">45</span>
+<span class="fn">print</span>(speed <span class="op">*</span> seconds)
+
+speed <span class="op">=</span> speed <span class="op">+</span> <span class="num">5</span>
+<span class="fn">print</span>(speed)</pre>
         </div>
+
+        <p>The Shell should show <code>120</code>, then <code>180</code>, then <code>50</code>. Can you explain each one?</p>
 
         <div class="callout callout-info">
             <div class="callout-icon">💡</div>
             <div class="callout-body">
-                <strong>Nothing printed?</strong>
-                <p>That's normal. <code>speed = 30</code> just stores a value, so there's nothing to show. Type the name by itself to see what's inside.</p>
+                <strong>Why all the print()?</strong>
+                <p>In the Shell, typing a name shows its value. In a file, it doesn't. A program only shows what you <code>print()</code>. Lines like <code>speed = 30</code> just store a value.</p>
             </div>
         </div>
 
-        <p style="margin-top:20px;"><strong style="color:#e0e6f0;">Now use variables to answer these.</strong> Make the variables first, then do the math with the <em>names</em>, not the numbers.</p>
+        <p style="margin-top:20px;"><strong style="color:#e0e6f0;">Now use variables to answer these.</strong> Add the lines below to the bottom of <code>variables.py</code>. Replace each <code>___</code> with math that uses the <em>names</em>, not the numbers. Run it again.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">add to variables.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre>lap <span class="op">=</span> <span class="num">250</span>      <span class="cm"># cm</span>
+speed <span class="op">=</span> <span class="num">25</span>     <span class="cm"># cm/s</span>
+laps <span class="op">=</span> <span class="num">3</span>
+<span class="fn">print</span>(<span class="str">"a) one lap:"</span>, ___, <span class="str">"s"</span>)
+<span class="fn">print</span>(<span class="str">"b) race:"</span>, ___, <span class="str">"cm"</span>)</pre>
+        </div>
 
         <div class="steps">
             <div class="step">
                 <div class="step-n">a</div>
                 <div class="step-body">
-                    <p>Make <code>lap = 250</code> (cm) and <code>speed = 25</code> (cm/s). How many seconds does one lap take?</p>
+                    <p>How many seconds does one lap take?</p>
                 </div>
             </div>
             <div class="step">
                 <div class="step-n">b</div>
                 <div class="step-body">
-                    <p>Make <code>laps = 3</code>. How many cm is the whole race?</p>
+                    <p>How many cm is the whole race?</p>
                 </div>
             </div>
             <div class="step">
                 <div class="step-n">c</div>
                 <div class="step-body">
-                    <p>Type <code>lap = lap + 50</code>, then redo a. What changed, and why didn't you have to type 300?</p>
+                    <p>Add <code>lap = lap + 50</code> on the line after <code>lap = 250</code> and run again. What changed, and why didn't you have to type 300?</p>
                 </div>
             </div>
         </div>
