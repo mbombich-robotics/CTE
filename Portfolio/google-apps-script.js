@@ -19,7 +19,7 @@
 // ============================================
 // CONFIGURATION
 // ============================================
-const BACKEND_VERSION = 'v2.14.96';
+const BACKEND_VERSION = 'v2.14.97';
 
 // Shared secret — must match CONFIG.TEACHER_TOKEN in teacher-portal.js
 const TEACHER_TOKEN = 'rp-portal-teach-2026';
@@ -946,7 +946,18 @@ function saveDeliverable(student, id, deliverable) {
       sheet.getRange(rowIndex, 10, 1, 3).setValues([[score, note + score + '/' + practicalMax(id), new Date().toISOString()]]);
     }
   }
+
+  // Completion-credit deliverables: full points as soon as it is turned in.
+  // A grade already in the sheet (teacher override) wins.
+  const fullPoints = COMPLETION_CREDIT_POINTS[Number(id)];
+  if (fullPoints && deliverable.status === 'completed' &&
+      (existingGrade === '' || existingGrade === null || existingGrade === undefined)) {
+    sheet.getRange(rowIndex, 10, 1, 3).setValues([[fullPoints, 'Turned in: full credit', new Date().toISOString()]]);
+  }
 }
+
+// Deliverables graded on completion: { id: points }. DBL P2.2 (483).
+const COMPLETION_CREDIT_POINTS = { 483: 10 };
 
 // Screenshot-checked deliverables (Verify Work -> score recorded on submit):
 // CAD Quiz practicals 28 / 426 and DBL Fusion tutorials 427 (D2.6) / 428 (D2.7).
