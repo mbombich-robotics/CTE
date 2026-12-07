@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Activity 4.7 — The 1-Meter Run</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Mono:wght@400;700&family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #0a0e27;
+            color: #e0e6f0;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ── LAYOUT ── */
+        .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+        /* ── SIDEBAR NAV ── */
+        .sidebar {
+            position: sticky; top: 0; height: 100vh;
+            background: #0d1117;
+            border-right: 1px solid rgba(0,212,255,0.15);
+            overflow-y: auto; padding: 24px 0;
+            display: flex; flex-direction: column; gap: 0;
+        }
+        .sidebar-title {
+            font-family: 'Orbitron', sans-serif; font-size: 0.7rem;
+            font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+            color: #6272a4; padding: 0 20px 16px; border-bottom: 1px solid rgba(0,212,255,0.1);
+            margin-bottom: 8px;
+        }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 20px; text-decoration: none;
+            color: #6272a4; font-size: 0.88rem; font-weight: 500;
+            transition: color 0.15s, background 0.15s;
+            border-left: 3px solid transparent;
+        }
+        .nav-item:hover { color: #b8c5d6; background: rgba(0,212,255,0.04); }
+        .nav-item.active { color: #00d4ff; border-left-color: #00d4ff; background: rgba(0,212,255,0.07); }
+        .nav-num {
+            flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.3);
+            color: #00d4ff; font-family: 'Space Mono', monospace; font-size: 0.72rem;
+            font-weight: 700; display: flex; align-items: center; justify-content: center;
+        }
+        .nav-item.active .nav-num { background: #00d4ff; color: #0a0e27; }
+        .nav-divider { height: 1px; background: rgba(0,212,255,0.08); margin: 8px 20px; }
+        .sidebar-links { margin-top: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+        .sidebar-links a {
+            font-size: 0.8rem; color: #6272a4; text-decoration: none;
+            padding: 6px 10px; border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 6px; text-align: center; transition: color 0.15s, border-color 0.15s;
+        }
+        .sidebar-links a:hover { color: #00d4ff; border-color: rgba(0,212,255,0.4); }
+
+        /* ── MAIN CONTENT ── */
+        main { padding: 40px 48px 80px; max-width: 860px; }
+
+        .activity-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid rgba(0,212,255,0.15); }
+        .activity-header h1 {
+            font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 700;
+            color: #00d4ff; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .header-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+        .meta-tag {
+            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 3px 10px; border-radius: 4px;
+        }
+        .meta-time { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.3); }
+        .meta-level { background: rgba(80,250,123,0.12); color: #50fa7b; border: 1px solid rgba(80,250,123,0.3); }
+
+        /* ── TIER KEY ── */
+        .tier-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+        .tier-key div { border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; color: #b8c5d6; }
+        .tier-key strong { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .key-core      { background: rgba(80,250,123,0.07); border: 1px solid rgba(80,250,123,0.35); }
+        .key-core strong { color: #50fa7b; }
+        .key-stretch   { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.35); }
+        .key-stretch strong { color: #00d4ff; }
+        .key-challenge { background: rgba(189,147,249,0.07); border: 1px solid rgba(189,147,249,0.35); }
+        .key-challenge strong { color: #bd93f9; }
+
+        /* ── SECTIONS ── */
+        section { margin-bottom: 56px; scroll-margin-top: 24px; }
+
+        .section-header {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+            padding-bottom: 12px; border-bottom: 2px solid rgba(0,212,255,0.2);
+        }
+        .section-num {
+            flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0e27; font-family: 'Orbitron', sans-serif; font-weight: 900;
+            font-size: 1rem; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 16px rgba(0,212,255,0.4);
+        }
+        .section-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700;
+            color: #00d4ff; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .section-time { font-size: 0.8rem; color: #6272a4; margin-left: auto; font-family: 'Space Mono', monospace; }
+
+        .tier-tag {
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 4px; margin-left: 8px; vertical-align: middle;
+        }
+        .tag-core      { background: rgba(80,250,123,0.12); color: #50fa7b; border: 1px solid rgba(80,250,123,0.35); }
+        .tag-stretch   { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.35); }
+        .tag-challenge { background: rgba(189,147,249,0.12); color: #bd93f9; border: 1px solid rgba(189,147,249,0.35); }
+
+        p { color: #b8c5d6; margin-bottom: 12px; }
+
+        /* ── STEPS ── */
+        .steps { display: flex; flex-direction: column; gap: 16px; margin: 16px 0; }
+        .step {
+            display: flex; gap: 16px; align-items: flex-start;
+            background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 10px; padding: 16px 18px;
+        }
+        .step-n {
+            flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+            background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.4);
+            color: #00d4ff; font-family: 'Space Mono', monospace; font-size: 0.82rem;
+            font-weight: 700; display: flex; align-items: center; justify-content: center;
+        }
+        .step-body { flex: 1; min-width: 0; }
+        .step-body > strong { display: block; color: #e0e6f0; font-size: 1rem; margin-bottom: 5px; }
+        .step-body p { font-size: 0.95rem; margin-bottom: 0; }
+
+        /* ── CODE BLOCKS ── */
+        .code-wrap { position: relative; margin: 14px 0; }
+        .code-label {
+            position: absolute; top: -10px; left: 14px; z-index: 1;
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 4px;
+            background: #0a0e27; color: #6272a4; border: 1px solid rgba(0,212,255,0.2);
+        }
+        pre {
+            background: #0d1117; border: 1.5px solid rgba(0,212,255,0.25); border-radius: 10px;
+            padding: 18px 20px; overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.75;
+            color: #e0e6f0; font-variant-ligatures: none;
+        }
+        .copy-btn {
+            position: absolute; top: 8px; right: 10px;
+            background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.25);
+            color: #6272a4; font-family: 'Space Mono', monospace; font-size: 0.7rem;
+            padding: 3px 8px; border-radius: 4px; cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .copy-btn:hover { color: #00d4ff; background: rgba(0,212,255,0.2); }
+        .copy-btn.copied { color: #50fa7b; border-color: rgba(80,250,123,0.4); }
+
+        .kw  { color: #ff79c6; }
+        .fn  { color: #8be9fd; }
+        .str { color: #f1fa8c; }
+        .num { color: #bd93f9; }
+        .cm  { color: #6272a4; font-style: italic; }
+        .op  { color: #b8c5d6; }
+        .out { color: #50fa7b; }
+        .err { color: #ff5555; }
+
+        /* ── CALLOUT BOXES ── */
+        .callout {
+            border-radius: 10px; padding: 16px 18px; margin: 16px 0;
+            display: flex; gap: 14px; align-items: flex-start;
+        }
+        .callout-icon { font-size: 1.3rem; flex-shrink: 0; line-height: 1.4; }
+        .callout-body p { margin-bottom: 0; font-size: 0.95rem; }
+        .callout-body > strong { display: block; margin-bottom: 4px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .callout-warn { background: rgba(255,149,0,0.08); border: 1px solid rgba(255,149,0,0.35); }
+        .callout-warn strong { color: #ff9500; }
+        .callout-info { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.25); }
+        .callout-info strong { color: #00d4ff; }
+
+        /* ── DONE-WHEN LINE ── */
+        .done-when {
+            background: rgba(80,250,123,0.06); border-left: 3px solid #50fa7b;
+            padding: 10px 14px; margin: 12px 0 0; border-radius: 0 8px 8px 0;
+            font-size: 0.92rem; color: #b8c5d6;
+        }
+        .done-when b { color: #50fa7b; white-space: nowrap; margin-right: 6px; }
+
+        /* ── CHECKPOINT ── */
+        .checkpoint {
+            background: linear-gradient(135deg, rgba(80,250,123,0.1), rgba(80,250,123,0.04));
+            border: 2px solid #50fa7b; border-radius: 10px; padding: 16px 20px;
+            margin: 24px 0; display: flex; gap: 14px; align-items: center;
+        }
+        .checkpoint-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .checkpoint-body strong { color: #50fa7b; display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+        .checkpoint-body p { color: #b8c5d6; font-size: 0.95rem; margin: 0; }
+
+        /* ── EXERCISES ── */
+        .challenge-set { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; }
+        .challenge { border-radius: 10px; padding: 16px 18px; }
+        .challenge.stretch   { background: rgba(0,212,255,0.05); border: 1.5px solid rgba(0,212,255,0.3); }
+        .challenge.challenge-x { background: rgba(189,147,249,0.05); border: 1.5px solid rgba(189,147,249,0.3); }
+        .challenge-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+        .challenge-num {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+            padding: 2px 7px; border-radius: 4px;
+        }
+        .stretch .challenge-num     { color: #00d4ff; background: rgba(0,212,255,0.12); }
+        .challenge-x .challenge-num { color: #bd93f9; background: rgba(189,147,249,0.12); }
+        .challenge-title { font-weight: 700; color: #e0e6f0; font-size: 1rem; }
+        .challenge p { font-size: 0.95rem; margin-bottom: 6px; }
+        .challenge p:last-child { margin-bottom: 0; }
+
+        /* Predict table */
+        .predict { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; }
+        .predict th {
+            text-align: left; padding: 8px 12px; color: #00d4ff; font-family: 'Space Mono', monospace;
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+            border-bottom: 1px solid rgba(0,212,255,0.3);
+        }
+        .predict td { padding: 8px 12px; border-bottom: 1px solid rgba(0,212,255,0.1); color: #b8c5d6; }
+        .predict td:first-child { font-family: 'JetBrains Mono', monospace; color: #e0e6f0; white-space: nowrap; font-variant-ligatures: none; }
+        .blank { display: inline-block; min-width: 90px; border-bottom: 1px dashed #6272a4; }
+
+        /* ── QUESTIONS ── */
+        .question-set { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+        .question {
+            background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 10px; padding: 16px 18px;
+        }
+        .question-num {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+            color: #00d4ff; margin-bottom: 6px; display: block;
+        }
+        .question p { font-size: 0.95rem; margin-bottom: 0; }
+
+        code {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+            color: #00d4ff; background: rgba(0,212,255,0.1);
+            padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+            font-variant-ligatures: none;
+        }
+
+        @media (max-width: 720px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 12px; }
+            .sidebar-title { display: none; }
+            .nav-item { padding: 6px 12px; border-left: none; border-bottom: 2px solid transparent; }
+            .nav-item.active { border-bottom-color: #00d4ff; border-left-color: transparent; }
+            .sidebar-links { display: none; }
+            main { padding: 24px 16px 60px; }
+            .tier-key { grid-template-columns: 1fr; }
+        }
+        .back-link {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #67e3ff;
+            text-decoration: none;
+            background: rgba(0,212,255,0.15);
+            border: 1px solid rgba(0,212,255,0.35);
+            padding: 5px 12px;
+            border-radius: 20px;
+            z-index: 100;
+            transition: background 0.2s;
+        }
+        .back-link:hover { background: rgba(0,212,255,0.3); }
+    </style>
+</head>
+<body>
+        <a href="index.html" class="back-link">← Unit 4</a>
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar">
+    <div class="sidebar-title">Activity 4.7</div>
+    <a href="#math"      class="nav-item active"><span class="nav-num">1</span> Do the Math</a>
+    <a href="#firstrun"  class="nav-item"><span class="nav-num">2</span> First Floor Run</a>
+    <a href="#function"  class="nav-item"><span class="nav-num">3</span> drive_cm()</a>
+    <a href="#tune"      class="nav-item"><span class="nav-num">4</span> Tune It</a>
+    <div class="nav-divider"></div>
+    <a href="#stretch"   class="nav-item"><span class="nav-num">S</span> Stretch</a>
+    <a href="#challenge" class="nav-item"><span class="nav-num">★</span> Challenge</a>
+    <a href="#questions" class="nav-item"><span class="nav-num">?</span> Questions</a>
+    <div class="sidebar-links">
+        <a href="Lesson_07_Drive_Straight.html">← Lesson 4.7</a>
+    </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+    <div class="activity-header">
+        <h1>Activity 4.7 — The 1-Meter Run</h1>
+        <p style="color:#6272a4; margin-bottom:0;">Work at your own pace. Everyone in the group writes their own program. Finish all the Core parts (1–4), show Mr. B, then keep going with Stretch and Challenge.</p>
+        <div class="header-meta">
+            <span class="meta-tag meta-time">~45 minutes</span>
+            <span class="meta-tag meta-level">Lesson 4.7</span>
+        </div>
+        <div class="tier-key">
+            <div class="key-core"><strong>🟢 Core</strong>Everyone does these.</div>
+            <div class="key-stretch"><strong>🔵 Stretch</strong>Same skills, less help.</div>
+            <div class="key-challenge"><strong>🟣 Challenge</strong>Figure it out yourself.</div>
+        </div>
+    </div>
+
+    <div class="callout callout-warn">
+        <div class="callout-icon">⚠</div>
+        <div class="callout-body">
+            <strong>Floor rules</strong>
+            <p>2 meters of clear floor. Speeds 20–30 cm/s. Hands off until the wheels stop. The cable buddy holds the USB cable loose and walks behind. Thonny's red Stop button ends your program at any time.</p>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════ PART 1: MATH -->
+    <section id="math">
+        <div class="section-header">
+            <div class="section-num">1</div>
+            <div class="section-title">Do the Math <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~5 min</div>
+        </div>
+
+        <p>On paper. <strong>time = distance / speed</strong>, then × 1000 for milliseconds.</p>
+
+        <table class="predict">
+            <thead><tr><th>Distance</th><th>Speed</th><th>Seconds</th><th>Wait( ) number</th></tr></thead>
+            <tbody>
+                <tr><td>100 cm</td><td>25 cm/s</td><td>4</td><td>4000</td></tr>
+                <tr><td>50 cm</td><td>25 cm/s</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>100 cm</td><td>20 cm/s</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>90 cm</td><td>30 cm/s</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>150 cm</td><td>25 cm/s</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="done-when"><b>✓ Done when:</b> the table is full. Check with someone in your group.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 2: FIRST RUN -->
+    <section id="firstrun">
+        <div class="section-header">
+            <div class="section-num">2</div>
+            <div class="section-title">First Floor Run <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>Connect to the Pico (bottom-right corner → <code>MicroPython (Raspberry Pi Pico)</code>, then red Stop). Click <strong>File → New</strong> and copy this into the <strong style="color:#00d4ff">editor</strong>. Change <code>yourname</code> in the first line to your name.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">straight_yourname.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="cm"># straight_yourname.py — drive 100 cm</span>
+<span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()
+
+<span class="fn">Wait</span>(<span class="num">2000</span>)            <span class="cm"># 2 s to get hands clear</span>
+<span class="fn">DriveSpd</span>(<span class="num">25</span>, <span class="num">25</span>)
+<span class="fn">Wait</span>(<span class="num">4000</span>)            <span class="cm"># 100 / 25 = 4 s</span>
+<span class="fn">Stop</span>()</pre>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Save it on the robot, with your name</strong>
+                    <p><code>Ctrl + S</code> → <strong>Raspberry Pi Pico</strong> → name it <code>straight_yourname.py</code> (for example <code>straight_maria.py</code>). All lowercase, no spaces. Don't replace <code>main.py</code>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Line it up</strong>
+                    <p>Put the back of the robot on the tape start line, pointing straight down the lane.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <div class="step-body">
+                    <strong>Run it (F5) and measure</strong>
+                    <p>Measure from the start line to the back of the robot. Then measure how far it ended up left or right of straight. Write both in the table below.</p>
+                </div>
+            </div>
+        </div>
+
+        <table class="predict">
+            <thead><tr><th>Run</th><th>Distance (cm)</th><th>Left or right? How far (cm)?</th></tr></thead>
+            <tbody>
+                <tr><td>Run 1</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>Run 2</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>Run 3</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="done-when"><b>✓ Done when:</b> your own file is saved on the Pico and you have 3 runs measured.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 3: FUNCTION -->
+    <section id="function">
+        <div class="section-header">
+            <div class="section-num">3</div>
+            <div class="section-title">Make It a Function <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~10 min</div>
+        </div>
+
+        <p>Change your program so a function does the math. Copy this into your file in place of the old drive lines, then fill in the three blanks.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">straight_yourname.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="cm"># straight_yourname.py — drive_cm()</span>
+<span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()
+
+<span class="kw">def</span> <span class="fn">drive_cm</span>(dist, speed):
+    ms <span class="op">=</span> ___ <span class="op">/</span> ___ <span class="op">*</span> ___
+    <span class="fn">DriveSpd</span>(speed, speed)
+    <span class="fn">Wait</span>(ms)
+    <span class="fn">Stop</span>()
+
+<span class="fn">Wait</span>(<span class="num">2000</span>)
+<span class="fn">drive_cm</span>(<span class="num">100</span>, <span class="num">25</span>)</pre>
+        </div>
+
+        <div class="callout callout-info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-body">
+                <strong>Check your math first</strong>
+                <p>Add <code>print(ms)</code> as the first line after the <code>ms =</code> line. For <code>drive_cm(100, 25)</code> it should print <code>4000.0</code>. If it doesn't, fix it before you put the robot on the floor.</p>
+            </div>
+        </div>
+
+        <p>Run it. It should go about as far as Part 2. Then change the last line to <code>drive_cm(50, 25)</code> and check that it goes about half as far.</p>
+
+        <div class="done-when"><b>✓ Done when:</b> <code>drive_cm(100, 25)</code> and <code>drive_cm(50, 25)</code> both land close to their distance.</div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 4: TUNE -->
+    <section id="tune">
+        <div class="section-header">
+            <div class="section-num">4</div>
+            <div class="section-title">Tune It <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~15 min</div>
+        </div>
+
+        <p>Now fix the curve. Add a <code>LEFT_TRIM</code> line above your function, and use it in <code>DriveSpd</code>:</p>
+
+        <div class="code-wrap">
+            <div class="code-label">change these lines</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre>LEFT_TRIM <span class="op">=</span> <span class="num">0</span>      <span class="cm"># + speeds up the left wheel, - slows it</span>
+
+<span class="kw">def</span> <span class="fn">drive_cm</span>(dist, speed):
+    ms <span class="op">=</span> dist <span class="op">/</span> speed <span class="op">*</span> <span class="num">1000</span>
+    <span class="fn">DriveSpd</span>(speed <span class="op">+</span> LEFT_TRIM, speed)
+    <span class="fn">Wait</span>(ms)
+    <span class="fn">Stop</span>()</pre>
+        </div>
+
+        <table class="predict">
+            <thead><tr><th>If the robot…</th><th>Then…</th></tr></thead>
+            <tbody>
+                <tr><td>curves right</td><td>the left wheel goes farther. Make <code>LEFT_TRIM</code> lower (try <code>-0.5</code>).</td></tr>
+                <tr><td>curves left</td><td>the right wheel goes farther. Make <code>LEFT_TRIM</code> higher (try <code>0.5</code>).</td></tr>
+                <tr><td>stops short</td><td>try a slightly bigger distance in the call, like <code>drive_cm(102, 25)</code>.</td></tr>
+            </tbody>
+        </table>
+
+        <p>Change <strong>one number</strong>, run, measure, repeat. Keep notes:</p>
+
+        <table class="predict">
+            <thead><tr><th>Try</th><th>LEFT_TRIM</th><th>Distance (cm)</th><th>Left/right (cm)</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>2</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>3</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>4</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="done-when"><b>✓ Done when:</b> your robot stops within <strong>3 cm</strong> of the 100 cm mark and within <strong>5 cm</strong> of straight, two runs in a row.</div>
+
+        <div class="checkpoint">
+            <div class="checkpoint-icon">✋</div>
+            <div class="checkpoint-body">
+                <strong>Core check-off — show Mr. B</strong>
+                <p>Show your tables, then run your own <code>straight_yourname.py</code> for the 1-meter run. Then move on to Stretch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ STRETCH -->
+    <section id="stretch">
+        <div class="section-header">
+            <div class="section-num">S</div>
+            <div class="section-title">Stretch <span class="tier-tag tag-stretch">Stretch</span></div>
+            <div class="section-time">finish Core first</div>
+        </div>
+
+        <div class="challenge-set">
+            <div class="challenge stretch">
+                <div class="challenge-header">
+                    <span class="challenge-num">S1</span>
+                    <span class="challenge-title">A correction number</span>
+                </div>
+                <p>Run <code>drive_cm(100, 25)</code> three times and average the distances. Make a variable <code>FIX = 100 / your_average</code> and multiply <code>ms</code> by <code>FIX</code> inside the function. Now test <code>drive_cm(50, 25)</code> and <code>drive_cm(150, 25)</code>. Does one correction number work for every distance?</p>
+            </div>
+
+            <div class="challenge stretch">
+                <div class="challenge-header">
+                    <span class="challenge-num">S2</span>
+                    <span class="challenge-title">Does faster mean sloppier?</span>
+                </div>
+                <p>Run <code>drive_cm(100, speed)</code> at 20, 30 and 40 cm/s, twice each. Record distance and drift for every run. Which speed is most accurate, and why do you think so?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ CHALLENGE -->
+    <section id="challenge">
+        <div class="section-header">
+            <div class="section-num">★</div>
+            <div class="section-title">Challenge <span class="tier-tag tag-challenge">Challenge</span></div>
+            <div class="section-time">finish Stretch first</div>
+        </div>
+
+        <div class="challenge-set">
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X1</span>
+                    <span class="challenge-title">Out and back</span>
+                </div>
+                <p>Change <code>drive_cm()</code> so a negative distance drives backward: <code>drive_cm(-100, 25)</code> should back up 100 cm. (Hint: the time must stay positive, but the speed has to flip.) Drive out 100 cm, pause, and come back. How close to the start line does it end?</p>
+            </div>
+
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X2</span>
+                    <span class="challenge-title">Build an odometer</span>
+                </div>
+                <p>Write <code>drive_odo(dist, speed)</code> that doesn't use the time math. Start the wheels, then loop: every <code>Wait(50)</code>, add the average of <code>LeftMtrAct()</code> and <code>RightMtrAct()</code> × 0.05 to a <code>traveled</code> total. Stop when <code>traveled</code> reaches <code>dist</code>. Is it more accurate than <code>drive_cm()</code>?</p>
+            </div>
+
+            <div class="challenge challenge-x">
+                <div class="challenge-header">
+                    <span class="challenge-num">X3</span>
+                    <span class="challenge-title">Don't hit the wall</span>
+                </div>
+                <p>Make a version of <code>drive_cm()</code> that checks <code>FwdDist()</code> while it drives and stops early if something is closer than 15 cm. Watch out for <code>-1</code>. Test it by driving toward a wall or a box.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ QUESTIONS -->
+    <section id="questions">
+        <div class="section-header">
+            <div class="section-num">?</div>
+            <div class="section-title">Check Your Understanding</div>
+        </div>
+
+        <p>Answer from memory first, then check.</p>
+
+        <div class="question-set">
+            <div class="question">
+                <span class="question-num">Q1</span>
+                <p>How long (in ms) should the robot drive to go 80 cm at 20 cm/s? Show your math.</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q2</span>
+                <p>Why does <code>drive_cm()</code> multiply by 1000?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q3</span>
+                <p>Give two reasons the robot might not drive exactly 100 cm, even when the math is right.</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q4</span>
+                <p>Your robot curves left. Which wheel is going farther, and what would you do to <code>LEFT_TRIM</code>?</p>
+            </div>
+            <div class="question">
+                <span class="question-num">Q5</span>
+                <p>Why does everyone in the group save their own file, like <code>straight_maria.py</code>, instead of all using <code>main.py</code>?</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+</div><!-- /layout -->
+
+<script>
+    function copyCode(btn) {
+        const pre = btn.closest('.code-wrap').querySelector('pre');
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+        });
+    }
+
+    // Highlight active nav item on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                navItems.forEach(n => n.classList.remove('active'));
+                const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+                if (active) active.classList.add('active');
+            }
+        });
+    }, { threshold: 0.3 });
+    sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
