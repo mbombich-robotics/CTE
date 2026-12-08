@@ -278,7 +278,7 @@
 <!-- ── SIDEBAR ── -->
 <nav class="sidebar">
     <div class="sidebar-title">Activity 4.4</div>
-    <a href="#range"     class="nav-item active"><span class="nav-num">1</span> Predict range()</a>
+    <a href="#range"     class="nav-item active"><span class="nav-num">1</span> Predict the Count</a>
     <a href="#square"    class="nav-item"><span class="nav-num">2</span> Plan a Square</a>
     <a href="#while"     class="nav-item"><span class="nav-num">3</span> Stop Before the Wall</a>
     <a href="#lists"     class="nav-item"><span class="nav-num">4</span> Check the Readings</a>
@@ -311,27 +311,29 @@
     <section id="range">
         <div class="section-header">
             <div class="section-num">1</div>
-            <div class="section-title">Predict range() <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-title">Predict the Count <span class="tier-tag tag-core">Core</span></div>
             <div class="section-time">~8 min</div>
         </div>
 
-        <p>Make a new file <code>count.py</code>. For each row, write your prediction first. Then put the loop in your file, run it, and write what really printed.</p>
+        <p>Make a new file <code>count.py</code>. For each row, write your prediction first. Then change the start, question, and change lines to match the row, run it, and write what really printed.</p>
 
         <div class="code-wrap">
-            <div class="code-label">count.py — change the range each time</div>
+            <div class="code-label">count.py — change the start, question, and change each time</div>
             <button class="copy-btn" onclick="copyCode(this)">copy</button>
-<pre><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
-    <span class="fn">print</span>(i)</pre>
+<pre>i <span class="op">=</span> <span class="num">0</span>               <span class="cm"># start</span>
+<span class="kw">while</span> i <span class="op">&lt;</span> <span class="num">5</span>:         <span class="cm"># question</span>
+    <span class="fn">print</span>(i)
+    i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span>       <span class="cm"># change</span></pre>
         </div>
 
         <table class="predict">
-            <thead><tr><th>Range</th><th>My prediction</th><th>Actual</th></tr></thead>
+            <thead><tr><th>Start · question · change</th><th>My prediction</th><th>Actual</th></tr></thead>
             <tbody>
-                <tr><td>range(5)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>range(1, 6)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>range(3, 7)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>range(0, 101, 25)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>range(10, 0, -2)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>i = 0 · i &lt; 5 · i = i + 1</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>i = 1 · i &lt;= 5 · i = i + 1</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>i = 3 · i &lt; 7 · i = i + 1</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>i = 0 · i &lt;= 100 · i = i + 25</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>i = 10 · i &gt; 0 · i = i - 2</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
             </tbody>
         </table>
 
@@ -339,12 +341,12 @@
             <div class="step">
                 <div class="step-n">✎</div>
                 <div class="step-body">
-                    <p>Now write your own range that prints exactly <code>1</code> through <code>10</code>.</p>
+                    <p>Now change it so it prints exactly <code>1</code> through <code>10</code>.</p>
                 </div>
             </div>
         </div>
 
-        <div class="done-when"><b>✓ Done when:</b> the table is full and your 1–10 loop prints 10 numbers. (Check: <code>range(0, 101, 25)</code> ends at 100.)</div>
+        <div class="done-when"><b>✓ Done when:</b> the table is full and your 1–10 loop prints 10 numbers. (Check: the <code>+ 25</code> row ends at 100.)</div>
     </section>
 
     <!-- ═══════════════════════════ PART 2: SQUARE -->
@@ -363,10 +365,12 @@
 <pre><span class="cm"># square.py — plan a square</span>
 SIDE <span class="op">=</span> <span class="num">50</span>        <span class="cm"># cm</span>
 total <span class="op">=</span> <span class="num">0</span>
+side <span class="op">=</span> <span class="num">1</span>
 
-<span class="kw">for</span> side <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">5</span>):
+<span class="kw">while</span> side <span class="op">&lt;=</span> <span class="num">4</span>:
     <span class="fn">print</span>(<span class="str">"Side"</span>, side, <span class="str">": drive"</span>, SIDE, <span class="str">"cm, turn 90"</span>)
     total <span class="op">=</span> total <span class="op">+</span> SIDE
+    side <span class="op">=</span> side <span class="op">+</span> <span class="num">1</span>
 <span class="fn">print</span>(<span class="str">"Total:"</span>, total, <span class="str">"cm"</span>)</pre>
         </div>
 
@@ -474,13 +478,16 @@ total <span class="op">=</span> <span class="num">0</span>
             <button class="copy-btn" onclick="copyCode(this)">copy</button>
 <pre>readings <span class="op">=</span> [<span class="num">42</span>, <span class="num">35</span>, <span class="num">18</span>, <span class="num">60</span>, <span class="num">12</span>]
 close <span class="op">=</span> <span class="num">0</span>
+i <span class="op">=</span> <span class="num">0</span>
 
-<span class="kw">for</span> d <span class="kw">in</span> readings:
+<span class="kw">while</span> i <span class="op">&lt;</span> <span class="fn">len</span>(readings):
+    d <span class="op">=</span> readings[i]
     <span class="kw">if</span> d <span class="op">&lt;</span> <span class="num">20</span>:
         <span class="fn">print</span>(d, <span class="str">"TOO CLOSE"</span>)
         close <span class="op">=</span> ______
     <span class="kw">else</span>:
         <span class="fn">print</span>(d, <span class="str">"ok"</span>)
+    i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span>
 <span class="fn">print</span>(<span class="str">"Too close:"</span>, close)</pre>
         </div>
 
@@ -490,7 +497,7 @@ close <span class="op">=</span> <span class="num">0</span>
             <div class="checkpoint-icon">✋</div>
             <div class="checkpoint-body">
                 <strong>Core check-off — show Mr. B</strong>
-                <p>Show your range table, run your triangle and <code>readings.py</code>, and explain why the <code>while</code> loop never stopped. Then move on to Stretch.</p>
+                <p>Show your count table, run your triangle and <code>readings.py</code>, and explain why the <code>while</code> loop never stopped. Then move on to Stretch.</p>
             </div>
         </div>
     </section>
@@ -507,9 +514,9 @@ close <span class="op">=</span> <span class="num">0</span>
             <div class="challenge stretch">
                 <div class="challenge-header">
                     <span class="challenge-num">S1</span>
-                    <span class="challenge-title">The 4.1 table, in three lines</span>
+                    <span class="challenge-title">The 4.1 table, in five lines</span>
                 </div>
-                <p>Remember <code>table.py</code> from Activity 4.1, where you typed a line for every second? Rewrite it with a loop: a robot at <code>SPEED = 30</code> cm/s, every second from 1 to 10. Your whole program should be about three lines.</p>
+                <p>Remember <code>table.py</code> from Activity 4.1, where you typed a line for every second? Rewrite it with a <code>while</code> loop: a robot at <code>SPEED = 30</code> cm/s, every second from 1 to 10. Your whole program should be about five lines.</p>
                 <p>Then change it to 45 cm/s. How many numbers did you change this time?</p>
             </div>
 
@@ -546,7 +553,7 @@ close <span class="op">=</span> <span class="num">0</span>
                     <span class="challenge-num">X2</span>
                     <span class="challenge-title">Stop early with break</span>
                 </div>
-                <p>Look up Python's <code>break</code>. Write a loop that goes through <code>[42, 35, 18, 60, 12]</code> and prints the <strong>position</strong> of the first reading under 20, then stops looking. (It should say position 2, not 4.)</p>
+                <p>Look up Python's <code>break</code>. Write a <code>while</code> loop that goes through <code>[42, 35, 18, 60, 12]</code> and prints the <strong>position</strong> of the first reading under 20, then stops looking. (It should say position 2, not 4.)</p>
             </div>
 
             <div class="challenge challenge-x">
@@ -571,11 +578,11 @@ close <span class="op">=</span> <span class="num">0</span>
         <div class="question-set">
             <div class="question">
                 <span class="question-num">Q1</span>
-                <p>What numbers does <code>range(2, 6)</code> give? Why isn't 6 one of them?</p>
+                <p>A loop starts at <code>i = 2</code>, runs <code>while i &lt; 6</code>, and adds 1 each time. What numbers print? Why isn't 6 one of them?</p>
             </div>
             <div class="question">
                 <span class="question-num">Q2</span>
-                <p>When would you use a <code>for</code> loop, and when would you use a <code>while</code> loop? Give a robot example of each.</p>
+                <p>A <code>while</code> loop can count a set number of times, or keep going until something happens. Give a robot example of each.</p>
             </div>
             <div class="question">
                 <span class="question-num">Q3</span>

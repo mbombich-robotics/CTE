@@ -493,10 +493,14 @@ total <span class="op">=</span> <span class="fn">distance</span>(<span class="nu
                     <span class="challenge-num">S1</span>
                     <span class="challenge-title">zone() for every reading</span>
                 </div>
-                <p>Take your STOP / SLOW / GO program from Activity 4.3 and turn it into a function <code>zone(dist)</code> that <strong>returns</strong> <code>"NO READING"</code>, <code>"STOP"</code>, <code>"SLOW"</code> or <code>"GO"</code>. Then loop through a list and print each one:</p>
+                <p>Take your STOP / SLOW / GO program from Activity 4.3 and turn it into a function <code>zone(dist)</code> that <strong>returns</strong> <code>"NO READING"</code>, <code>"STOP"</code>, <code>"SLOW"</code> or <code>"GO"</code>. Then step through a list with a <code>while</code> loop and print each one:</p>
                 <div class="code-wrap">
-<pre><span class="kw">for</span> d <span class="kw">in</span> [<span class="num">42</span>, <span class="op">-</span><span class="num">1</span>, <span class="num">12</span>, <span class="num">75</span>]:
+<pre>readings <span class="op">=</span> [<span class="num">42</span>, <span class="op">-</span><span class="num">1</span>, <span class="num">12</span>, <span class="num">75</span>]
+i <span class="op">=</span> <span class="num">0</span>
+<span class="kw">while</span> i <span class="op">&lt;</span> <span class="fn">len</span>(readings):
+    d <span class="op">=</span> readings[i]
     <span class="fn">print</span>(d, <span class="fn">zone</span>(d))
+    i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span>
 <span class="out">42 SLOW
 -1 NO READING
 12 STOP

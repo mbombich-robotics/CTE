@@ -319,8 +319,10 @@
         <p class="subtitle">Write it once. Let Python repeat it.</p>
 
         <div style="margin:32px auto; max-width:580px;">
-            <div class="code-block" style="text-align:left; font-size:1.15rem;"><span class="kw">for</span> side <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
-    <span class="fn">print</span>(<span class="str">"Drive 50 cm, turn 90°"</span>)</div>
+            <div class="code-block" style="text-align:left; font-size:1.15rem;">side <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> side <span class="op">&lt;=</span> <span class="num">4</span>:
+    <span class="fn">print</span>(<span class="str">"Drive 50 cm, turn 90°"</span>)
+    side <span class="op">=</span> side <span class="op">+</span> <span class="num">1</span></div>
         </div>
 
         <p style="color:#8be9fd; font-size:1.05rem;">Last day on <code>Local Python 3</code> before the robot. Every robot program is one big loop.</p>
@@ -336,15 +338,15 @@
         <div style="display:flex; flex-direction:column; gap:28px; margin-top:34px; max-width:840px;">
             <div style="display:flex; gap:24px; align-items:center; background:rgba(0,212,255,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #00d4ff;">
                 <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#00d4ff; flex-shrink:0;">01</span>
-                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#00d4ff;">Repeat</strong> code a set number of times with <code>for</code> and <code>range()</code></p>
+                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#00d4ff;">Repeat until</strong> something changes with a <code>while</code> loop</p>
             </div>
             <div style="display:flex; gap:24px; align-items:center; background:rgba(255,149,0,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #ff9500;">
                 <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#ff9500; flex-shrink:0;">02</span>
-                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#ff9500;">Repeat until</strong> something changes with <code>while</code>, and explain the robot's forever loop</p>
+                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#ff9500;">Count</strong> with a <code>while</code> loop to repeat a set number of times, and explain the robot's forever loop</p>
             </div>
             <div style="display:flex; gap:24px; align-items:center; background:rgba(80,250,123,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #50fa7b;">
                 <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#50fa7b; flex-shrink:0;">03</span>
-                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#50fa7b;">Store</strong> several readings in a list and loop through them</p>
+                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#50fa7b;">Store</strong> several readings in a list and step through them with a counter</p>
             </div>
         </div>
     </div>
@@ -354,16 +356,16 @@
 <div class="slide">
     <div class="slide-content" style="text-align:center;">
         <h2>Watch: Loops</h2>
-        <p style="max-width:760px; margin:0 auto;">Three ideas, in this order: <span class="warning"><code>while</code></span>, <span class="highlight"><code>for</code></span>, then <span class="highlight"><code>range()</code></span>. Watch for how a <code>while</code> loop knows when to stop.</p>
+        <p style="max-width:760px; margin:0 auto;">Today is all about the <span class="warning"><code>while</code></span> loop. Watch for how a <code>while</code> loop knows when to stop.</p>
         <div class="video-wrap">
             <iframe id="videoA"
-                src="https://www.youtube.com/embed/X2qX4WQrx1o?start=2514&amp;end=3114&amp;rel=0&amp;enablejsapi=1"
+                src="https://www.youtube.com/embed/X2qX4WQrx1o?start=2514&amp;end=2925&amp;rel=0&amp;enablejsapi=1"
                 title="Python loops video"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen></iframe>
         </div>
-        <p style="margin-top:12px; font-size:0.95rem;">Video won't play? <a href="https://www.youtube.com/watch?v=X2qX4WQrx1o&amp;t=2514s" target="_blank" rel="noopener" style="color:#67e3ff;">Open it on YouTube</a> and watch <strong>41:54–51:54</strong>.</p>
+        <p style="margin-top:12px; font-size:0.95rem;">Video won't play? <a href="https://www.youtube.com/watch?v=X2qX4WQrx1o&amp;t=2514s" target="_blank" rel="noopener" style="color:#67e3ff;">Open it on YouTube</a> and watch <strong>41:54–48:45</strong>.</p>
     </div>
 </div>
 
@@ -400,37 +402,39 @@ Stopped at 10</span></div>
     </div>
 </div>
 
-<!-- ─────────────────────────────────────────── SLIDE 5: for + range -->
+<!-- ─────────────────────────────────────────── SLIDE 5: Counting with while -->
 <div class="slide">
     <div class="slide-content">
-        <h2>for and range()</h2>
+        <h2>Counting with while</h2>
 
         <div class="grid-2">
             <div>
-                <div class="code-block" style="font-size:1.1rem;"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
-    <span class="fn">print</span>(i)
+                <div class="code-block" style="font-size:1.1rem;">count <span class="op">=</span> <span class="num">0</span>
+<span class="kw">while</span> count <span class="op">&lt;</span> <span class="num">5</span>:
+    <span class="fn">print</span>(count)
+    count <span class="op">=</span> count <span class="op">+</span> <span class="num">1</span>
 <span class="out">0
 1
 2
 3
 4</span></div>
                 <ul class="bullet-list">
-                    <li>Colon and indent, just like <code>if</code>.</li>
-                    <li><code>i</code> is a variable. Each time around, it holds the next number.</li>
-                    <li><code>range(5)</code> runs <strong>5 times</strong>, starting at <span class="warning">0</span> and stopping <span class="warning">before</span> 5.</li>
+                    <li><strong>Start:</strong> <code>count = 0</code>, before the loop.</li>
+                    <li><strong>Question:</strong> <code>count &lt; 5</code>. Keep going while it's True.</li>
+                    <li><strong>Change:</strong> <code>count = count + 1</code>. Forget it and the loop never ends.</li>
                 </ul>
             </div>
             <div>
                 <table class="op-table">
-                    <tr><th>You write</th><th>You get</th></tr>
-                    <tr><td>range(5)</td><td>0 1 2 3 4</td></tr>
-                    <tr><td>range(1, 6)</td><td>1 2 3 4 5</td></tr>
-                    <tr><td>range(0, 101, 25)</td><td>0 25 50 75 100</td></tr>
+                    <tr><th>Start · question · change</th><th>You get</th></tr>
+                    <tr><td>0 · &lt; 5 · + 1</td><td>0 1 2 3 4</td></tr>
+                    <tr><td>1 · &lt;= 5 · + 1</td><td>1 2 3 4 5</td></tr>
+                    <tr><td>0 · &lt;= 100 · + 25</td><td>0 25 50 75 100</td></tr>
                 </table>
-                <p style="margin-top:8px;">Start, stop, step. The stop number is <strong>never</strong> included.</p>
+                <p style="margin-top:8px;"><code>&lt; 5</code> stops <strong>before</strong> 5. <code>&lt;= 5</code> includes it.</p>
                 <div class="box-orange" style="margin-top:10px;">
                     <h3>🧠 Quick Poll</h3>
-                    <p style="margin-bottom:4px;">How many times does <code>range(3)</code> run, and what's the first number?</p>
+                    <p style="margin-bottom:4px;"><code>count = 0</code>, <code>while count &lt; 3:</code>, adding 1 each time. How many times does it run, and what's the first number?</p>
                     <button class="reveal-btn" onclick="toggleReveal('poll-range')">Reveal Answer →</button>
                     <div id="poll-range" class="hidden-answer">
                         <p style="margin-bottom:0;"><strong class="success">3 times, starting at 0:</strong> 0, 1, 2.</p>
@@ -450,12 +454,16 @@ Stopped at 10</span></div>
         <div class="grid-2">
             <div>
                 <div class="code-block" style="font-size:1rem; line-height:1.55;"><span class="cm"># A</span>
-<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, <span class="num">5</span>):
+i <span class="op">=</span> <span class="num">2</span>
+<span class="kw">while</span> i <span class="op">&lt;</span> <span class="num">5</span>:
     <span class="fn">print</span>(i)
+    i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span>
 
 <span class="cm"># B</span>
-<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>, <span class="num">0</span>, <span class="op">-</span><span class="num">2</span>):
+i <span class="op">=</span> <span class="num">10</span>
+<span class="kw">while</span> i <span class="op">&gt;</span> <span class="num">0</span>:
     <span class="fn">print</span>(i)
+    i <span class="op">=</span> i <span class="op">-</span> <span class="num">2</span>
 
 <span class="cm"># C</span>
 x <span class="op">=</span> <span class="num">1</span>
@@ -477,8 +485,8 @@ C: 1 2 4 8 16</span></div>
                 </div>
 
                 <div class="box" style="margin-top:14px;">
-                    <h3><code>for</code> or <code>while</code>?</h3>
-                    <p style="margin-bottom:0;"><strong>for</strong>: you know how many (4 sides of a square). <strong>while</strong>: keep going until something happens (a wall shows up).</p>
+                    <h3>Two jobs for <code>while</code></h3>
+                    <p style="margin-bottom:0;"><strong>Count</strong>: you know how many (4 sides of a square). <strong>Wait for it</strong>: keep going until something happens (a wall shows up).</p>
                 </div>
             </div>
         </div>
@@ -494,9 +502,11 @@ C: 1 2 4 8 16</span></div>
             <div>
                 <p>Make a variable <strong>before</strong> the loop, then add to it <strong>inside</strong> the loop.</p>
                 <div class="code-block" style="font-size:1.05rem;">total <span class="op">=</span> <span class="num">0</span>
-<span class="kw">for</span> lap <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">4</span>):
+lap <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> lap <span class="op">&lt;=</span> <span class="num">3</span>:
     total <span class="op">=</span> total <span class="op">+</span> <span class="num">250</span>
     <span class="fn">print</span>(<span class="str">"Lap"</span>, lap, <span class="str">"total"</span>, total)
+    lap <span class="op">=</span> lap <span class="op">+</span> <span class="num">1</span>
 <span class="fn">print</span>(<span class="str">"Race done:"</span>, total, <span class="str">"cm"</span>)
 <span class="out">Lap 1 total 250
 Lap 2 total 500
@@ -568,13 +578,15 @@ Race done: 750 cm</span></div>
 <span class="op">&gt;&gt;&gt; </span>readings.<span class="fn">append</span>(<span class="num">25</span>)   <span class="cm"># add to the end</span>
 <span class="op">&gt;&gt;&gt; </span>readings
 <span class="out">[42, 35, 18, 60, -1, 25]</span></div>
-                <p>Square brackets, commas between items. Counting starts at <span class="warning">0</span>, just like <code>range()</code>.</p>
+                <p>Square brackets, commas between items. Counting starts at <span class="warning">0</span>, just like your counters.</p>
             </div>
             <div>
-                <p>A <code>for</code> loop can walk straight through a list:</p>
-                <div class="code-block" style="font-size:1.05rem;"><span class="kw">for</span> d <span class="kw">in</span> readings:
-    <span class="kw">if</span> d <span class="op">&lt;</span> <span class="num">20</span>:
-        <span class="fn">print</span>(d, <span class="str">"TOO CLOSE"</span>)</div>
+                <p>A counter can step through a list, one position at a time:</p>
+                <div class="code-block" style="font-size:1.05rem;">i <span class="op">=</span> <span class="num">0</span>
+<span class="kw">while</span> i <span class="op">&lt;</span> <span class="fn">len</span>(readings):
+    <span class="kw">if</span> readings[i] <span class="op">&lt;</span> <span class="num">20</span>:
+        <span class="fn">print</span>(readings[i], <span class="str">"TOO CLOSE"</span>)
+    i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span></div>
                 <div class="box-orange" style="margin-top:10px;">
                     <h3>🧠 Quick Poll</h3>
                     <p style="margin-bottom:4px;">Using the original list, what is <code>readings[2]</code>?</p>
@@ -598,13 +610,16 @@ Race done: 750 cm</span></div>
             <div class="box-purple">
                 <h3>Off by one</h3>
                 <div class="code-block" style="border-color:#bd93f9;"><span class="cm"># wanted 1 to 10</span>
-<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">10</span>):
-    <span class="fn">print</span>(i)</div>
-                <p style="margin-bottom:0;"><span class="success">No crash</span> · stops at 9. Use <code>range(1, 11)</code></p>
+i <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> i <span class="op">&lt;</span> <span class="num">10</span>:
+    <span class="fn">print</span>(i)
+    i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span></div>
+                <p style="margin-bottom:0;"><span class="success">No crash</span> · stops at 9. Use <code>i &lt;= 10</code></p>
             </div>
             <div class="box-purple">
                 <h3>Forgot to indent</h3>
-                <div class="code-block" style="border-color:#bd93f9;"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>):
+                <div class="code-block" style="border-color:#bd93f9;">i <span class="op">=</span> <span class="num">0</span>
+<span class="kw">while</span> i <span class="op">&lt;</span> <span class="num">3</span>:
 <span class="fn">print</span>(i)</div>
                 <p style="margin-bottom:0;"><span class="err">IndentationError</span> · same fix as an <code>if</code></p>
             </div>
@@ -615,7 +630,7 @@ Race done: 750 cm</span></div>
                 <p style="margin-bottom:0;"><span class="err">IndexError</span> · 3 items means positions 0, 1, 2</p>
             </div>
         </div>
-        <p style="margin-top:14px;">And the never-ending <code>while</code>: no error at all, it just runs forever. Red Stop button.</p>
+        <p style="margin-top:14px;">And the never-ending <code>while</code>: forget <code>i = i + 1</code> and there's no error at all, it just runs forever. Red Stop button.</p>
     </div>
 </div>
 
@@ -628,7 +643,7 @@ Race done: 750 cm</span></div>
         <div class="tier-row" style="max-width:980px; margin:22px auto 30px;">
             <div class="tier tier-core">
                 <h3>🟢 Core (Required)</h3>
-                <p>Predict <code>range()</code>, plan a square with a loop, stop before a wall with <code>while</code>, and check a list of sensor readings.</p>
+                <p>Predict counting loops, plan a square with a loop, stop before a wall with <code>while</code>, and check a list of sensor readings.</p>
             </div>
             <div class="tier tier-stretch">
                 <h3>🔵 Stretch</h3>
@@ -655,8 +670,10 @@ Race done: 750 cm</span></div>
         <div class="ticket-grid cols-2" id="ticket">
             <div class="ticket-q">
                 <p><span class="qn">1</span>How many times does this print, and what's the first number?</p>
-                <div class="code-block"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
-    <span class="fn">print</span>(i)</div>
+                <div class="code-block">i <span class="op">=</span> <span class="num">0</span>
+<span class="kw">while</span> i <span class="op">&lt;</span> <span class="num">4</span>:
+    <span class="fn">print</span>(i)
+    i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span></div>
                 <div class="ticket-ans">✓ 4 times, starting at <code>0</code> (0 1 2 3).</div>
             </div>
             <div class="ticket-q">

@@ -378,8 +378,10 @@ TURN_FIX <span class="op">=</span> <span class="num">1.0</span>    <span class="
     <span class="fn">Wait</span>(<span class="num">300</span>)
 
 <span class="fn">Wait</span>(<span class="num">2000</span>)
-<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):        <span class="cm"># spin test: 4 quarter turns</span>
-    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)</pre>
+i <span class="op">=</span> <span class="num">1</span>                  <span class="cm"># spin test: 4 quarter turns</span>
+<span class="kw">while</span> i <span class="op">&lt;=</span> <span class="num">4</span>:
+    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)
+    i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span></pre>
         </div>
 
         <div class="steps">
@@ -427,14 +429,16 @@ TURN_FIX <span class="op">=</span> <span class="num">1.0</span>    <span class="
             <div class="section-time">~10 min</div>
         </div>
 
-        <p>Mark the start corner with tape. Then replace the spin-test loop at the bottom of your file with the square:</p>
+        <p>Mark the start corner with tape. Then replace the spin-test loop at the bottom of your file (the last four lines) with the square:</p>
 
         <div class="code-wrap">
-            <div class="code-label">replace the last two lines</div>
+            <div class="code-label">replace the last four lines</div>
             <button class="copy-btn" onclick="copyCode(this)">copy</button>
-<pre><span class="kw">for</span> side <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
+<pre>side <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> side <span class="op">&lt;=</span> <span class="num">4</span>:
     <span class="fn">drive_cm</span>(<span class="num">50</span>, <span class="num">25</span>)
-    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)</pre>
+    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)
+    side <span class="op">=</span> side <span class="op">+</span> <span class="num">1</span></pre>
         </div>
 
         <p>Put the back of the robot on the start mark and run it. Measure how far the robot ends up from the start mark (any direction).</p>

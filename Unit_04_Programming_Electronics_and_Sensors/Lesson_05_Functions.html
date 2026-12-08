@@ -326,7 +326,7 @@
 <span class="out">120</span></div>
         </div>
 
-        <p style="color:#8be9fd; font-size:1.05rem;">You've been <em>calling</em> functions since day one: <code>print()</code>, <code>type()</code>, <code>range()</code>. Today you <em>write</em> them.</p>
+        <p style="color:#8be9fd; font-size:1.05rem;">You've been <em>calling</em> functions since day one: <code>print()</code>, <code>type()</code>, <code>len()</code>. Today you <em>write</em> them.</p>
     </div>
 </div>
 
@@ -385,7 +385,7 @@
 <span class="out">Beep! Beep!
 Beep! Beep!</span></div>
                 <ul class="bullet-list">
-                    <li><code>def</code>, a name, <code>()</code>, a colon. Then indent, like <code>if</code> and <code>for</code>.</li>
+                    <li><code>def</code>, a name, <code>()</code>, a colon. Then indent, like <code>if</code> and <code>while</code>.</li>
                     <li><strong>Defining</strong> it teaches Python the recipe. It doesn't run yet.</li>
                     <li><strong>Calling</strong> it, <code>beep()</code>, runs it. Call it as many times as you want.</li>
                 </ul>
@@ -471,8 +471,10 @@ Hello, Mr. B</span>
 required positional argument: 'name'</span></div>
                     <p>One way to do #2:</p>
                     <div class="code-block" style="padding:10px 14px; border-color:#50fa7b;"><span class="kw">def</span> <span class="fn">greet</span>(name, times):
-    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(times):
-        <span class="fn">print</span>(<span class="str">"Hello,"</span>, name)</div>
+    count <span class="op">=</span> <span class="num">0</span>
+    <span class="kw">while</span> count <span class="op">&lt;</span> times:
+        <span class="fn">print</span>(<span class="str">"Hello,"</span>, name)
+        count <span class="op">=</span> count <span class="op">+</span> <span class="num">1</span></div>
                 </div>
             </div>
         </div>
@@ -572,9 +574,11 @@ d <span class="op">=</span> <span class="fn">FwdDist</span>()          <span cla
     <span class="fn">Wait</span>(<span class="num">500</span>)
     <span class="fn">Stop</span>()
 
-<span class="kw">for</span> side <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
+side <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> side <span class="op">&lt;=</span> <span class="num">4</span>:
     <span class="fn">forward</span>(<span class="num">1500</span>)
-    <span class="fn">turn_left</span>()</div>
+    <span class="fn">turn_left</span>()
+    side <span class="op">=</span> side <span class="op">+</span> <span class="num">1</span></div>
             </div>
             <div>
                 <div class="box-green">

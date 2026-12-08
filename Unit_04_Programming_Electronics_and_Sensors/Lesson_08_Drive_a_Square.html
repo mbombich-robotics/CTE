@@ -319,9 +319,11 @@
         <p class="subtitle">Four sides, four turns, one loop. Can you end where you started?</p>
 
         <div style="margin:32px auto; max-width:620px;">
-            <div class="code-block" style="text-align:left; font-size:1.1rem;"><span class="kw">for</span> side <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
+            <div class="code-block" style="text-align:left; font-size:1.1rem;">side <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> side <span class="op">&lt;=</span> <span class="num">4</span>:
     <span class="fn">drive_cm</span>(<span class="num">50</span>, <span class="num">25</span>)
-    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)</div>
+    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)
+    side <span class="op">=</span> side <span class="op">+</span> <span class="num">1</span></div>
         </div>
 
         <p style="color:#8be9fd; font-size:1.05rem;">Yesterday you taught the robot to go straight. Today it learns to turn.</p>
@@ -471,9 +473,11 @@ TURN_FIX <span class="op">=</span> <span class="num">1.0</span>   <span class="c
             </div>
             <div>
                 <p>With a loop (Lesson 4.4):</p>
-                <div class="code-block" style="font-size:1.05rem;"><span class="kw">for</span> side <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
+                <div class="code-block" style="font-size:1.05rem;">side <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> side <span class="op">&lt;=</span> <span class="num">4</span>:
     <span class="fn">drive_cm</span>(<span class="num">50</span>, <span class="num">25</span>)
-    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)</div>
+    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)
+    side <span class="op">=</span> side <span class="op">+</span> <span class="num">1</span></div>
                 <div class="box">
                     <h3>Your file</h3>
                     <p style="margin-bottom:0;">New file, your name: <code>square_maria.py</code>, saved on the Pico. Copy your <code>LEFT_TRIM</code> number from your <code>straight_</code> file so you keep yesterday's tuning.</p>
@@ -491,8 +495,10 @@ TURN_FIX <span class="op">=</span> <span class="num">1.0</span>   <span class="c
         <div class="grid-2">
             <div>
                 <p>Test turns <strong>without</strong> driving. Line the robot up along a tape line, then:</p>
-                <div class="code-block" style="font-size:1.05rem;"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
-    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)</div>
+                <div class="code-block" style="font-size:1.05rem;">i <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> i <span class="op">&lt;=</span> <span class="num">4</span>:
+    <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)
+    i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span></div>
                 <p>Four quarter turns = one full turn. It should end facing <strong>exactly</strong> the way it started.</p>
             </div>
             <div>
@@ -544,8 +550,10 @@ corner <span class="num">4</span>: <span class="num">12</span>° off</div>
         <div class="bug-grid">
             <div class="box-purple">
                 <h3>200 cm straight</h3>
-                <div class="code-block" style="border-color:#bd93f9;"><span class="kw">for</span> side <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
+                <div class="code-block" style="border-color:#bd93f9;">side <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> side <span class="op">&lt;=</span> <span class="num">4</span>:
     <span class="fn">drive_cm</span>(<span class="num">50</span>, <span class="num">25</span>)
+    side <span class="op">=</span> side <span class="op">+</span> <span class="num">1</span>
 <span class="fn">turn_left</span>(<span class="num">90</span>, <span class="num">15</span>)</div>
                 <p style="margin-bottom:0;">The turn isn't indented, so it's not in the loop. It drives 4 sides, then turns once</p>
             </div>
@@ -556,8 +564,9 @@ corner <span class="num">4</span>: <span class="num">12</span>° off</div>
             </div>
             <div class="box-purple">
                 <h3>Three sides</h3>
-                <div class="code-block" style="border-color:#bd93f9;"><span class="kw">for</span> side <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>):</div>
-                <p style="margin-bottom:0;"><code>range(3)</code> runs 3 times: 0, 1, 2. A square needs <code>range(4)</code></p>
+                <div class="code-block" style="border-color:#bd93f9;">side <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> side <span class="op">&lt;</span> <span class="num">4</span>:</div>
+                <p style="margin-bottom:0;">Starting at 1, <code>&lt; 4</code> runs for 1, 2, 3 only. A square needs <code>&lt;= 4</code></p>
             </div>
         </div>
     </div>
@@ -610,10 +619,12 @@ C  DriveSpd(-15, -15)</div>
             </div>
             <div class="ticket-q">
                 <p><span class="qn">3</span>How many times does <code>turn_left</code> run?</p>
-                <div class="code-block">for side in range(4):
+                <div class="code-block">side = 1
+while side &lt;= 4:
     drive_cm(50, 25)
-    turn_left(90, 15)</div>
-                <div class="ticket-ans">✓ 4 times. Both indented lines run on every pass.</div>
+    turn_left(90, 15)
+    side = side + 1</div>
+                <div class="ticket-ans">✓ 4 times (side = 1, 2, 3, 4). Every indented line runs on each pass.</div>
             </div>
             <div class="ticket-q">
                 <p><span class="qn">4</span>Your spin test turns only about 80° each time. Which number do you change, and up or down?</p>
