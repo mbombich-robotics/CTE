@@ -19,7 +19,7 @@
 // ============================================
 // CONFIGURATION
 // ============================================
-const BACKEND_VERSION = 'v2.14.98';
+const BACKEND_VERSION = 'v2.14.99';
 
 // Shared secret — must match CONFIG.TEACHER_TOKEN in teacher-portal.js
 const TEACHER_TOKEN = 'rp-portal-teach-2026';
@@ -446,6 +446,9 @@ function doPost(e) {
 
       case 'sendReminders':
         return jsonResponse(sendRemindersWeb(data));
+
+      case 'setNoCount':
+        return jsonResponse(handleSetNoCount(data));
 
       case 'getAIFeedback':
         return jsonResponse(getAIFeedback(data));
@@ -1507,6 +1510,7 @@ function loadAllData() {
     quizzes:      quizzes,           // new — keyed by quizId
     quizSettings: quizSettings,      // excluded questions + scored max per quiz
     safetyQuizzes: safetyQuizzes,    // [{id, name, questionCount}] — pass/fail, rows in quizzes[id]
+    noCount:      noCountMap_(),     // { emailLower: [deliverableId] } — excused (accommodations)
     summary: {
       totalStudents:     Math.max(0, students.length - 1),
       totalReflections:  Math.max(0, reflections.length - 1),
@@ -1623,6 +1627,26 @@ function saveGrades(grades) {
           if (grade !== '') sheet.getRange(i + 1, 10).setValue(parseFloat(grade));
           if (feedback !== '') sheet.getRange(i + 1, 11).setValue(feedback);
           if (grade !== '' || feedback !== '') sheet.getRange(i + 1, 12).setValue(gradedAt);
+          // Manual grade on work that was never turned in: mark it completed so it
+          // stops counting as missing (and stops reminder emails).
+          if (gradeData.manual && grade !== '' && data[i][7] !== 'completed') {
+            sheet.getRange(i + 1, 8, 1, 2).setValues([['completed', data[i][8] || gradedAt]]);
+          }
+          found = true;
+          rowsUpdated++;
+        }
+      }
+
+      // Manual grade for a student with no row at all: create one.
+      if (!found && gradeData.manual && grade !== '') {
+        const name = studentNameFor_(email);
+        if (name) {
+          sheet.appendRow([
+            email, name, assignmentId, gradeData.title || ('Deliverable ' + assignmentId),
+            'Graded by teacher — no portfolio submission', '', '', 'completed', gradedAt,
+            parseFloat(grade), feedback || '', gradedAt
+          ]);
+          logActivity('TEACHER_GRADE', email, 'Manual grade ' + grade + ' for deliverable ' + assignmentId + ' (no submission)');
           found = true;
           rowsUpdated++;
         }
@@ -1634,6 +1658,47 @@ function saveGrades(grades) {
 
   logActivity('GRADES', 'teacher', `Saved ${grades.length} grades — ${rowsUpdated} rows updated, ${missed.length} missed`);
   return { success: true, count: grades.length, rowsUpdated, missed };
+}
+
+function studentNameFor_(email) {
+  const rows = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAMES.STUDENTS).getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (rows[i][0] === email) return rows[i][1] || email;
+  }
+  return '';
+}
+
+// ── No Count (accommodations) ───────────────────────────────────────────────
+// Per-student deliverables the teacher has excused. They leave the Behind count,
+// reminder emails and grade totals. Stored in Script Properties as
+// NO_COUNT = JSON { "<email lowercase>": [deliverableId, ...] }.
+function noCountMap_() {
+  try {
+    return JSON.parse(PropertiesService.getScriptProperties().getProperty('NO_COUNT') || '{}') || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function handleSetNoCount(data) {
+  if (data.token !== TEACHER_TOKEN) return { error: 'Unauthorized' };
+  const email = String(data.email || '').toLowerCase().trim();
+  const id = Number(data.deliverableId);
+  if (!email || isNaN(id)) return { error: 'Missing email or deliverableId' };
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const map = noCountMap_();
+    const ids = (map[email] || []).filter(x => x !== id);
+    if (data.noCount) ids.push(id);
+    if (ids.length) map[email] = ids.sort((a, b) => a - b); else delete map[email];
+    PropertiesService.getScriptProperties().setProperty('NO_COUNT', JSON.stringify(map));
+    logActivity('NO_COUNT', email, (data.noCount ? 'No Count: ' : 'Counts again: ') + 'deliverable ' + id);
+    return { success: true, email, deliverableId: id, noCount: !!data.noCount, ids: map[email] || [] };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /**

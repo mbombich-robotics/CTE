@@ -6,7 +6,7 @@
 // ============================================
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.9.83',
+    VERSION: 'v2.9.84',
 
     // Google OAuth Client ID (same as student portals)
     GOOGLE_CLIENT_ID: '1002661691088-8g0dskdehhmgc8jigbua15l3ih7td4ka.apps.googleusercontent.com',
@@ -340,10 +340,12 @@ function escHtml(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function renderGradeSection(courseKey, deliverableId, maxPoints, existingGrade, existingFeedback, email) {
+// manualTitle: set when grading work that was never turned in (creates the sheet row).
+function renderGradeSection(courseKey, deliverableId, maxPoints, existingGrade, existingFeedback, email, manualTitle = '') {
     const rubric = RUBRICS[courseKey]?.[deliverableId];
+    const manualAttrs = manualTitle ? ` data-manual="1" data-title="${escHtml(manualTitle)}"` : '';
     const gradeInputHtml = `
-        <input type="number" class="grade-input" data-type="deliverable" data-id="${deliverableId}" data-email="${email}"
+        <input type="number" class="grade-input" data-type="deliverable" data-id="${deliverableId}" data-email="${email}"${manualAttrs}
                value="${existingGrade}" min="0" max="${maxPoints}" step="1"
                style="width: 60px; padding: 4px 8px; border: 1px solid var(--gray-300); border-radius: 4px;">
         <span style="color: var(--gray-500); font-size: 12px;">/ ${maxPoints} pts</span>`;
@@ -357,7 +359,7 @@ function renderGradeSection(courseKey, deliverableId, maxPoints, existingGrade, 
         return `
             <div class="grade-section" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--gray-200);">
                 <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 8px;">
-                    <label style="font-size: 13px; font-weight: 500;">Grade:</label>
+                    <label style="font-size: 13px; font-weight: 500;">${manualTitle ? 'Grade without a submission:' : 'Grade:'}</label>
                     ${gradeInputHtml}
                 </div>
                 ${feedbackHtml}
@@ -428,6 +430,51 @@ function saveWeekSettings() {
 function isDeliverableRequired(courseId, deliverableId) {
     return !(weekSettings[courseId]?.skipDeliverables || []).includes(deliverableId);
 }
+
+// No Count (accommodations): per-student excused deliverables, stored by the backend.
+// Excused work leaves the Behind count, reminder emails and grade-report totals.
+function isNoCount(email, deliverableId) {
+    const ids = state.rawData?.noCount?.[String(email || '').toLowerCase().trim()] || [];
+    return ids.map(Number).includes(Number(deliverableId));
+}
+
+async function setNoCount(email, deliverableId, noCount) {
+    const course = CONFIG.COURSES?.[state.activeCourse];
+    const label = (TRACK_DELIVERABLES[state.activeCourse] || []).find(d => d.id === deliverableId)?.label || ('Deliverable ' + deliverableId);
+    const name = state.students.find(s => s.email === email)?.name || email;
+    if (noCount && !confirm(`No Count "${label}" for ${name}?\n\nIt won't count as missing, won't be in reminder emails, and won't count toward their grade.`)) return;
+    try {
+        const res = await fetch(course.apiUrl, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'setNoCount', token: CONFIG.TEACHER_TOKEN, email, deliverableId, noCount })
+        });
+        const data = await res.json();
+        if (!data.success) {
+            showToast('No Count failed: ' + (data.error || 'update the Apps Script to v2.14.99'), 'error', 6000);
+            return;
+        }
+        if (!state.rawData.noCount) state.rawData.noCount = {};
+        state.rawData.noCount[String(email).toLowerCase().trim()] = data.ids;
+        processStudentData();
+        applyFilters();
+        if (document.getElementById('gradeEntryModal')?.classList.contains('active'))  refreshGradeView();
+        if (document.getElementById('gradeReportModal')?.classList.contains('active')) updateGradeReport();
+        if (document.getElementById('studentModal')?.classList.contains('active') && state.detailEmail) openStudentDetail(state.detailEmail);
+        showToast(noCount ? `No Count: ${label} for ${name}` : `${label} counts again for ${name}`, 'success');
+    } catch (err) {
+        showToast('No Count error: ' + (err.message || err), 'error', 5000);
+    }
+}
+
+function noCountButtonHtml(email, deliverableId) {
+    const on = isNoCount(email, deliverableId);
+    return `<button onclick="setNoCount('${email.replace(/'/g, "\\'")}', ${deliverableId}, ${!on})"
+                style="padding:4px 10px; background:${on ? 'var(--gray-100)' : 'transparent'}; border:1px solid var(--gray-400); border-radius:4px; cursor:pointer; font-size:11px; color:var(--gray-700); display:inline-flex; align-items:center; gap:5px; white-space:nowrap;">
+                <i class="fas ${on ? 'fa-undo' : 'fa-ban'}"></i> ${on ? 'Undo No Count' : 'No Count'}
+            </button>`;
+}
+
+const NO_COUNT_BADGE = '<span class="status-badge" style="background:var(--gray-100); color:var(--gray-600); border:1px solid var(--gray-300);">No Count</span>';
 
 // Every required deliverable whose deadline has passed. Deadline = the due date in
 // schedule-data.json when there is one (active course only), otherwise Friday 3 PM
@@ -885,7 +932,7 @@ function processStudentData() {
         let points = 0;
         if (state.rawData.deliverables) {
             state.rawData.deliverables
-                .filter(d => d[0] === email && d[7] === 'completed')
+                .filter(d => d[0] === email && d[7] === 'completed' && !isNoCount(email, d[2]))
                 .forEach(d => {
                     const id = d[2];
                     // Use teacher grade (column J = index 9) if available, otherwise default points
@@ -900,9 +947,11 @@ function processStudentData() {
         // appear on-track if they had SOME completed items even if the specific past-due one
         // was missing. Now we check each expected deliverable by ID.
         // Every deliverable past its deadline is checked (not just the first one in its week).
-        const missing = dueList.filter(d => !completedIdSet.has(d.id));
+        // No Count deliverables (accommodations) are not due for this student at all.
+        const myDue = dueList.filter(d => !isNoCount(email, d.id));
+        const missing = myDue.filter(d => !completedIdSet.has(d.id));
         const missingTitles = missing.map(d => d.label);   // sent with reminder emails so they match this count
-        const dueCount = dueList.length;
+        const dueCount = myDue.length;
         const dueDone = dueCount - missing.length;
         const totalBehind = missing.length;
 
@@ -1285,6 +1334,7 @@ function openStudentDetail(email) {
                 <div class="item-card" style="${dBorderStyle}">
                     <div class="item-header">
                         <span class="item-title">${delLabel}</span>
+                        ${isNoCount(email, id) ? NO_COUNT_BADGE : ''}
                         <span class="item-status status-badge ${dStatusClass}">${dStatusLabel}</span>
                     </div>
                     <div class="item-content" id="${contentId}" data-expanded="false">
@@ -1292,7 +1342,7 @@ function openStudentDetail(email) {
                     </div>
                     ${needsExpand ? `<button onclick="toggleDeliverableContent('${contentId}', ${id})" style="margin-top: 8px; padding: 4px 12px; background: var(--gray-100); border: 1px solid var(--gray-300); border-radius: 4px; cursor: pointer; font-size: 12px; color: var(--primary);">Show More</button>` : ''}
                     ${aiBriefBtn}
-                    ${unsubmitBtn}
+                    <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">${unsubmitBtn}${noCountButtonHtml(email, id)}</div>
                     ${renderGradeSection(state.activeCourse, id, maxPoints, existingGrade, existingFeedback, email)}
                 </div>
             `;
@@ -1320,22 +1370,39 @@ function openStudentDetail(email) {
                 </div>
             `;
         } else if (draft && draft.status === 'in-progress' && (draft.content || draft.criteria)) {
+            const nc = isNoCount(email, id);
+            const maxPoints = course.deliverablePoints?.[id] || 50;
             deliverablesPanel.innerHTML += `
-                <div class="item-card" style="border-left: 3px solid var(--warning);">
+                <div class="item-card" style="border-left: 3px solid ${nc ? 'var(--gray-300)' : 'var(--warning)'};">
                     <div class="item-header">
                         <span class="item-title">${delLabel}</span>
-                        <span class="item-status status-badge status-behind">In Progress</span>
+                        ${nc ? NO_COUNT_BADGE : '<span class="item-status status-badge status-behind">In Progress</span>'}
                     </div>
                     <div class="item-content">
                         ${(draft.criteria || draft.wiring) ? renderStructuredContent(draft, draft.content) : `<div style="white-space: pre-wrap;">${(draft.content || '').substring(0, 300)}${draft.content?.length > 300 ? '...' : ''}</div>`}
                     </div>
+                    <div style="margin-top:8px;">${noCountButtonHtml(email, id)}</div>
+                    ${nc ? '' : renderGradeSection(state.activeCourse, id, maxPoints, '', '', email, delLabel)}
                 </div>
             `;
         } else {
             // No submission, no draft — placeholder for teacher to record an email submission URL
             const skipped = !isDeliverableRequired(state.activeCourse, id);
-            if (!skipped) {
+            const nc = isNoCount(email, id);
+            if (!skipped && nc) {
+                deliverablesPanel.innerHTML += `
+                    <div class="item-card" style="opacity: 0.85; border-left: 3px dashed var(--gray-300);">
+                        <div class="item-header">
+                            <span class="item-title">${delLabel}</span>
+                            ${NO_COUNT_BADGE}
+                        </div>
+                        <div class="item-content"><em>No Count for this student: not missing, no reminders, not in their grade.</em></div>
+                        <div style="margin-top:8px;">${noCountButtonHtml(email, id)}</div>
+                    </div>
+                `;
+            } else if (!skipped) {
                 const urlInputId = `email-url-${email.replace(/[^a-zA-Z0-9]/g,'-')}-${id}`;
+                const maxPoints = course.deliverablePoints?.[id] || 50;
                 deliverablesPanel.innerHTML += `
                     <div class="item-card" style="opacity: 0.85; border-left: 3px dashed var(--gray-400);">
                         <div class="item-header">
@@ -1343,6 +1410,8 @@ function openStudentDetail(email) {
                             <span class="item-status status-badge status-very-behind">Not Submitted</span>
                         </div>
                         <div class="item-content"><em>Student has not submitted via the portfolio.</em></div>
+                        <div style="margin-top:8px;">${noCountButtonHtml(email, id)}</div>
+                        ${renderGradeSection(state.activeCourse, id, maxPoints, '', '', email, delLabel)}
                         <div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--gray-200);">
                             <label style="font-size:12px; color:var(--gray-600); display:block; margin-bottom:4px;">Recorded an email submission? Paste the URL here:</label>
                             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -1620,7 +1689,9 @@ async function saveStudentGrades() {
                 type: input.dataset.type,
                 assignmentId: parseInt(input.dataset.id),
                 grade: input.value,
-                feedback: feedbackEl?.value || ''
+                feedback: feedbackEl?.value || '',
+                manual: input.dataset.manual === '1',
+                title: input.dataset.title || ''
             });
         }
     });
@@ -1769,6 +1840,10 @@ function updateGradeReport() {
         // Deliverable grades
         reportDeliverables.forEach(del => {
             const d = del.id;
+            if (isNoCount(email, d)) {
+                row.push(`<td style="padding: 6px 8px; text-align: center; color: var(--gray-400);" title="No Count">NC</td>`);
+                return;
+            }
             const { grade, isCompleted } = deliverableGrade(d);
             const maxPts = course.deliverablePoints?.[d];
 
@@ -2298,6 +2373,10 @@ function loadGradeTable() {
             status = '<span class="status-badge status-behind">In Progress</span>';
         }
 
+        const nc = isNoCount(student.email, assignmentId);
+        if (nc) status = NO_COUNT_BADGE;
+        if (!isSubmitted) status += `<div style="margin-top:4px;">${noCountButtonHtml(student.email, assignmentId)}</div>`;
+
         if (practicalQuiz) {
             // Practicals submitted before the backend recorded Verify Work scores: use the score the student saw.
             if (isSubmitted && aiGrade === '' && draft?.aiScore !== undefined) aiGrade = draft.aiScore;
@@ -2319,10 +2398,14 @@ function loadGradeTable() {
                 <td>${status}${isSubmitted && assignmentId !== 10 ? `<div style="margin-top:4px;">${regradeButtonHtml(student.email, assignmentId)}</div>` : ''}</td>
                 <td style="text-align:center; color: var(--gray-600); font-weight:500;">${aiGrade !== '' ? aiGrade : '—'}</td>
                 <td>
-                    <input type="number" class="adjustment-input" data-email="${student.email}"
+                    ${isSubmitted ? `<input type="number" class="adjustment-input" data-email="${student.email}"
                            value="0" step="1"
                            style="width: 70px; padding: 6px 8px; border: 1px solid var(--gray-300); border-radius: 6px; text-align:center;"
-                           oninput="updateFinalScore(this)">
+                           oninput="updateFinalScore(this)">`
+                    : nc ? '' : `<input type="number" class="adjustment-input manual-grade-input" data-email="${student.email}"
+                           value="" step="1" min="0" placeholder="grade" title="Grade without a submission"
+                           style="width: 70px; padding: 6px 8px; border: 1px dashed var(--gray-400); border-radius: 6px; text-align:center;"
+                           oninput="updateFinalScore(this)">`}
                 </td>
                 <td class="final-score-cell" data-base="${aiNum !== null ? aiNum : ''}"
                     style="text-align:center; font-weight:600; color: var(--primary);">${finalDisplay}</td>
@@ -2347,7 +2430,7 @@ function updateFinalScore(adjInput) {
 
 function applyGlobalAdjustment() {
     const val = document.getElementById('globalAdjustment').value;
-    document.querySelectorAll('#gradeTableBody .adjustment-input').forEach(input => {
+    document.querySelectorAll('#gradeTableBody .adjustment-input:not(.manual-grade-input)').forEach(input => {
         input.value = val;
         updateFinalScore(input);
     });
@@ -2367,6 +2450,15 @@ async function saveAllGrades() {
         const adjustmentInput = row.querySelector('.adjustment-input');
         const feedbackInput = row.querySelector('.feedback-input');
         const feedback = feedbackInput?.value || '';
+
+        // Not submitted: the box holds a grade, not an adjustment (creates the sheet row)
+        if (adjustmentInput?.classList.contains('manual-grade-input')) {
+            if (adjustmentInput.value !== '') {
+                const delLabel = (TRACK_DELIVERABLES[state.activeCourse] || []).find(d => d.id === assignmentId)?.label || '';
+                grades.push({ email, type, assignmentId, grade: parseFloat(adjustmentInput.value), feedback, manual: true, title: delLabel });
+            }
+            return;
+        }
 
         // Only save rows where the student has a grading basis (submitted) or has feedback
         if (aiGradeStr !== '' || feedback) {
@@ -2550,7 +2642,7 @@ function loadReviewCards() {
         const draft = student.fullState?.deliverables?.[assignmentId];
         if (!submitted || submitted[7] !== 'completed') {
             skipped++;
-            cards.push(renderPlaceholderCard(student, quiz ? quizQuestionLine(quiz, student.email, '', maxPts) : ''));
+            cards.push(renderPlaceholderCard(student, quiz ? quizQuestionLine(quiz, student.email, '', maxPts) : '', assignmentId, maxPts));
             return;
         }
 
@@ -2575,10 +2667,22 @@ function loadReviewCards() {
     `;
 }
 
-function renderPlaceholderCard(student, extraHtml = '') {
+function renderPlaceholderCard(student, extraHtml = '', assignmentId = null, maxPts = 0) {
     const slug = student.email.replace(/[^a-zA-Z0-9]/g, '-');
+    const statusId = `ss-${slug}`;
+    const nc = assignmentId !== null && isNoCount(student.email, assignmentId);
+    const esc = student.email.replace(/'/g, "\\'");
+    const gradeBox = (assignmentId === null || nc) ? '' : `
+      <input type="number" class="review-grade-input" id="rg-${slug}" placeholder="grade" title="Grade without a submission"
+             data-email="${student.email}" data-assignment="${assignmentId}" data-status="${statusId}" data-manual="1"
+             min="0" max="${maxPts}" step="1" oninput="markCardUnsaved('${statusId}')"
+             style="width:65px; padding:4px 6px; border:1px dashed var(--gray-400); border-radius:5px; font-size:14px; text-align:center;">
+      <span style="font-size:12px; color:var(--gray-500);">/ ${maxPts}</span>
+      <span id="${statusId}" style="font-size:11px; color:var(--gray-400);"></span>
+      <button onclick="saveStudentGradeInline('${esc}', ${assignmentId}, '${statusId}')"
+              style="padding:4px 12px; background:var(--primary); color:white; border:none; border-radius:5px; font-size:12px; font-weight:600; cursor:pointer;">Save</button>`;
     return `
-<div class="review-card" id="rcard-${slug}" style="opacity:0.55;">
+<div class="review-card" id="rcard-${slug}" style="opacity:${nc ? '0.55' : '0.8'};">
   <div class="review-card-header">
     <div style="display:flex; align-items:center; gap:10px;">
       <div class="avatar" style="opacity:0.5;">${getInitials(student.name)}</div>
@@ -2588,7 +2692,11 @@ function renderPlaceholderCard(student, extraHtml = '') {
         ${extraHtml}
       </div>
     </div>
-    <span class="status-badge status-very-behind">Not Submitted</span>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+      ${gradeBox}
+      ${assignmentId !== null ? noCountButtonHtml(student.email, assignmentId) : ''}
+      ${nc ? NO_COUNT_BADGE : '<span class="status-badge status-very-behind">Not Submitted</span>'}
+    </div>
   </div>
 </div>`;
 }
@@ -2687,7 +2795,9 @@ async function saveStudentGradeInline(email, assignmentId, statusId) {
             redirect: 'follow',
             body: JSON.stringify({
                 action: 'saveGrades',
-                grades: [{ email, type: 'deliverable', assignmentId, grade, feedback }]
+                grades: [{ email, type: 'deliverable', assignmentId, grade, feedback,
+                           manual: gradeEl?.dataset.manual === '1',
+                           title: (TRACK_DELIVERABLES[state.activeCourse] || []).find(d => d.id === assignmentId)?.label || '' }]
             })
         });
         const data = await res.json();
