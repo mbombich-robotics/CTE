@@ -1,168 +1,471 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Lesson 4.9: Teaching a Robot to Follow a Line (lineTracker.py)</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  :root {
-    --bg: #0f1b2d; --panel: #16263f; --ink: #eef3fb; --muted: #a9b8d0;
-    --accent: #ffcc33; --accent2: #4fd1c5; --pink: #ff7aa2; --blue: #6aa8ff;
-    --code-bg: #0b1424; --code-border: #2c4266; --tip-bg: #fff6d6; --tip-ink: #3a2e00;
-    --black-tape: #111; --floor: #e9edf3;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #070d17; overflow: hidden;
-    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); }
-  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
-  #stage { width: 1280px; height: 720px; position: relative; transform-origin: center center;
-    background: radial-gradient(circle at 85% 10%, #1d3557 0%, var(--bg) 55%); border-radius: 14px;
-    box-shadow: 0 10px 60px rgba(0,0,0,.6); overflow: hidden; }
-  .slide { position: absolute; inset: 0; padding: 38px 56px 70px; display: none; flex-direction: column; }
-  .slide.active { display: flex; animation: fadein .35s ease; }
-  .slide:not(.active) { display: none !important; }
-  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  h1 { font-size: 40px; margin: 0 0 6px; color: var(--accent); letter-spacing: .3px; }
-  h2 { font-size: 30px; margin: 0 0 14px; color: var(--accent); }
-  h2 .lines { font-size: 17px; color: var(--muted); font-weight: 500; margin-left: 10px; }
-  p, li { font-size: 21px; line-height: 1.42; margin: 0 0 9px; }
-  ul { margin: 4px 0 8px 0; padding-left: 26px; }
-  li { margin-bottom: 7px; }
-  b, strong { color: #fff; }
-  .muted { color: var(--muted); }
-  .kbd, code.i { font-family: Consolas, "Courier New", monospace; background: #22385c; color: #ffe08a;
-    padding: 1px 6px; border-radius: 5px; font-size: .92em; }
-  .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 30px; align-items: start; flex: 1; min-height: 0; }
-  .two.even { grid-template-columns: 1fr 1fr; }
-  .two.wide-left { grid-template-columns: 1.3fr 1fr; }
-  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Follow a Line</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Mono:wght@400;700&family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* code boxes */
-  .codebox { background: var(--code-bg); border: 2px solid var(--code-border); border-radius: 12px;
-    padding: 10px 0 12px; position: relative; box-shadow: inset 0 0 0 1px #0004; overflow: hidden; }
-  .codebox::before { content: attr(data-title); display: block; font: 600 13px "Segoe UI", Arial;
-    color: var(--muted); padding: 0 16px 8px; border-bottom: 1px solid var(--code-border); margin-bottom: 8px; }
-  .codebox pre { margin: 0; font-family: Consolas, "Courier New", monospace; font-size: 17px; line-height: 1.42;
-    white-space: pre; color: #dfe8f7; }
-  .codebox.small pre { font-size: 15px; line-height: 1.36; }
-  .codebox.tiny pre { font-size: 14px; line-height: 1.32; }
-  .ln { display: inline-block; width: 46px; text-align: right; padding-right: 12px; margin-right: 12px;
-    color: #5c7399; border-right: 1px solid #22385c; user-select: none; }
-  .row { display: block; padding-right: 14px; }
-  .row.hl { background: rgba(255, 204, 51, .14); box-shadow: inset 4px 0 0 var(--accent); }
-  .t-com { color: #7f93b3; font-style: italic; }
-  .t-str { color: #9be37a; }
-  .t-num { color: #ffb86b; }
-  .t-kw  { color: #ff7aa2; font-weight: 600; }
-  .t-bi  { color: #6ad1ff; }
-  .t-fn  { color: #ffd866; }
-  .t-const { color: #c39bff; }
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e6f0;
+            height: 100vh;
+            overflow: hidden;
+        }
 
-  /* tips */
-  .tip { background: var(--tip-bg); color: var(--tip-ink); border-radius: 12px; padding: 12px 16px 10px;
-    margin-top: 12px; border-left: 8px solid #f0b400; }
-  .tip h4 { margin: 0 0 4px; font-size: 18px; color: #7a5a00; }
-  .tip b, .tip strong, .card.paper b { color: inherit; }
-  .two > * { min-width: 0; }
-  .codebox pre { overflow-x: auto; }
-  .fitsvg { width: 100%; height: auto; }
-  .tip p, .tip li { font-size: 18px; line-height: 1.38; color: var(--tip-ink); margin-bottom: 5px; }
-  .tip code { font-family: Consolas, monospace; background: #ffe9a6; padding: 0 5px; border-radius: 4px; }
-  .warn { background: #ffe1e8; color: #5a0d22; border-left-color: #e0365f; }
-  .warn h4 { color: #a0123d; }
-  .warn code { background: #ffc7d4; }
-  .card { background: var(--panel); border-radius: 14px; padding: 16px 20px; border: 1px solid #2a4064; }
+        .presentation { width: 100%; height: 100vh; position: relative; }
 
-  table.t { border-collapse: collapse; width: 100%; font-size: 18px; }
-  table.t th { background: #22385c; color: var(--accent); text-align: left; padding: 7px 10px; }
-  table.t td { border-bottom: 1px solid #2a4064; padding: 6px 10px; vertical-align: top; }
-  table.t td.mono, .mono { font-family: Consolas, monospace; }
-  .pat { font-family: Consolas, monospace; letter-spacing: 3px; white-space: pre; }
+        .slide {
+            position: absolute; width: 100%; min-height: 100%;
+            display: none; flex-direction: column;
+            justify-content: flex-start; align-items: center;
+            padding: 48px 60px 115px 60px;
+            opacity: 0; transition: opacity 0.4s ease;
+            overflow-y: auto; overflow-x: hidden;
+        }
+        .slide.active { display: flex; opacity: 1; }
+        .slide-content { max-width: 1200px; width: 100%; }
 
-  /* nav */
-  #nav { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; display: flex; align-items: center;
-    justify-content: space-between; padding: 0 22px; background: rgba(0,0,0,.25); z-index: 5; }
-  #nav button { background: #22385c; color: var(--ink); border: 0; border-radius: 9px; padding: 8px 16px;
-    font-size: 16px; cursor: pointer; }
-  #nav button:hover { background: #2f4c7a; }
-  #counter { color: var(--muted); font-size: 15px; }
-  #progress { position: absolute; left: 0; bottom: 50px; height: 4px; background: var(--accent2);
-    transition: width .3s; z-index: 5; }
-  .hint { position: absolute; right: 24px; top: 16px; font-size: 13px; color: #5c7399; }
+        h1 {
+            font-family: 'Orbitron', sans-serif; font-size: 3.6rem; font-weight: 900;
+            color: #00d4ff; margin-bottom: 12px; text-transform: uppercase;
+            letter-spacing: 2px; text-shadow: 0 0 20px rgba(0,212,255,0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0,212,255,0.5); }
+            to   { text-shadow: 0 0 35px rgba(0,212,255,0.9); }
+        }
+        h2 {
+            font-family: 'Orbitron', sans-serif; font-size: 2.3rem; font-weight: 700;
+            color: #00d4ff; margin-bottom: 14px; text-transform: uppercase;
+        }
+        h3 { font-family: 'Exo 2', sans-serif; font-size: 1.4rem; font-weight: 700; color: #ff9500; margin-bottom: 10px; }
+        p { font-size: 1.15rem; line-height: 1.55; margin-bottom: 12px; color: #b8c5d6; }
+        .subtitle { font-size: 1.25rem; color: #ff9500; font-weight: 600; margin-bottom: 24px; }
 
-  /* graphics helpers */
-  svg text { font-family: "Segoe UI", Arial, sans-serif; }
-  .bigicon { font-size: 54px; }
-  .pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: 17px; }
-  .pill.good { background: #1f6f4a; } .pill.bad { background: #8a2340; } .pill.none { background: #44516a; }
+        .badge-pill {
+            display: inline-block; padding: 4px 14px; border-radius: 999px;
+            font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700;
+            background: rgba(255,149,0,0.15); border: 1px solid #ff9500; color: #ff9500;
+            margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px;
+        }
 
-  /* list-building animation */
-  .listrow { display: flex; gap: 10px; align-items: center; margin: 6px 0; }
-  .slot { width: 92px; height: 64px; border-radius: 10px; border: 2px dashed #3b5680; display: flex;
-    flex-direction: column; align-items: center; justify-content: center; font-family: Consolas, monospace; font-size: 18px; }
-  .slot small { font-family: "Segoe UI", Arial; font-size: 12px; color: var(--muted); }
-  .slide.active .slot.fill { animation: popin .5s both; }
-  .slot.fill { border: 2px solid var(--accent2); background: #12403f; }
-  @keyframes popin { 0% { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
-  .idx { width: 92px; text-align: center; color: var(--accent); font-family: Consolas, monospace; font-size: 16px; }
+        .objective-box {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1) 0%, rgba(0,212,255,0.04) 100%);
+            border: 2px solid #00d4ff; border-radius: 12px; padding: 20px; margin: 16px 0;
+            box-shadow: 0 0 25px rgba(0,212,255,0.12);
+        }
+        .objective-box h3 { color: #00d4ff; }
 
-  /* pointer animation (for s in sensors) */
-  .ptrwrap { position: relative; height: 150px; }
-  .ptr { position: absolute; top: 0; left: 0; width: 92px; text-align: center; color: var(--pink); font-weight: 700; font-size: 20px; }
-  .slide.active .ptr { animation: walk 6s steps(1) infinite; }
-  @keyframes walk { 0% { left: 0; } 20% { left: 102px; } 40% { left: 204px; } 60% { left: 306px; } 80% { left: 408px; } }
+        .bullet-list { list-style: none; padding-left: 0; }
+        .bullet-list li {
+            font-size: 1.12rem; margin: 12px 0; padding-left: 32px;
+            position: relative; color: #b8c5d6; line-height: 1.5;
+        }
+        .bullet-list li::before {
+            content: '▸'; position: absolute; left: 0;
+            color: #ff9500; font-size: 1.4rem; line-height: 1.1;
+        }
 
-  /* simulator */
-  .sensorbtn { width: 70px; height: 70px; border-radius: 50%; border: 4px solid #6c7f9e; background: var(--floor);
-    cursor: pointer; font-weight: 800; font-size: 22px; color: #333; transition: transform .1s; }
-  .sensorbtn:hover { transform: scale(1.07); }
-  .sensorbtn.on { background: var(--black-tape); color: #fff; border-color: var(--accent); }
-  .simout { font-size: 20px; line-height: 1.6; }
-  .simout .mono { background: #0b1424; padding: 2px 8px; border-radius: 6px; }
-  .casebox { padding: 8px 12px; border-radius: 10px; margin: 4px 0; border: 2px solid #2a4064; color: var(--muted); font-size: 17px; }
-  .casebox.lit { border-color: var(--accent); color: #fff; background: #2a3a1a; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 16px; }
+        .grid-tour { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; margin-top: 14px; align-items: center; }
 
-  /* cycle */
-  .slide.active .spin { animation: spin 16s linear infinite; transform-origin: 260px 230px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .slide.active .dash { animation: dash 2s linear infinite; }
-  @keyframes dash { to { stroke-dashoffset: -40; } }
-  .slide.active .bob { animation: bob 3s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateY(-6px); } }
+        .box {
+            background: rgba(0,212,255,0.05); border: 2px solid #00d4ff;
+            border-radius: 12px; padding: 18px 20px; box-shadow: 0 0 20px rgba(0,212,255,0.08);
+        }
+        .box-orange {
+            background: rgba(255,149,0,0.07); border: 2px solid #ff9500;
+            border-radius: 12px; padding: 18px 20px; box-shadow: 0 0 20px rgba(255,149,0,0.08);
+        }
+        .box-green {
+            background: rgba(80,250,123,0.07); border: 2px solid #50fa7b;
+            border-radius: 12px; padding: 18px 20px;
+        }
+        .box-purple {
+            background: rgba(189,147,249,0.07); border: 2px solid #bd93f9;
+            border-radius: 12px; padding: 18px 20px;
+        }
+        .box-green h3 { color: #50fa7b; }
+        .box-purple h3 { color: #bd93f9; }
 
-  .console { background: #000; color: #b6f5a6; font-family: Consolas, monospace; font-size: 16px; padding: 12px 14px;
-    border-radius: 10px; border: 2px solid #2a4064; white-space: pre; line-height: 1.45; }
-  .stepbtn { background: var(--accent2); color: #062b28; border: 0; border-radius: 9px; padding: 8px 16px; font-weight: 700; font-size: 16px; cursor: pointer; margin-right: 8px; }
-  tr.now td { background: rgba(79, 209, 197, .22); }
-</style>
+        .highlight { color: #00d4ff; font-weight: 700; }
+        .warning   { color: #ff9500; font-weight: 700; }
+        .success   { color: #50fa7b; font-weight: 700; }
+        .purple    { color: #bd93f9; font-weight: 700; }
+
+        code {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.9em;
+            color: #00d4ff; background: rgba(0,212,255,0.12); padding: 2px 6px; border-radius: 4px;
+            white-space: nowrap; font-variant-ligatures: none;
+        }
+
+        .code-block {
+            background: #0d1117; border: 2px solid #00d4ff; border-radius: 10px;
+            padding: 16px 20px; margin: 14px 0; overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace; font-size: 1rem; line-height: 1.7;
+            white-space: pre; font-variant-ligatures: none;
+        }
+        .kw  { color: #ff79c6; }
+        .fn  { color: #8be9fd; }
+        .str { color: #f1fa8c; }
+        .num { color: #bd93f9; }
+        .cm  { color: #6272a4; font-style: italic; }
+        .op  { color: #b8c5d6; }
+        .out { color: #50fa7b; }
+        .err { color: #ff5555; }
+
+        /* Real Screenshot Frame + Interactive Callouts */
+        .screenshot-wrap {
+            position: relative;
+            border: 2px solid #00d4ff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 212, 255, 0.25);
+            background: #1e1e1e;
+        }
+        .screenshot-wrap img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .hotspot {
+            position: absolute;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: #ff9500;
+            color: #0a0e27;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900; font-size: 0.9rem;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 14px rgba(255,149,0,0.9);
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            z-index: 5;
+        }
+        .hotspot:hover, .hotspot.active {
+            transform: scale(1.22);
+            background: #00d4ff;
+            box-shadow: 0 0 18px rgba(0,212,255,1);
+        }
+        .tour-item {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tour-item:hover, .tour-item.active {
+            border-color: #00d4ff;
+            background: rgba(0,212,255,0.12);
+            transform: translateX(4px);
+        }
+        .tour-num {
+            display: inline-block; width: 24px; height: 24px; line-height: 24px;
+            text-align: center; border-radius: 50%; background: #ff9500; color: #0a0e27;
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.8rem;
+            margin-right: 8px;
+        }
+        .tour-item.active .tour-num { background: #00d4ff; }
+
+        /* Interactive Reveal Buttons inside Slides */
+        .reveal-btn {
+            background: rgba(255,149,0,0.18);
+            border: 1px solid #ff9500;
+            color: #ff9500;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Exo 2', sans-serif;
+            box-shadow: none;
+            margin-top: 8px;
+        }
+        .reveal-btn:hover {
+            background: #ff9500;
+            color: #0a0e27;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255,149,0,0.35);
+        }
+        .hidden-answer {
+            display: none;
+            margin-top: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+        .hidden-answer.shown { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Interactive Bug Hunt */
+        .bug-line {
+            display: block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .bug-line:hover { background: rgba(255,255,255,0.08); }
+        .bug-line.wrong-pick { background: rgba(255,85,85,0.2); }
+        .bug-line.fixed-pick { background: rgba(80,250,123,0.18); }
+
+        .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 20px 0; text-align: left; }
+        .tier { border-radius: 12px; padding: 18px 20px; }
+        .tier h3 { margin-bottom: 8px; }
+        .tier p { font-size: 1.05rem; margin-bottom: 0; }
+        .tier-core      { background: rgba(80,250,123,0.07); border: 2px solid #50fa7b; }
+        .tier-core h3   { color: #50fa7b; }
+        .tier-stretch   { background: rgba(0,212,255,0.07); border: 2px solid #00d4ff; }
+        .tier-stretch h3 { color: #00d4ff; }
+        .tier-challenge { background: rgba(189,147,249,0.07); border: 2px solid #bd93f9; }
+        .tier-challenge h3 { color: #bd93f9; }
+
+        /* Controls */
+        .controls {
+            position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+            display: flex; justify-content: center; align-items: center; gap: 20px; z-index: 1000;
+        }
+        .nav-btn {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            border: none; color: #0a0e27; padding: 13px 28px; font-size: 1rem;
+            font-weight: 700; border-radius: 8px; cursor: pointer;
+            font-family: 'Exo 2', sans-serif; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,212,255,0.3);
+        }
+        .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,212,255,0.5); }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+
+        .slide-number {
+            position: fixed; bottom: 30px; left: 30px;
+            font-family: 'Space Mono', monospace; font-size: 1rem;
+            color: #00d4ff; z-index: 1000;
+        }
+
+        @media (max-width: 900px) {
+            h1 { font-size: 2.3rem; } h2 { font-size: 1.7rem; }
+            .slide { padding: 30px 16px 100px; }
+            .grid-2, .grid-tour, .tier-row { grid-template-columns: 1fr; }
+            .code-block { font-size: 0.9rem; padding: 14px 16px; }
+        }
+        .back-link {
+            position: fixed; top: 18px; right: 24px;
+            font-size: 0.78rem; font-weight: 700; color: #67e3ff;
+            text-decoration: none; background: rgba(0,212,255,0.15);
+            border: 1px solid rgba(0,212,255,0.35); padding: 5px 12px;
+            border-radius: 20px; z-index: 100; transition: background 0.2s;
+        }
+        .back-link:hover { background: rgba(0,212,255,0.3); }
+        /* Video slide */
+        .video-wrap {
+            width: min(960px, 100%, calc((100vh - 300px) * 16 / 9));
+            aspect-ratio: 16 / 9; margin: 18px auto 0;
+            border: 2px solid #00d4ff; border-radius: 12px; overflow: hidden;
+            background: #000; box-shadow: 0 0 30px rgba(0,212,255,0.25);
+        }
+        .video-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+        /* Type cards */
+        .type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 14px 0 6px; }
+        .type-card {
+            background: rgba(255,255,255,0.03); border: 2px solid; border-radius: 12px;
+            padding: 14px 16px; text-align: center;
+        }
+        .type-card h3 { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; margin-bottom: 4px; }
+        .type-card p { font-size: 1rem; margin-bottom: 8px; }
+        @media (max-width: 900px) { .type-grid { grid-template-columns: 1fr 1fr; } }
+        /* Exit ticket */
+        .ticket-grid { display: grid; gap: 14px; max-width: 980px; margin: 18px auto 0; text-align: left; }
+        .ticket-q {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(0,212,255,0.25);
+            border-left: 5px solid #00d4ff; border-radius: 10px; padding: 12px 18px;
+        }
+        .ticket-q p { margin-bottom: 4px; color: #e0e6f0; font-size: 1.12rem; }
+        .ticket-q .qn { font-family: 'Orbitron', sans-serif; font-weight: 900; color: #ff9500; margin-right: 10px; }
+        .ticket-q .code-block { display: inline-block; margin: 6px 0 2px; padding: 8px 16px; font-size: 1rem; line-height: 1.5; }
+        .ticket-ans { display: none; color: #50fa7b; font-weight: 700; margin-top: 4px; font-size: 1.02rem; }
+        .ticket-ans code { color: #50fa7b; background: rgba(80,250,123,0.12); }
+        .ticket-grid.show-answers .ticket-ans { display: block; }
+        .ticket-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 900px) { .ticket-grid.cols-2 { grid-template-columns: 1fr; } }
+        /* Operator tables + bug grid */
+        .op-table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+        .op-table th {
+            text-align: left; padding: 8px 12px; color: #00d4ff; font-family: 'Space Mono', monospace;
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 2px solid rgba(0,212,255,0.35);
+        }
+        .op-table td { padding: 8px 12px; border-bottom: 1px solid rgba(0,212,255,0.12); color: #b8c5d6; font-size: 1.08rem; }
+        .op-table td:first-child { font-family: 'JetBrains Mono', monospace; color: #ff79c6; font-weight: 700; font-size: 1.2rem; width: 90px; font-variant-ligatures: none; }
+        .bug-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 14px; }
+        .bug-grid .code-block { font-size: 0.95rem; padding: 10px 14px; }
+        @media (max-width: 900px) { .bug-grid { grid-template-columns: 1fr; } }
+        .op-table td:first-child { width: auto; white-space: nowrap; }
+    
+        /* ===== Lesson 4.9: Tom's classes mapped onto the standard look ===== */
+        :root { --accent: #ff9500; --accent2: #00d4ff; --muted: #b8c5d6; --floor: #e9edf3; --black-tape: #111; }
+        .slide svg { max-width: 100%; height: auto; }
+        /* everything on every slide 125% larger (nav buttons stay standard size) */
+        .slide-content { zoom: 1.25; }
+        .slide-content > p, .slide-content li { color: #b8c5d6; }
+        ul, ol { margin: 4px 0 10px 0; padding-left: 26px; }
+        li { font-size: 1.12rem; line-height: 1.5; margin-bottom: 7px; color: #b8c5d6; }
+        b, strong { color: #e0e6f0; }
+        .muted { color: #8a9bb3; }
+        h2 .lines { font-family: 'Space Mono', monospace; font-size: 0.95rem; color: #ff9500; font-weight: 700;
+            text-transform: none; margin-left: 10px; letter-spacing: 0; }
+        .kbd, code.i { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; color: #00d4ff;
+            background: rgba(0,212,255,0.12); padding: 2px 6px; border-radius: 4px; font-variant-ligatures: none; }
+        .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: start; margin-top: 10px; }
+        .two.even { grid-template-columns: 1fr 1fr; }
+        .two.wide-left { grid-template-columns: 1.3fr 1fr; }
+        .two > * { min-width: 0; }
+
+        /* code boxes (line-numbered) */
+        .codebox { background: #0d1117; border: 2px solid #00d4ff; border-radius: 10px; padding: 10px 0 12px;
+            overflow: hidden; margin: 6px 0; }
+        .codebox::before { content: attr(data-title); display: block; font: 700 0.8rem 'Space Mono', monospace;
+            color: #00d4ff; text-transform: uppercase; letter-spacing: 1px; padding: 0 16px 8px;
+            border-bottom: 1px solid rgba(0,212,255,0.25); margin-bottom: 8px; }
+        .codebox pre { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 1rem; line-height: 1.6;
+            white-space: pre; color: #e0e6f0; overflow-x: auto; font-variant-ligatures: none; }
+        .codebox.small pre { font-size: 0.9rem; line-height: 1.5; }
+        .codebox.tiny pre { font-size: 0.82rem; line-height: 1.45; }
+        .ln { display: inline-block; width: 46px; text-align: right; padding-right: 12px; margin-right: 12px;
+            color: #6272a4; border-right: 1px solid rgba(0,212,255,0.2); user-select: none; }
+        .row { display: block; padding-right: 14px; }
+        .t-com { color: #6272a4; font-style: italic; }
+        .t-str { color: #f1fa8c; }
+        .t-num, .t-const { color: #bd93f9; }
+        .t-kw { color: #ff79c6; }
+        .t-bi, .t-fn { color: #8be9fd; }
+
+        /* tips = orange box, warnings = purple box, cards = cyan box */
+        .tip { background: rgba(255,149,0,0.07); border: 2px solid #ff9500; border-radius: 12px;
+            padding: 14px 18px 8px; margin-top: 14px; }
+        .tip h4 { font-family: 'Exo 2', sans-serif; font-size: 1.15rem; font-weight: 700; color: #ff9500; margin-bottom: 6px; }
+        .tip p, .tip li { font-size: 1.02rem; line-height: 1.5; color: #b8c5d6; margin-bottom: 6px; }
+        .tip.warn { background: rgba(189,147,249,0.07); border-color: #bd93f9; }
+        .tip.warn h4 { color: #bd93f9; }
+        .card { background: rgba(0,212,255,0.05); border: 2px solid #00d4ff; border-radius: 12px;
+            padding: 14px 20px; box-shadow: 0 0 20px rgba(0,212,255,0.08); }
+        .card p { margin-bottom: 0; }
+
+        /* tables */
+        table.t { border-collapse: collapse; width: 100%; margin: 6px 0; }
+        table.t th { text-align: left; padding: 8px 12px; color: #00d4ff; font-family: 'Space Mono', monospace;
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 2px solid rgba(0,212,255,0.35); }
+        table.t td { padding: 7px 12px; border-bottom: 1px solid rgba(0,212,255,0.12); color: #b8c5d6; font-size: 1.02rem; vertical-align: top; }
+        .mono, table.t td.mono { font-family: 'JetBrains Mono', monospace; }
+        .pat { font-family: 'JetBrains Mono', monospace; letter-spacing: 3px; white-space: pre; color: #e0e6f0; }
+        tr.now td { background: rgba(0,212,255,0.15); }
+
+        .pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-family: 'Space Mono', monospace;
+            font-weight: 700; font-size: 0.85rem; }
+        .pill.good { background: rgba(80,250,123,0.15); border: 1px solid #50fa7b; color: #50fa7b; }
+        .pill.bad  { background: rgba(255,85,85,0.15); border: 1px solid #ff5555; color: #ff5555; }
+        .pill.none { background: rgba(184,197,214,0.12); border: 1px solid #6272a4; color: #b8c5d6; }
+
+        /* list-building animation */
+        .listrow { display: flex; gap: 10px; align-items: center; margin: 6px 0; }
+        .slot { width: 92px; height: 64px; border-radius: 10px; border: 2px dashed #3b5680; display: flex;
+            flex-direction: column; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; }
+        .slot small { font-family: 'Exo 2', sans-serif; font-size: 0.72rem; color: #8a9bb3; }
+        .slot.fill { border: 2px solid #00d4ff; background: rgba(0,212,255,0.1); color: #e0e6f0; }
+        .slide.active .slot.fill { animation: popin .5s both; }
+        @keyframes popin { 0% { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+        .idx { width: 92px; text-align: center; color: #ff9500; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; }
+        .ptrwrap { position: relative; height: 150px; }
+        .ptr { position: absolute; top: 0; left: 0; width: 92px; text-align: center; color: #ff79c6; font-weight: 700; font-size: 1.15rem; }
+        .slide.active .ptr { animation: walk 6s steps(1) infinite; }
+        @keyframes walk { 0% { left: 0; } 20% { left: 102px; } 40% { left: 204px; } 60% { left: 306px; } 80% { left: 408px; } }
+
+        /* simulator + stepper */
+        .sensorbtn { width: 70px; height: 70px; border-radius: 50%; border: 4px solid #6272a4; background: var(--floor);
+            cursor: pointer; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.1rem; color: #333; transition: transform .1s; }
+        .sensorbtn:hover { transform: scale(1.07); }
+        .sensorbtn.on { background: var(--black-tape); color: #fff; border-color: #ff9500; }
+        .simout { font-size: 1.1rem; line-height: 1.7; color: #b8c5d6; }
+        .simout .mono { background: #0d1117; padding: 2px 8px; border-radius: 6px; color: #00d4ff; }
+        .casebox { padding: 8px 12px; border-radius: 10px; margin: 6px 0; border: 2px solid #1f3550; color: #8a9bb3; font-size: 1rem; }
+        .casebox.lit { border-color: #50fa7b; color: #e0e6f0; background: rgba(80,250,123,0.08); }
+        .stepbtn { background: rgba(255,149,0,0.18); border: 1px solid #ff9500; color: #ff9500; padding: 8px 16px;
+            font-size: 0.95rem; font-weight: 700; border-radius: 6px; cursor: pointer; font-family: 'Exo 2', sans-serif; margin-right: 8px; }
+        .stepbtn:hover { background: #ff9500; color: #0a0e27; }
+        .console { background: #0d1117; color: #50fa7b; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+            padding: 12px 14px; border-radius: 10px; border: 2px solid #50fa7b; white-space: pre; line-height: 1.5; overflow-x: auto; }
+
+        /* animations used in the drawings */
+        .slide.active .spin { animation: spin 16s linear infinite; transform-origin: 260px 230px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .slide.active .dash { animation: dash 2s linear infinite; }
+        @keyframes dash { to { stroke-dashoffset: -40; } }
+        .slide.active .bob { animation: bob 3s ease-in-out infinite; }
+        @keyframes bob { 50% { transform: translateY(-6px); } }
+        svg text { font-family: 'Exo 2', sans-serif; }
+        @media (max-width: 900px) { .two, .two.even, .two.wide-left { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
-<div id="viewport"><div id="stage">
+    <a href="index.html" class="back-link">← Unit 4</a>
+<div class="presentation">
 
-<!-- ============================================================ 1 TITLE -->
-<section class="slide center">
-  <div class="hint">Use ← → keys or the buttons below</div>
-  <p style="font-size:22px; color:#4fd1c5; font-weight:700; letter-spacing:1px; margin:0 0 4px">LESSON 4.9</p>
-  <svg width="760" height="300" viewBox="0 0 760 300">
+<!-- ─────────────────────────────────────────── SLIDE 1: Title -->
+<div class="slide active">
+    <div class="slide-content" style="text-align:center;">
+        <span class="badge-pill">Unit 4 · Robot Brain Training · Lesson 4.9</span>
+        <h1>Follow<br>a Line</h1>
+        <p class="subtitle">Five sensors, nine states, one loop. A tour of lineTracker.py and the Python inside it.</p>
+        <div style="margin:10px auto 0; max-width:640px;">
+            <svg width="640" height="252" viewBox="0 0 760 300">
     <path d="M20 240 C 160 240, 200 80, 380 80 S 600 230, 740 120" stroke="#111" stroke-width="22" fill="none" stroke-linecap="round"/>
-    <path d="M20 240 C 160 240, 200 80, 380 80 S 600 230, 740 120" stroke="#ffcc33" stroke-width="3" fill="none" stroke-dasharray="10 10" class="dash" opacity=".7"/>
+    <path d="M20 240 C 160 240, 200 80, 380 80 S 600 230, 740 120" stroke="#ff9500" stroke-width="3" fill="none" stroke-dasharray="10 10" class="dash" opacity=".7"/>
     <g class="bob">
       <g transform="translate(345 40)">
-        <rect x="0" y="0" width="80" height="62" rx="12" fill="#4fd1c5" stroke="#0d3b37" stroke-width="3"/>
+        <rect x="0" y="0" width="80" height="62" rx="12" fill="#00d4ff" stroke="#0d3b37" stroke-width="3"/>
         <rect x="-10" y="6" width="12" height="24" rx="3" fill="#222"/><rect x="78" y="6" width="12" height="24" rx="3" fill="#222"/>
         <circle cx="26" cy="24" r="7" fill="#fff"/><circle cx="54" cy="24" r="7" fill="#fff"/>
         <circle cx="27" cy="25" r="3" fill="#000"/><circle cx="55" cy="25" r="3" fill="#000"/>
         <path d="M28 42 Q40 50 52 42" stroke="#0d3b37" stroke-width="3" fill="none"/>
-        <g fill="#ff7aa2"><circle cx="12" cy="66" r="5"/><circle cx="26" cy="66" r="5"/><circle cx="40" cy="66" r="5"/><circle cx="54" cy="66" r="5"/><circle cx="68" cy="66" r="5"/></g>
+        <g fill="#ff79c6"><circle cx="12" cy="66" r="5"/><circle cx="26" cy="66" r="5"/><circle cx="40" cy="66" r="5"/><circle cx="54" cy="66" r="5"/><circle cx="68" cy="66" r="5"/></g>
       </g>
     </g>
   </svg>
-  <h1 style="font-size:54px">Teaching a Robot to Follow a Line</h1>
-  <p style="font-size:26px" class="muted">A slide-by-slide tour of <span class="kbd">lineTracker.py</span>, and the Python inside it</p>
-</section>
+        </div>
+        <p style="color:#8be9fd; font-size:1.05rem;">Last time the robot drove a square from a plan. Today it decides for itself where to go.</p>
+    </div>
+</div>
+
+<!-- ─────────────────────────────────────────── SLIDE 2: Objectives -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>Mission Briefing</h2>
+        <p class="subtitle">By the end of class today, you will be able to:</p>
+
+        <div style="display:flex; flex-direction:column; gap:28px; margin-top:34px; max-width:840px;">
+            <div style="display:flex; gap:24px; align-items:center; background:rgba(0,212,255,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #00d4ff;">
+                <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#00d4ff; flex-shrink:0;">01</span>
+                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#00d4ff;">Decode</strong> what the 5 line sensors see into one of 9 states</p>
+            </div>
+            <div style="display:flex; gap:24px; align-items:center; background:rgba(255,149,0,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #ff9500;">
+                <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#ff9500; flex-shrink:0;">02</span>
+                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#ff9500;">Trace</strong> one pass of the loop: read, decide, drive, wait</p>
+            </div>
+            <div style="display:flex; gap:24px; align-items:center; background:rgba(80,250,123,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #50fa7b;">
+                <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#50fa7b; flex-shrink:0;">03</span>
+                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#50fa7b;">Tune</strong> the speed table so the robot steers harder the farther the line is from the middle</p>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- ============================================================ 2 MISSION -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>The mission</h2>
   <div class="two even">
     <div>
@@ -176,10 +479,10 @@
       <rect x="0" y="0" width="460" height="460" rx="16" fill="#e9edf3"/>
       <path d="M230 470 C 230 330, 300 260, 300 140 S 230 20, 230 -10" stroke="#111" stroke-width="26" fill="none"/>
       <g transform="translate(150 230)">
-        <rect x="0" y="0" width="160" height="190" rx="22" fill="#4fd1c5" stroke="#0d3b37" stroke-width="4"/>
+        <rect x="0" y="0" width="160" height="190" rx="22" fill="#00d4ff" stroke="#0d3b37" stroke-width="4"/>
         <rect x="-22" y="95" width="24" height="60" rx="6" fill="#222"/><rect x="158" y="95" width="24" height="60" rx="6" fill="#222"/>
         <rect x="18" y="-24" width="124" height="30" rx="8" fill="#203a5e"/>
-        <g fill="#ff7aa2" stroke="#fff" stroke-width="2">
+        <g fill="#ff79c6" stroke="#fff" stroke-width="2">
           <circle cx="32" cy="-9" r="9"/><circle cx="56" cy="-9" r="9"/><circle cx="80" cy="-9" r="9"/><circle cx="104" cy="-9" r="9"/><circle cx="128" cy="-9" r="9"/>
         </g>
         <text x="80" y="70" text-anchor="middle" font-size="22" fill="#0d3b37" font-weight="700">ROBOT</text>
@@ -192,25 +495,27 @@
       <text x="244" y="100" font-size="15" fill="#203a5e">forward</text>
     </svg>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 3 SENSORS -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>How a line sensor "sees"</h2>
   <div class="two even">
     <svg viewBox="0 0 520 360" width="520" height="360">
       <rect x="0" y="280" width="260" height="60" fill="#111"/><rect x="260" y="280" width="260" height="60" fill="#e9edf3"/>
       <text x="130" y="318" text-anchor="middle" fill="#fff" font-size="18">black tape</text>
       <text x="390" y="318" text-anchor="middle" fill="#333" font-size="18">white floor</text>
-      <g transform="translate(100 60)"><rect width="60" height="40" rx="8" fill="#ff7aa2"/><text x="30" y="26" text-anchor="middle" font-size="16" font-weight="700">IR</text></g>
-      <g transform="translate(360 60)"><rect width="60" height="40" rx="8" fill="#ff7aa2"/><text x="30" y="26" text-anchor="middle" font-size="16" font-weight="700">IR</text></g>
+      <g transform="translate(100 60)"><rect width="60" height="40" rx="8" fill="#ff79c6"/><text x="30" y="26" text-anchor="middle" font-size="16" font-weight="700">IR</text></g>
+      <g transform="translate(360 60)"><rect width="60" height="40" rx="8" fill="#ff79c6"/><text x="30" y="26" text-anchor="middle" font-size="16" font-weight="700">IR</text></g>
       <path d="M120 100 L120 278" stroke="#ff4d4d" stroke-width="4" stroke-dasharray="8 6" class="dash"/>
       <text x="130" y="200" font-size="16" fill="#ff9b9b">light soaks in</text>
       <path d="M380 100 L380 278" stroke="#ff4d4d" stroke-width="4" stroke-dasharray="8 6" class="dash"/>
       <path d="M400 278 L400 100" stroke="#ffd166" stroke-width="4" stroke-dasharray="8 6" class="dash"/>
       <text x="410" y="200" font-size="16" fill="#ffd166">bounces back</text>
-      <text x="130" y="40" text-anchor="middle" font-size="22" fill="#4fd1c5" font-weight="700">reads 0</text>
-      <text x="390" y="40" text-anchor="middle" font-size="22" fill="#4fd1c5" font-weight="700">reads 1</text>
+      <text x="130" y="40" text-anchor="middle" font-size="22" fill="#00d4ff" font-weight="700">reads 0</text>
+      <text x="390" y="40" text-anchor="middle" font-size="22" fill="#00d4ff" font-weight="700">reads 1</text>
     </svg>
     <div>
       <p>Each sensor shines <b>invisible infrared light</b> at the floor and checks how much comes back.</p>
@@ -225,10 +530,12 @@
       <div class="tip"><h4>🔎 Surprise!</h4><p>Black reads <b>0</b>, not 1. Never assume; <b>measure it</b>. The program keeps this in one setting called <code>BLACK</code>.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 4 STATES -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>9 good readings = 9 "states"</h2>
   <div class="two wide-left">
     <div class="card" id="statesPic"></div>
@@ -244,22 +551,24 @@
       <div class="tip"><h4>🧠 Think</h4><p>State <b>4</b> means "line in the middle". Which state means "line far to the right"?</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 5 LOOP -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>The big plan: one loop, 50 times a second</h2>
   <div class="two even">
     <svg viewBox="0 0 520 460" width="520" height="460">
-      <circle cx="260" cy="230" r="150" fill="none" stroke="#2a4064" stroke-width="18"/>
-      <g class="spin"><circle cx="260" cy="80" r="9" fill="#4fd1c5"/></g>
+      <circle cx="260" cy="230" r="150" fill="none" stroke="#1f3550" stroke-width="18"/>
+      <g class="spin"><circle cx="260" cy="80" r="9" fill="#00d4ff"/></g>
       <g font-weight="700" text-anchor="middle">
-        <g transform="translate(260 80)"><circle r="62" fill="#6aa8ff"/><text y="-4" font-size="22" fill="#08203f">1. READ</text><text y="20" font-size="14" fill="#08203f">5 sensors</text></g>
-        <g transform="translate(410 230)"><circle r="62" fill="#ffcc33"/><text y="-4" font-size="22" fill="#3a2e00">2. DECIDE</text><text y="20" font-size="14" fill="#3a2e00">which state?</text></g>
-        <g transform="translate(260 380)"><circle r="62" fill="#ff7aa2"/><text y="-4" font-size="22" fill="#4a0a1f">3. DRIVE</text><text y="20" font-size="14" fill="#4a0a1f">set wheel speeds</text></g>
-        <g transform="translate(110 230)"><circle r="62" fill="#4fd1c5"/><text y="-4" font-size="22" fill="#063b36">4. WAIT</text><text y="20" font-size="14" fill="#063b36">20 ms</text></g>
+        <g transform="translate(260 80)"><circle r="62" fill="#8be9fd"/><text y="-4" font-size="22" fill="#08203f">1. READ</text><text y="20" font-size="14" fill="#08203f">5 sensors</text></g>
+        <g transform="translate(410 230)"><circle r="62" fill="#ff9500"/><text y="-4" font-size="22" fill="#3a2e00">2. DECIDE</text><text y="20" font-size="14" fill="#3a2e00">which state?</text></g>
+        <g transform="translate(260 380)"><circle r="62" fill="#ff79c6"/><text y="-4" font-size="22" fill="#4a0a1f">3. DRIVE</text><text y="20" font-size="14" fill="#4a0a1f">set wheel speeds</text></g>
+        <g transform="translate(110 230)"><circle r="62" fill="#00d4ff"/><text y="-4" font-size="22" fill="#063b36">4. WAIT</text><text y="20" font-size="14" fill="#063b36">20 ms</text></g>
       </g>
-      <text x="260" y="236" text-anchor="middle" font-size="20" fill="#a9b8d0">repeat forever</text>
+      <text x="260" y="236" text-anchor="middle" font-size="20" fill="#b8c5d6">repeat forever</text>
     </svg>
     <div>
       <ol style="font-size:21px; line-height:1.5; padding-left:24px">
@@ -272,23 +581,27 @@
       <p>20 ms each pass means about <b>50 passes per second</b>, fast enough to steer smoothly.</p>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 6 MAP -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Map of the program</h2>
   <p>Python runs a file <b>from top to bottom</b>. lineTracker.py has 5 parts, always in this order:</p>
   <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px">
     <div class="card" style="border-left:10px solid #7f93b3"><b>1. Header comment</b> <span class="muted">(lines 1–59)</span>: the instructions for humans. Python skips it.</div>
-    <div class="card" style="border-left:10px solid #6aa8ff"><b>2. Start-up</b> <span class="muted">(61–66)</span>: load the robot toolbox and switch the robot on. <i>Runs once.</i></div>
-    <div class="card" style="border-left:10px solid #ffcc33"><b>3. Settings</b> <span class="muted">(69–101)</span>: the numbers you will change, including the speed table. <i>Runs once.</i></div>
-    <div class="card" style="border-left:10px solid #4fd1c5"><b>4. Set-up and tools</b> <span class="muted">(104–162)</span>: sensor handles, the LED and 3 helper functions. <i>Runs once.</i></div>
-    <div class="card" style="border-left:10px solid #ff7aa2"><b>5. Main loop</b> <span class="muted">(169–225)</span>: read, decide, drive, wait… <i>forever.</i></div>
+    <div class="card" style="border-left:10px solid #8be9fd"><b>2. Start-up</b> <span class="muted">(61–66)</span>: load the robot toolbox and switch the robot on. <i>Runs once.</i></div>
+    <div class="card" style="border-left:10px solid #ff9500"><b>3. Settings</b> <span class="muted">(69–101)</span>: the numbers you will change, including the speed table. <i>Runs once.</i></div>
+    <div class="card" style="border-left:10px solid #00d4ff"><b>4. Set-up and tools</b> <span class="muted">(104–162)</span>: sensor handles, the LED and 3 helper functions. <i>Runs once.</i></div>
+    <div class="card" style="border-left:10px solid #ff79c6"><b>5. Main loop</b> <span class="muted">(169–225)</span>: read, decide, drive, wait… <i>forever.</i></div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 7 COMMENTS -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Part 1: comments <span class="lines">lines 1–59</span></h2>
   <div class="two">
     <div class="codebox" data-title="lineTracker.py (start of the file)"><pre>
@@ -312,10 +625,12 @@
         <p>Good comments explain <b>why</b>, not just what.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 8 IMPORTS -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Part 2: borrowing tools <span class="lines">lines 61–64</span></h2>
   <div class="two">
     <div>
@@ -342,10 +657,12 @@
       <div class="tip"><h4>🤖 Neat trick</h4><p>Line 62 reads <b>this robot's own</b> settings file, so each robot can have its sensor board mounted either way round, with no change to this program.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 9 ROBOTSTART -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Switching the robot on <span class="lines">line 66</span></h2>
   <div class="two">
     <div>
@@ -368,10 +685,12 @@
       <div class="tip warn"><h4>⚠️ Order matters</h4><p>Call <code>RobotStart()</code> once, <b>before</b> any other robot function.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 10 SETTINGS -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Part 3: settings <span class="lines">lines 73–82</span></h2>
   <div class="two">
     <div class="codebox small" data-title="lineTracker.py"><pre>
@@ -400,10 +719,12 @@
         <p>ALL_CAPS names are a habit meaning "this is a setting".</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 11 SPEED TABLE -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>The speed table <span class="lines">lines 88–99</span></h2>
   <div class="two wide-left">
     <div class="codebox tiny" data-title="lineTracker.py"><pre>
@@ -428,10 +749,12 @@
         <p>Counting starts at <b>0</b>: <code>SPEED_TABLE[0]</code> is the first row, <code>SPEED_TABLE[8]</code> the last. That's why the states are 0–8!</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 12 TURNING -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>How a robot turns <span class="lines">lines 100–101</span></h2>
   <div class="two">
     <div>
@@ -448,33 +771,35 @@
       <p><span class="kbd">OFF_LEFT</span> and <span class="kbd">OFF_RIGHT</span> are the emergency spins used when the line escapes off an end of the sensor row.</p>
     </div>
     <svg viewBox="0 0 520 420" class="fitsvg">
-      <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ffcc33"/></marker></defs>
+      <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff9500"/></marker></defs>
       <g transform="translate(40 40)">
-        <text x="90" y="0" text-anchor="middle" font-size="18" fill="#a9b8d0">state 0: (4, 24)</text>
-        <rect x="45" y="30" width="90" height="110" rx="14" fill="#4fd1c5"/>
+        <text x="90" y="0" text-anchor="middle" font-size="18" fill="#b8c5d6">state 0: (4, 24)</text>
+        <rect x="45" y="30" width="90" height="110" rx="14" fill="#00d4ff"/>
         <rect x="27" y="60" width="18" height="50" rx="4" fill="#222"/><rect x="135" y="60" width="18" height="50" rx="4" fill="#222"/>
-        <path d="M36 112 L36 98" stroke="#ffcc33" stroke-width="5" marker-end="url(#a2)"/>
-        <path d="M144 112 L144 30" stroke="#ffcc33" stroke-width="5" marker-end="url(#a2)"/>
-        <path d="M90 25 Q 60 -5 20 10" stroke="#ff7aa2" stroke-width="4" fill="none" marker-end="url(#a2)"/>
+        <path d="M36 112 L36 98" stroke="#ff9500" stroke-width="5" marker-end="url(#a2)"/>
+        <path d="M144 112 L144 30" stroke="#ff9500" stroke-width="5" marker-end="url(#a2)"/>
+        <path d="M90 25 Q 60 -5 20 10" stroke="#ff79c6" stroke-width="4" fill="none" marker-end="url(#a2)"/>
         <text x="90" y="175" text-anchor="middle" font-size="17" fill="#fff">curves left</text>
       </g>
       <g transform="translate(290 40)">
-        <text x="90" y="0" text-anchor="middle" font-size="18" fill="#a9b8d0">OFF_LEFT: (-10, 20)</text>
-        <rect x="45" y="30" width="90" height="110" rx="14" fill="#4fd1c5"/>
+        <text x="90" y="0" text-anchor="middle" font-size="18" fill="#b8c5d6">OFF_LEFT: (-10, 20)</text>
+        <rect x="45" y="30" width="90" height="110" rx="14" fill="#00d4ff"/>
         <rect x="27" y="60" width="18" height="50" rx="4" fill="#222"/><rect x="135" y="60" width="18" height="50" rx="4" fill="#222"/>
-        <path d="M36 70 L36 120" stroke="#ff7aa2" stroke-width="5" marker-end="url(#a2)"/>
-        <path d="M144 112 L144 50" stroke="#ffcc33" stroke-width="5" marker-end="url(#a2)"/>
-        <path d="M150 15 A 70 70 0 0 0 30 15" stroke="#ff7aa2" stroke-width="4" fill="none" marker-end="url(#a2)"/>
+        <path d="M36 70 L36 120" stroke="#ff79c6" stroke-width="5" marker-end="url(#a2)"/>
+        <path d="M144 112 L144 50" stroke="#ff9500" stroke-width="5" marker-end="url(#a2)"/>
+        <path d="M150 15 A 70 70 0 0 0 30 15" stroke="#ff79c6" stroke-width="4" fill="none" marker-end="url(#a2)"/>
         <text x="90" y="175" text-anchor="middle" font-size="17" fill="#fff">spins left</text>
       </g>
-      <text x="260" y="300" text-anchor="middle" font-size="18" fill="#a9b8d0">yellow arrow = forward, pink = backward</text>
-      <text x="260" y="340" text-anchor="middle" font-size="18" fill="#a9b8d0">(longer arrow = faster)</text>
+      <text x="260" y="300" text-anchor="middle" font-size="18" fill="#b8c5d6">yellow arrow = forward, pink = backward</text>
+      <text x="260" y="340" text-anchor="middle" font-size="18" fill="#b8c5d6">(longer arrow = faster)</text>
     </svg>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 13 BUILD SENSORS -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Part 4: a row of sensor handles <span class="lines">lines 111–113</span></h2>
   <div class="two">
     <div>
@@ -499,10 +824,12 @@
         <p>Python has no curly braces <code>{ }</code>. <b>The spaces decide</b> what belongs to what, so be careful with them!</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 14 REVERSE -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Which way round is the board? <span class="lines">lines 114–115</span></h2>
   <div class="two">
     <div>
@@ -514,7 +841,7 @@
       <p>Some teams mounted the sensor board the other way round. On those robots, line 115 <b>flips the list</b>:</p>
       <div class="listrow"><div class="slot fill">GP18</div><div class="slot fill">GP19</div><div class="slot fill">GP20</div><div class="slot fill">GP21</div><div class="slot fill">GP22</div></div>
       <p style="margin:2px 0 2px 200px; font-size:26px">⬇ reverse()</p>
-      <div class="listrow"><div class="slot fill" style="border-color:#ff7aa2">GP22</div><div class="slot fill" style="border-color:#ff7aa2">GP21</div><div class="slot fill" style="border-color:#ff7aa2">GP20</div><div class="slot fill" style="border-color:#ff7aa2">GP19</div><div class="slot fill" style="border-color:#ff7aa2">GP18</div></div>
+      <div class="listrow"><div class="slot fill" style="border-color:#ff79c6">GP22</div><div class="slot fill" style="border-color:#ff79c6">GP21</div><div class="slot fill" style="border-color:#ff79c6">GP20</div><div class="slot fill" style="border-color:#ff79c6">GP19</div><div class="slot fill" style="border-color:#ff79c6">GP18</div></div>
     </div>
     <div>
       <div class="tip"><h4>🐍 Python tip: <code>not</code></h4><p><code>not</code> flips True and False. Python uses the plain words <code>not</code>, <code>and</code>, <code>or</code>.</p></div>
@@ -524,10 +851,12 @@
       <div class="tip"><h4>🤖 Where is this set?</h4><p>Not in this file: in each robot's own settings file on the Pico, <code>/calibratedValues.py</code>.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 15 LED + CONSTANTS -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>The LED and two special codes <span class="lines">lines 117–121</span></h2>
   <div class="two">
     <div class="codebox" data-title="lineTracker.py"><pre>
@@ -547,10 +876,12 @@
         <p>Naming numbers (<code>NO_LINE</code> instead of <code>-1</code>) makes code read like English.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 16 READ_BLACK -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Helper 1: <span class="kbd" style="font-size:26px">read_black()</span> <span class="lines">lines 128–133</span></h2>
   <div class="two">
     <div>
@@ -582,10 +913,12 @@
         <p><code>0 == 0</code> → True (black!) &nbsp; <code>1 == 0</code> → False</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 17 FOR S IN -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>What does <span class="kbd" style="font-size:26px">for s in sensors</span> mean?</h2>
   <div class="two">
     <div>
@@ -613,10 +946,12 @@
       <div class="tip"><h4>💬 Say it in English</h4><p>"<b>For each</b> sensor <b>in</b> my list of sensors, ask it if it sees black."</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 18 DECODE 1 -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Helper 2: <span class="kbd" style="font-size:26px">decode()</span>, step 1 <span class="lines">lines 136–144</span></h2>
   <div class="two">
     <div class="codebox small" data-title="lineTracker.py"><pre>
@@ -642,10 +977,12 @@
         <p><code>black</code> here is a <b>parameter</b>: the list handed in when someone calls <code>decode(…)</code>.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 19 DECODE 2 -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2><span class="kbd" style="font-size:26px">decode()</span>, step 2: the clever maths <span class="lines">lines 145–151</span></h2>
   <div class="two">
     <div>
@@ -659,10 +996,10 @@
 151|    return BAD
 </pre></div>
       <svg viewBox="0 0 560 170" width="560" height="170" style="margin-top:10px">
-        <line x1="30" y1="70" x2="530" y2="70" stroke="#2a4064" stroke-width="4"/>
+        <line x1="30" y1="70" x2="530" y2="70" stroke="#1f3550" stroke-width="4"/>
         <g id="numline"></g>
-        <text x="30" y="160" font-size="15" fill="#6aa8ff">● one sensor → even states (2 × p)</text>
-        <text x="300" y="160" font-size="15" fill="#ffcc33">● a pair → odd states (2 × p + 1)</text>
+        <text x="30" y="160" font-size="15" fill="#8be9fd">● one sensor → even states (2 × p)</text>
+        <text x="300" y="160" font-size="15" fill="#ff9500">● a pair → odd states (2 × p + 1)</text>
       </svg>
     </div>
     <div>
@@ -677,16 +1014,18 @@
         <p><code>and</code>: <b>both</b> sides must be True. <code>on[1] == on[0] + 1</code> checks that the two sensors are <b>next to each other</b>.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 20 SIMULATOR -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>🎮 Try it: be the sensors!</h2>
   <p class="muted" style="margin-top:-6px">Click the sensors to put them on black tape. Each click runs one pass of the program's decisions.</p>
   <div class="two even" style="margin-top:6px">
     <div>
       <div style="display:flex; gap:14px; margin:6px 0 4px" id="simSensors"></div>
-      <div style="display:flex; gap:14px; margin-bottom:12px; color:#a9b8d0; font-size:14px">
+      <div style="display:flex; gap:14px; margin-bottom:12px; color:#b8c5d6; font-size:14px">
         <div style="width:70px;text-align:center">LEFT</div><div style="width:70px"></div><div style="width:70px;text-align:center">middle</div><div style="width:70px"></div><div style="width:70px;text-align:center">RIGHT</div></div>
       <div class="simout" id="simOut"></div>
       <button class="stepbtn" id="simReset" style="margin-top:10px">Start over</button>
@@ -697,21 +1036,23 @@
       <div class="casebox" id="case3"><b>Case 3</b>: no line, last state was 8 → OFF_RIGHT spin</div>
       <div class="casebox" id="case4"><b>Case 4</b>: anything else → keep the same speeds</div>
       <svg viewBox="0 0 300 190" width="300" height="190" style="margin-top:8px">
-        <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ffcc33"/></marker>
-          <marker id="a4" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff7aa2"/></marker></defs>
-        <rect x="105" y="40" width="90" height="110" rx="14" fill="#4fd1c5"/>
+        <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff9500"/></marker>
+          <marker id="a4" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff79c6"/></marker></defs>
+        <rect x="105" y="40" width="90" height="110" rx="14" fill="#00d4ff"/>
         <rect x="87" y="70" width="18" height="50" rx="4" fill="#222"/><rect x="195" y="70" width="18" height="50" rx="4" fill="#222"/>
         <path id="simL" d="M60 95 L60 95" stroke-width="6"/>
         <path id="simR" d="M240 95 L240 95" stroke-width="6"/>
-        <text x="60" y="180" text-anchor="middle" font-size="14" fill="#a9b8d0">left</text>
-        <text x="240" y="180" text-anchor="middle" font-size="14" fill="#a9b8d0">right</text>
+        <text x="60" y="180" text-anchor="middle" font-size="14" fill="#b8c5d6">left</text>
+        <text x="240" y="180" text-anchor="middle" font-size="14" fill="#b8c5d6">right</text>
       </svg>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 21 PATTERN -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Helper 3: <span class="kbd" style="font-size:26px">pattern()</span> <span class="lines">lines 154–162</span></h2>
   <div class="two">
     <div class="codebox" data-title="lineTracker.py"><pre>
@@ -727,7 +1068,7 @@
 </pre></div>
     <div>
       <p>Turns the True/False list into a picture you can read:</p>
-      <p class="mono" style="font-size:20px">[False, False, True, False, False]<br>→ <span style="color:#9be37a">". . # . . "</span></p>
+      <p class="mono" style="font-size:20px">[False, False, True, False, False]<br>→ <span style="color:#f1fa8c">". . # . . "</span></p>
       <p>It's only used for the test-mode printout. It never affects driving.</p>
       <div class="tip"><h4>🐍 Python tip: strings</h4>
         <p>Text in quotes is a <b>string</b>. <code>""</code> is an empty one.</p>
@@ -736,10 +1077,12 @@
         <p><code>if</code> … <code>else</code>: do one thing or the other.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 22 MEMORY -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Part 5 begins: the robot's memory <span class="lines">lines 169–177</span></h2>
   <div class="two">
     <div class="codebox small" data-title="lineTracker.py"><pre>
@@ -764,10 +1107,12 @@
       <div class="tip"><h4>🐍 Python tip: <code>None</code></h4><p><code>None</code> means "<b>nothing yet</b>". Here: no good state has been seen so far.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 23 WHILE TRUE -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>The loop that never ends <span class="lines">lines 179–181</span></h2>
   <div class="two">
     <div>
@@ -789,15 +1134,17 @@
         <p>This <code>black</code> is <b>not</b> the same variable as the <code>black</code> inside <code>read_black()</code>. Values travel through <code>return</code> and the brackets of a call, not because the names match.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 24 FLOWCHART -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Deciding: four cases</h2>
   <svg viewBox="0 0 1170 560" width="1170" height="560">
-    <defs><marker id="a5" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a9b8d0"/></marker></defs>
-    <rect x="455" y="10" width="260" height="60" rx="14" fill="#6aa8ff"/><text x="585" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#08203f">state = decode(…)</text>
-    <g stroke="#a9b8d0" stroke-width="3" fill="none" marker-end="url(#a5)">
+    <defs><marker id="a5" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b8c5d6"/></marker></defs>
+    <rect x="455" y="10" width="260" height="60" rx="14" fill="#8be9fd"/><text x="585" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#08203f">state = decode(…)</text>
+    <g stroke="#b8c5d6" stroke-width="3" fill="none" marker-end="url(#a5)">
       <path d="M585 70 L150 150"/><path d="M585 70 L440 150"/><path d="M585 70 L730 150"/><path d="M585 70 L1020 150"/>
     </g>
     <g font-size="18" text-anchor="middle">
@@ -814,19 +1161,21 @@
       <text x="1020" y="188" fill="#fff" font-weight="700">4. anything else</text>
       <text x="1020" y="220" fill="#e6ecf5">keep the same speeds</text><text x="1020" y="246" fill="#e6ecf5">(change nothing)</text>
     </g>
-    <g stroke="#a9b8d0" stroke-width="3" fill="none" marker-end="url(#a5)">
+    <g stroke="#b8c5d6" stroke-width="3" fill="none" marker-end="url(#a5)">
       <path d="M150 275 L585 360"/><path d="M440 275 L585 360"/><path d="M730 275 L585 360"/><path d="M1020 275 L585 360"/>
     </g>
-    <rect x="405" y="365" width="360" height="60" rx="14" fill="#ffcc33"/><text x="585" y="402" text-anchor="middle" font-size="21" font-weight="700" fill="#3a2e00">DEBUG? print : DriveSpd(…)</text>
-    <path d="M585 425 L585 465" stroke="#a9b8d0" stroke-width="3" marker-end="url(#a5)"/>
-    <rect x="455" y="470" width="260" height="60" rx="14" fill="#4fd1c5"/><text x="585" y="507" text-anchor="middle" font-size="21" font-weight="700" fill="#063b36">Wait(20 ms) → repeat</text>
-    <text x="40" y="330" font-size="17" fill="#a9b8d0">Only ONE case runs on each pass:</text>
-    <text x="40" y="354" font-size="17" fill="#a9b8d0">the first one that matches.</text>
+    <rect x="405" y="365" width="360" height="60" rx="14" fill="#ff9500"/><text x="585" y="402" text-anchor="middle" font-size="21" font-weight="700" fill="#3a2e00">DEBUG? print : DriveSpd(…)</text>
+    <path d="M585 425 L585 465" stroke="#b8c5d6" stroke-width="3" marker-end="url(#a5)"/>
+    <rect x="455" y="470" width="260" height="60" rx="14" fill="#00d4ff"/><text x="585" y="507" text-anchor="middle" font-size="21" font-weight="700" fill="#063b36">Wait(20 ms) → repeat</text>
+    <text x="40" y="330" font-size="17" fill="#b8c5d6">Only ONE case runs on each pass:</text>
+    <text x="40" y="354" font-size="17" fill="#b8c5d6">the first one that matches.</text>
   </svg>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 25 CASE 1 -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Case 1: a good reading <span class="lines">lines 183–187</span></h2>
   <div class="two">
     <div>
@@ -851,10 +1200,12 @@
       <div class="tip"><h4>🐍 Python tip: indexing</h4><p><code>SPEED_TABLE[state]</code> uses the state number as a <b>position</b> in the list. Picking state 3 picks the 4th row, because counting starts at 0.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 26 CASES 2-3 -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Cases 2 and 3: the line escaped off an end <span class="lines">lines 189–198</span></h2>
   <div class="two">
     <div class="codebox small" data-title="lineTracker.py"><pre>
@@ -882,10 +1233,12 @@
       <div class="tip"><h4>🐍 Python tip: <code>elif</code></h4><p>Short for "else if": only checked if everything above was False. And at the very start, <code>None == 0</code> is just False. No crash!</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 27 CASE 4 -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Case 4: when in doubt, keep going <span class="lines">lines 200–207</span></h2>
   <div class="two">
     <div>
@@ -913,10 +1266,12 @@
       <div class="tip"><h4>💡 Big idea</h4><p><b>Doing nothing is a decision too.</b> Choosing <i>not</i> to change something is a real part of a program.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 28 DEBUG -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Test mode: printing what it sees <span class="lines">lines 209–221</span></h2>
   <div style="display:flex; flex-direction:column; gap:12px">
     <div class="codebox tiny" data-title="lineTracker.py"><pre>
@@ -948,10 +1303,12 @@ L # . . . . R  state 0  -> left   4  right  24 cm/s   (bad readings: 0)</div>
         <p>A long line can continue inside brackets, like 219–220.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 29 DRIVE + WAIT -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Driving, and waiting <span class="lines">lines 222–225</span></h2>
   <div class="two">
     <div>
@@ -969,29 +1326,31 @@ L # . . . . R  state 0  -> left   4  right  24 cm/s   (bad readings: 0)</div>
     </div>
     <div>
       <svg viewBox="0 0 500 250" class="fitsvg">
-        <rect x="10" y="10" width="220" height="230" rx="16" fill="#203a5e" stroke="#6aa8ff" stroke-width="3"/>
-        <text x="120" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#6aa8ff">Pico brain 1</text>
+        <rect x="10" y="10" width="220" height="230" rx="16" fill="#203a5e" stroke="#8be9fd" stroke-width="3"/>
+        <text x="120" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#8be9fd">Pico brain 1</text>
         <text x="120" y="70" text-anchor="middle" font-size="16" fill="#fff">YOUR program</text>
         <text x="120" y="110" text-anchor="middle" font-size="15" fill="#cfe0ff">sees the line</text>
         <text x="120" y="134" text-anchor="middle" font-size="15" fill="#cfe0ff">decides speeds</text>
-        <rect x="270" y="10" width="220" height="230" rx="16" fill="#123f3b" stroke="#4fd1c5" stroke-width="3"/>
-        <text x="380" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#4fd1c5">Pico brain 2</text>
+        <rect x="270" y="10" width="220" height="230" rx="16" fill="#123f3b" stroke="#00d4ff" stroke-width="3"/>
+        <text x="380" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#00d4ff">Pico brain 2</text>
         <text x="380" y="70" text-anchor="middle" font-size="16" fill="#fff">robot library</text>
         <text x="380" y="108" text-anchor="middle" font-size="14" fill="#c9fff7">holds each wheel at its speed</text>
         <text x="380" y="132" text-anchor="middle" font-size="14" fill="#c9fff7">changes speed smoothly</text>
         <text x="380" y="156" text-anchor="middle" font-size="14" fill="#c9fff7">max 100 cm/s</text>
         <text x="380" y="180" text-anchor="middle" font-size="14" fill="#c9fff7">stops wheels if your</text>
         <text x="380" y="198" text-anchor="middle" font-size="14" fill="#c9fff7">program goes quiet for 1 s</text>
-        <path d="M230 120 L268 120" stroke="#ffcc33" stroke-width="5" class="dash" stroke-dasharray="8 6"/>
-        <text x="249" y="110" text-anchor="middle" font-size="13" fill="#ffcc33">speeds</text>
+        <path d="M230 120 L268 120" stroke="#ff9500" stroke-width="5" class="dash" stroke-dasharray="8 6"/>
+        <text x="249" y="110" text-anchor="middle" font-size="13" fill="#ff9500">speeds</text>
       </svg>
       <div class="tip warn"><h4>⚠️ Use <code>Wait()</code>, not <code>time.sleep()</code></h4><p><code>Wait()</code> also tells the robot "I'm still running". If it hears nothing for 1 second, it stops the wheels for safety.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 30 TRACK RUN -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>Watch a left-hand curve, pass by pass</h2>
   <div class="two wide-left">
     <table class="t" id="runTable">
@@ -1012,10 +1371,12 @@ L # . . . . R  state 0  -> left   4  right  24 cm/s   (bad readings: 0)</div>
       <p class="muted">(Squashed in time to show every case. On a real track the states change more slowly.)</p>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 31 CHALLENGE -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>🏁 Your challenge: tune the speed table</h2>
   <div class="two">
     <div>
@@ -1039,10 +1400,12 @@ L # . . . . R  state 0  -> left   4  right  24 cm/s   (bad readings: 0)</div>
         <p>Speeds above 100 cm/s are capped, and big speed changes happen gradually, not instantly.</p></div>
     </div>
   </div>
-</section>
+  </div>
+</div>
 
 <!-- ============================================================ 32 CHEAT SHEET -->
-<section class="slide">
+<div class="slide">
+  <div class="slide-content">
   <h2>🐍 Python cheat sheet from today</h2>
   <div class="two even" style="gap:18px">
     <div class="codebox tiny" data-title="the basics"><pre>
@@ -1075,34 +1438,72 @@ L # . . . . R  state 0  -> left   4  right  24 cm/s   (bad readings: 0)</div>
 |    ...                # indentation = what's inside
 </pre></div>
   </div>
-</section>
-
-<!-- ============================================================ 33 REFERENCE -->
-<section class="slide">
-  <h2>📄 Reference: walkthrough notes</h2>
-  <div class="two even">
-    <div>
-      <p>Want every line explained? The <b>walkthrough notes</b> go through lineTracker.py part by part, then line by line.</p>
-      <ul>
-        <li><b>Part A</b>: the program as a whole: the helpers, the robot's memory, one pass of the loop, what the robot library does</li>
-        <li><b>Part B</b>: line by line, lines 1–225</li>
-        <li>The Python points to be sure of</li>
-      </ul>
-      <p style="margin-top:18px"><a href="Lesson_09_lineTracker_walkthrough_notes.pdf" target="_blank" rel="noopener"
-        style="display:inline-block; background:#ffcc33; color:#3a2e00; font-weight:700; font-size:22px; padding:12px 22px; border-radius:12px; text-decoration:none">Open the notes (PDF) ↗</a></p>
-    </div>
-    <div>
-      <div class="tip"><h4>💡 When to use it</h4>
-        <p>Keep it open next to Thonny while you read the real program.</p>
-        <p>Line numbers in the notes match the class copy of lineTracker.py.</p></div>
-      <p style="margin-top:18px"><a href="index.html" style="color:#6aa8ff; font-size:20px">← Back to Unit 4</a></p>
-    </div>
   </div>
-</section>
+</div>
 
-<div id="progress"></div>
-<div id="nav"><button id="prev">◀ Back</button><span id="counter"></span><button id="next">Next ▶</button></div>
-</div></div>
+<!-- ─────────────────────────────────────────── Exit Ticket -->
+<div class="slide">
+    <div class="slide-content" style="text-align:center;">
+        <h2>Exit Ticket</h2>
+        <p style="max-width:780px; margin:0 auto;">On paper: your name and an answer to each question. Hand it to Mr. B on your way out. No Thonny, no notes.</p>
+        <div class="ticket-grid cols-2" id="ticket">
+            <div class="ticket-q">
+                <p><span class="qn">1</span>The sensors read <code>. # # . .</code> (left to right). Which state is that?</p>
+                <div class="ticket-ans">✓ State 3. Two neighbours at positions 1 and 2: 2 × 1 + 1 = 3.</div>
+            </div>
+            <div class="ticket-q">
+                <p><span class="qn">2</span>The line is far to the <strong>right</strong> (state 8). Which wheel should go faster?</p>
+                <div class="ticket-ans">✓ The left wheel, e.g. <code>(24, 4)</code>. Left faster turns the robot right, toward the line.</div>
+            </div>
+            <div class="ticket-q">
+                <p><span class="qn">3</span>No sensor sees the line, and <code>last_state</code> is <code>0</code>. What does the robot do?</p>
+                <div class="ticket-ans">✓ <code>OFF_LEFT</code>, <code>(-10, 20)</code>: it spins left until a sensor finds the line again.</div>
+            </div>
+            <div class="ticket-q">
+                <p><span class="qn">4</span>No sensor sees the line, and <code>last_state</code> is <code>3</code>. What happens to <code>speeds</code>, and why?</p>
+                <div class="ticket-ans">✓ Nothing: it keeps the same speeds. Thin tape is probably in a gap between two sensors.</div>
+            </div>
+        </div>
+        <button class="reveal-btn" style="margin-top:16px;" onclick="document.getElementById('ticket').classList.toggle('show-answers')">Show Answers →</button>
+    </div>
+</div>
+
+<!-- ─────────────────────────────────────────── Reference -->
+<div class="slide">
+    <div class="slide-content" style="text-align:center;">
+        <h2>Reference: Walkthrough Notes</h2>
+        <p style="max-width:780px; margin:0 auto;">Want every line explained? The walkthrough notes go through lineTracker.py part by part, then line by line. Keep them open next to Thonny while you read the real program.</p>
+
+        <div class="tier-row" style="max-width:980px; margin:22px auto 30px;">
+            <div class="tier tier-core">
+                <h3>Part A</h3>
+                <p>The program as a whole: the three helpers, the robot's memory, one pass of the loop, what the robot library does.</p>
+            </div>
+            <div class="tier tier-stretch">
+                <h3>Part B</h3>
+                <p>Line by line, lines 1–225, with the Python behind each one.</p>
+            </div>
+            <div class="tier tier-challenge">
+                <h3>Be sure of</h3>
+                <p>The six Python points to be sure of, on the last page.</p>
+            </div>
+        </div>
+
+        <a href="Lesson_09_lineTracker_walkthrough_notes.pdf" target="_blank" rel="noopener"
+           style="display:inline-block;background:linear-gradient(135deg,#00d4ff,#0099cc);color:#0a0e27;padding:16px 34px;border-radius:8px;text-decoration:none;font-family:'Exo 2',sans-serif;font-weight:800;font-size:1.15rem;box-shadow:0 4px 15px rgba(0,212,255,0.35);">
+           Open the Walkthrough Notes (PDF) →
+        </a>
+    </div>
+</div>
+
+</div><!-- /presentation -->
+
+<div class="slide-number" id="slideNum">1 / 1</div>
+
+<div class="controls">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Previous</button>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+</div>
 
 <script>
 // ---------------------------------------------------------------- code boxes
@@ -1145,16 +1546,16 @@ const STATES = [[0],[0,1],[1],[1,2],[2],[2,3],[3],[3,4],[4]];
   let h = '<svg viewBox="0 0 560 520" width="560" height="520">';
   STATES.forEach((on, s) => {
     const y = 20 + s * 55;
-    h += '<text x="10" y="' + (y + 26) + '" font-size="20" fill="#ffcc33" font-weight="700">state ' + s + "</text>";
+    h += '<text x="10" y="' + (y + 26) + '" font-size="20" fill="#ff9500" font-weight="700">state ' + s + "</text>";
     for (let p = 0; p < 5; p++) {
       const black = on.includes(p);
       h += '<circle cx="' + (150 + p * 52) + '" cy="' + (y + 19) + '" r="18" fill="' + (black ? "#111" : "#e9edf3") +
-           '" stroke="' + (black ? "#ffcc33" : "#6c7f9e") + '" stroke-width="3"/>';
+           '" stroke="' + (black ? "#ff9500" : "#6c7f9e") + '" stroke-width="3"/>';
     }
     const note = s === 0 ? "far left" : s === 4 ? "middle" : s === 8 ? "far right" : "";
-    h += '<text x="420" y="' + (y + 26) + '" font-size="18" fill="#a9b8d0">' + note + "</text>";
+    h += '<text x="420" y="' + (y + 26) + '" font-size="18" fill="#b8c5d6">' + note + "</text>";
   });
-  h += '<text x="150" y="515" font-size="15" fill="#a9b8d0">LEFT</text><text x="330" y="515" font-size="15" fill="#a9b8d0">RIGHT</text></svg>';
+  h += '<text x="150" y="515" font-size="15" fill="#b8c5d6">LEFT</text><text x="330" y="515" font-size="15" fill="#b8c5d6">RIGHT</text></svg>';
   document.getElementById("statesPic").innerHTML = h;
 })();
 
@@ -1164,13 +1565,13 @@ const TABLE = [[4,24],[9,23],[13,22],[17,21],[20,20],[21,17],[22,13],[23,9],[24,
   let h = '<svg viewBox="0 0 520 230" width="520" height="230">';
   TABLE.forEach(([l, r], s) => {
     const x = 20 + s * 55;
-    h += '<rect x="' + x + '" y="' + (190 - l * 6.5) + '" width="20" height="' + (l * 6.5) + '" rx="3" fill="#6aa8ff"/>';
-    h += '<rect x="' + (x + 22) + '" y="' + (190 - r * 6.5) + '" width="20" height="' + (r * 6.5) + '" rx="3" fill="#ff7aa2"/>';
-    h += '<text x="' + (x + 21) + '" y="212" text-anchor="middle" font-size="15" fill="#ffcc33">' + s + "</text>";
+    h += '<rect x="' + x + '" y="' + (190 - l * 6.5) + '" width="20" height="' + (l * 6.5) + '" rx="3" fill="#8be9fd"/>';
+    h += '<rect x="' + (x + 22) + '" y="' + (190 - r * 6.5) + '" width="20" height="' + (r * 6.5) + '" rx="3" fill="#ff79c6"/>';
+    h += '<text x="' + (x + 21) + '" y="212" text-anchor="middle" font-size="15" fill="#ff9500">' + s + "</text>";
   });
-  h += '<rect x="330" y="2" width="14" height="14" fill="#6aa8ff"/><text x="350" y="14" font-size="14" fill="#a9b8d0">left wheel</text>';
-  h += '<rect x="430" y="2" width="14" height="14" fill="#ff7aa2"/><text x="450" y="14" font-size="14" fill="#a9b8d0">right</text>';
-  h += '<text x="20" y="228" font-size="13" fill="#a9b8d0">state →</text></svg>';
+  h += '<rect x="330" y="2" width="14" height="14" fill="#8be9fd"/><text x="350" y="14" font-size="14" fill="#b8c5d6">left wheel</text>';
+  h += '<rect x="430" y="2" width="14" height="14" fill="#ff79c6"/><text x="450" y="14" font-size="14" fill="#b8c5d6">right</text>';
+  h += '<text x="20" y="228" font-size="13" fill="#b8c5d6">state →</text></svg>';
   document.getElementById("speedChart").innerHTML = h;
 })();
 
@@ -1179,10 +1580,10 @@ const TABLE = [[4,24],[9,23],[13,22],[17,21],[20,20],[21,17],[22,13],[23,9],[24,
   let h = "";
   for (let s = 0; s <= 8; s++) {
     const x = 40 + s * 60, even = s % 2 === 0;
-    h += '<circle cx="' + x + '" cy="70" r="16" fill="' + (even ? "#6aa8ff" : "#ffcc33") + '"/>';
+    h += '<circle cx="' + x + '" cy="70" r="16" fill="' + (even ? "#8be9fd" : "#ff9500") + '"/>';
     h += '<text x="' + x + '" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#08203f">' + s + "</text>";
     const lab = even ? "p=" + (s / 2) : (s - 1) / 2 + "+" + ((s + 1) / 2);
-    h += '<text x="' + x + '" y="' + (even ? 115 : 35) + '" text-anchor="middle" font-size="14" fill="#a9b8d0">' + lab + "</text>";
+    h += '<text x="' + x + '" y="' + (even ? 115 : 35) + '" text-anchor="middle" font-size="14" fill="#b8c5d6">' + lab + "</text>";
   }
   document.getElementById("numline").innerHTML = h;
 })();
@@ -1218,7 +1619,7 @@ function simPass(first) {
 function setArrow(id, x, v) {
   const el = document.getElementById(id), len = v * 3;
   el.setAttribute("d", "M" + x + " 95 L" + x + " " + (95 - len));
-  el.setAttribute("stroke", v >= 0 ? "#ffcc33" : "#ff7aa2");
+  el.setAttribute("stroke", v >= 0 ? "#ff9500" : "#ff79c6");
   el.setAttribute("marker-end", v === 0 ? "" : v > 0 ? "url(#a3)" : "url(#a4)");
 }
 (function () {
@@ -1245,30 +1646,27 @@ function setArrow(id, x, v) {
   show();
 })();
 
-// ---------------------------------------------------------------- navigation + scaling
-const slides = Array.from(document.querySelectorAll(".slide"));
-let cur = 0;
-function go(n) {
-  cur = Math.max(0, Math.min(slides.length - 1, n));
-  slides.forEach((s, i) => s.classList.toggle("active", i === cur));
-  document.getElementById("counter").textContent = (cur + 1) + " / " + slides.length;
-  document.getElementById("progress").style.width = ((cur + 1) / slides.length * 100) + "%";
-  history.replaceState(null, "", "#" + (cur + 1));
-}
-document.getElementById("next").onclick = () => go(cur + 1);
-document.getElementById("prev").onclick = () => go(cur - 1);
-document.addEventListener("keydown", e => {
-  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
-  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
-  if (e.key === "Home") go(0);
-  if (e.key === "End") go(slides.length - 1);
-});
-function fit() {
-  const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.98;
-  document.getElementById("stage").style.transform = "scale(" + s + ")";
-}
-window.addEventListener("resize", fit); fit();
-go(parseInt(location.hash.slice(1) || "1", 10) - 1);
+
+    // ---------------------------------------------------------------- navigation
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    document.getElementById('slideNum').textContent = `1 / ${total}`;
+
+    function changeSlide(dir) {
+        slides[current].classList.remove('active');
+        current = Math.max(0, Math.min(total - 1, current + dir));
+        slides[current].classList.add('active');
+        slides[current].scrollTop = 0;
+        document.getElementById('slideNum').textContent = `${current + 1} / ${total}`;
+        document.getElementById('prevBtn').disabled = current === 0;
+        document.getElementById('nextBtn').disabled = current === total - 1;
+    }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+        if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+    });
 </script>
 </body>
 </html>
