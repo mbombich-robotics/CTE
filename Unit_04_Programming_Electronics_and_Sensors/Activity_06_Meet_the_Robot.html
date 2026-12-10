@@ -404,30 +404,76 @@
             <div class="section-time">~10 min</div>
         </div>
 
-        <p>Type each command in the Shell and watch the wheels. Each one should run for about a second and then stop by itself.</p>
+        <p>The motors are tested with a <strong>program</strong>, not the Shell: typed in the Shell, the wheels stop after about a second while you type the next line. Click <strong>File → New</strong> and copy this into the <strong style="color:#00d4ff">editor</strong>. Change <code>yourname</code> in the first line to your name.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">motor_check_yourname.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="cm"># motor_check_yourname.py — test each motor command</span>
+<span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()
+
+<span class="kw">def</span> <span class="fn">pause</span>():
+    <span class="fn">Wait</span>(<span class="num">1500</span>)    <span class="cm"># let the wheels run 1.5 s</span>
+    <span class="fn">Stop</span>()
+    <span class="fn">Wait</span>(<span class="num">1000</span>)    <span class="cm"># rest before the next test</span>
+
+<span class="fn">print</span>(<span class="str">"1  LeftMtrSpd(20)"</span>)
+<span class="fn">LeftMtrSpd</span>(<span class="num">20</span>)
+<span class="fn">pause</span>()
+<span class="fn">print</span>(<span class="str">"2  RightMtrSpd(20)"</span>)
+<span class="fn">RightMtrSpd</span>(<span class="num">20</span>)
+<span class="fn">pause</span>()
+<span class="fn">print</span>(<span class="str">"3  DriveSpd(20, 20)"</span>)
+<span class="fn">DriveSpd</span>(<span class="num">20</span>, <span class="num">20</span>)
+<span class="fn">pause</span>()
+<span class="fn">print</span>(<span class="str">"4  DriveSpd(-20, -20)"</span>)
+<span class="fn">DriveSpd</span>(<span class="op">-</span><span class="num">20</span>, <span class="op">-</span><span class="num">20</span>)
+<span class="fn">pause</span>()
+<span class="fn">print</span>(<span class="str">"5  DriveSpd(-20, 20)"</span>)
+<span class="fn">DriveSpd</span>(<span class="op">-</span><span class="num">20</span>, <span class="num">20</span>)
+<span class="fn">pause</span>()
+
+<span class="fn">print</span>(<span class="str">"6  actual speeds at 30 cm/s:"</span>)
+<span class="fn">DriveSpd</span>(<span class="num">30</span>, <span class="num">30</span>)
+<span class="fn">Wait</span>(<span class="num">800</span>)
+<span class="fn">print</span>(<span class="fn">LeftMtrAct</span>(), <span class="fn">RightMtrAct</span>())
+<span class="fn">Stop</span>()</pre>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Save it on the robot</strong>
+                    <p><code>Ctrl + S</code> → <strong>Raspberry Pi Pico</strong> → name it <code>motor_check_yourname.py</code> (for example <code>motor_check_maria.py</code>). All lowercase, no spaces. Don't replace <code>main.py</code>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Run it (F5) and fill in the table</strong>
+                    <p>Each test prints its number in the Shell, then the wheels run for 1.5 s. Run it again if you missed one.</p>
+                </div>
+            </div>
+        </div>
 
         <table class="predict">
-            <thead><tr><th>Command</th><th>Which wheel(s)?</th><th>Forward or back?</th></tr></thead>
+            <thead><tr><th>Test</th><th>Which wheel(s)?</th><th>Forward or back?</th></tr></thead>
             <tbody>
-                <tr><td>LeftMtrSpd(20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>RightMtrSpd(20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>DriveSpd(20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>DriveSpd(-20, -20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>DriveSpd(-20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>1  LeftMtrSpd(20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>2  RightMtrSpd(20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>3  DriveSpd(20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>4  DriveSpd(-20, -20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>5  DriveSpd(-20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
             </tbody>
         </table>
 
-        <p>Now read the wheels' <em>actual</em> speed. Type it all on <strong>one line</strong> so the robot doesn't time out between commands:</p>
+        <p>Test 6 prints the wheels' <em>actual</em> speeds. Both should be close to 30.</p>
 
-        <div class="code-wrap">
-            <div class="code-label">Shell — one line</div>
-            <button class="copy-btn" onclick="copyCode(this)">copy</button>
-<pre><span class="fn">DriveSpd</span>(<span class="num">30</span>, <span class="num">30</span>); <span class="fn">Wait</span>(<span class="num">800</span>); <span class="fn">print</span>(<span class="fn">LeftMtrAct</span>(), <span class="fn">RightMtrAct</span>())</pre>
-        </div>
+        <p><strong>See the safety stop:</strong> delete the last line, <code>Stop()</code>. Save and run. The wheels keep turning after the program ends, then stop by themselves. Type <code>print(RobotStatus())</code> in the Shell and find <strong>SAFETY STOP</strong>. What made it happen? Then put <code>Stop()</code> back and save.</p>
 
-        <p>Wait 2 seconds, then type <code>print(RobotStatus())</code>. Find the words <strong>SAFETY STOP</strong> at the end. What made it happen?</p>
-
-        <div class="done-when"><b>✓ Done when:</b> the table is full, both actual speeds are close to 30, and you can explain the SAFETY STOP.</div>
+        <div class="done-when"><b>✓ Done when:</b> <code>motor_check_yourname.py</code> is saved on the Pico, the table is full, both actual speeds are close to 30, and you can explain the SAFETY STOP.</div>
     </section>
 
     <!-- ═══════════════════════════ PART 4: MAIN.PY -->
@@ -484,7 +530,7 @@
             <div class="checkpoint-icon">✋</div>
             <div class="checkpoint-body">
                 <strong>Core check-off — show Mr. B</strong>
-                <p>Show your sensor and motor tables, then run <code>main.py</code> from the Pico. Then move on to Stretch.</p>
+                <p>Show your sensor and motor tables and your <code>motor_check</code> file, then run <code>main.py</code> from the Pico. Then move on to Stretch.</p>
             </div>
         </div>
     </section>
@@ -576,7 +622,7 @@
             </div>
             <div class="question">
                 <span class="question-num">Q4</span>
-                <p>Why do the wheels stop after about a second when you type <code>DriveSpd(20, 20)</code> in the Shell?</p>
+                <p>When you deleted <code>Stop()</code>, why did the wheels stop by themselves about a second after the program ended?</p>
             </div>
             <div class="question">
                 <span class="question-num">Q5</span>

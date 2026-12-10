@@ -343,7 +343,7 @@
             </div>
             <div style="display:flex; gap:24px; align-items:center; background:rgba(255,149,0,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #ff9500;">
                 <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#ff9500; flex-shrink:0;">02</span>
-                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#ff9500;">Bench-test</strong> all three distance sensors and both motors from the Shell</p>
+                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#ff9500;">Bench-test</strong> the distance sensors from the Shell and the motors with your own program</p>
             </div>
             <div style="display:flex; gap:24px; align-items:center; background:rgba(80,250,123,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #50fa7b;">
                 <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#50fa7b; flex-shrink:0;">03</span>
@@ -497,12 +497,23 @@ main.py       <span class="cm"># YOUR program</span></div>
 
         <div class="grid-2">
             <div>
-                <div class="code-block" style="font-size:1.05rem;"><span class="op">&gt;&gt;&gt; </span><span class="fn">DriveSpd</span>(<span class="num">20</span>, <span class="num">20</span>)     <span class="cm"># both forward</span>
-<span class="op">&gt;&gt;&gt; </span><span class="fn">LeftMtrSpd</span>(<span class="num">20</span>)       <span class="cm"># left wheel only</span>
-<span class="op">&gt;&gt;&gt; </span><span class="fn">RightMtrSpd</span>(<span class="op">-</span><span class="num">20</span>)     <span class="cm"># right wheel, reverse</span></div>
-                <p>Each one spins for about a second, then stops on its own. That's the <strong>safety stop</strong>: you went quiet while typing the next line.</p>
-                <p>To read the <em>actual</em> speed, do it all on one line so the robot doesn't time out:</p>
-                <div class="code-block" style="font-size:0.95rem;"><span class="op">&gt;&gt;&gt; </span><span class="fn">DriveSpd</span>(<span class="num">30</span>, <span class="num">30</span>); <span class="fn">Wait</span>(<span class="num">800</span>); <span class="fn">print</span>(<span class="fn">LeftMtrAct</span>(), <span class="fn">RightMtrAct</span>())</div>
+                <div class="code-block" style="font-size:0.9rem; line-height:1.55;"><span class="cm"># motor_check_yourname.py</span>
+<span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()
+
+<span class="kw">def</span> <span class="fn">pause</span>():
+    <span class="fn">Wait</span>(<span class="num">1500</span>)    <span class="cm"># wheels run 1.5 s</span>
+    <span class="fn">Stop</span>()
+    <span class="fn">Wait</span>(<span class="num">1000</span>)    <span class="cm"># rest</span>
+
+<span class="fn">print</span>(<span class="str">"1  LeftMtrSpd(20)"</span>)
+<span class="fn">LeftMtrSpd</span>(<span class="num">20</span>)
+<span class="fn">pause</span>()
+<span class="fn">print</span>(<span class="str">"2  RightMtrSpd(20)"</span>)
+<span class="fn">RightMtrSpd</span>(<span class="num">20</span>)
+<span class="fn">pause</span>()
+<span class="cm"># ... tests 3–5, then read the actual speeds</span></div>
+                <p>Each test prints its number, runs the wheels for 1.5 s, stops, and rests. Your file, your name on it: <code>motor_check_maria.py</code>.</p>
             </div>
             <div>
                 <div class="box-orange">
@@ -512,6 +523,10 @@ main.py       <span class="cm"># YOUR program</span></div>
                     <div id="poll-spin" class="hidden-answer">
                         <p style="margin-bottom:0;"><strong class="success">Left backward, right forward.</strong> On the floor it would spin in place to the <strong>left</strong>. Check it on your robot.</p>
                     </div>
+                </div>
+                <div class="box" style="margin-top:14px;">
+                    <h3>Why a program, not the Shell?</h3>
+                    <p style="margin-bottom:0;">Type <code>DriveSpd(20, 20)</code> in the Shell and the wheels stop after about a second while you type the next line. That's the <strong>safety stop</strong>. In a program, <code>Wait()</code> keeps the robot awake.</p>
                 </div>
             </div>
         </div>
@@ -621,7 +636,7 @@ time.<span class="fn">sleep</span>(<span class="num">3</span>)</div>
                 <div class="ticket-ans">✓ <code>RobotStart()</code></div>
             </div>
             <div class="ticket-q">
-                <p><span class="qn">2</span>In the Shell you type <code>DriveSpd(20, 20)</code>. The wheels spin, then stop after about a second. Why?</p>
+                <p><span class="qn">2</span>A program ends with <code>DriveSpd(20, 20)</code> and no <code>Stop()</code>. The wheels keep turning, then stop about a second after it ends. Why?</p>
                 <div class="ticket-ans">✓ The safety stop: no robot function was called for about 1 second.</div>
             </div>
             <div class="ticket-q">
