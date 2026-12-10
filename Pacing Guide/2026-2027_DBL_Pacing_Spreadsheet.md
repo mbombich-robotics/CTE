@@ -10,7 +10,7 @@
 | # | Project | Format | Primary Skills |
 |---|---------|--------|----------------|
 | P1 | 3D Printed Fidget Spinner | Individual | CAD, 3D printing, assembly |
-| P2 | Christmas Ornament / Gift | Individual | 3D print assembly (≤ 100 g), 1–3 LEDs, LED circuits (Unit 7) |
+| P2 | Christmas Ornament / Gift (50 pts: P2.0–P2.4, 10 each) | Individual | 3D print assembly (≤ 100 g), 1–3 LEDs, LED circuits (Unit 7) |
 | P3 | LED Sign / Wall Art | Individual | xTool laser/CNC, ATtiny85, soldering |
 | P4 | Silicone Mold Making | Individual | CAD, Smooth-On pour, soap/wax casting |
 | P5 | Useless Box | Individual | Electronics, switch wiring, servo control, mechanism CAD |
@@ -96,6 +96,7 @@
 | P2.1 | Scope Document | 14 (Mon Nov 30) |
 | P2.2 | F360 Model + Bambu Studio Screenshot | 14 |
 | P2.3 | Finished Ornament | 15 (Fri Dec 11) |
+| P2.4 | Verbal Presentation *(10 pts, graded outside the portal)* | *(date TBD)* |
 | P3.1 | P3 Design Brief | 16 |
 | P3.2 | Design File Approved | 17 |
 | P3.3 | Wired LED Strip Demo | 20 |

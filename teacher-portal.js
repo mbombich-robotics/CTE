@@ -6,7 +6,7 @@
 // ============================================
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.9.85',
+    VERSION: 'v2.9.86',
 
     // Google OAuth Client ID (same as student portals)
     GOOGLE_CLIENT_ID: '1002661691088-8g0dskdehhmgc8jigbua15l3ih7td4ka.apps.googleusercontent.com',
@@ -2929,7 +2929,8 @@ async function runBatchDocGrading(deliverableId) {
     }
 
     btn.disabled = true;
-    let done = 0;
+    let done = 0, scored = 0;
+    const failures = [];
     const BATCH_SIZE = 5;
     const updateBtn = () => { btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Grading ${done} / ${rows.length}…`; };
     updateBtn();
@@ -2939,8 +2940,9 @@ async function runBatchDocGrading(deliverableId) {
         await Promise.allSettled(batch.map(async (sub) => {
             try {
                 const result = await aiGradeSubmission(deliverableId, sub);
-                if (result) applyAiGrade(sub[0], result.total, result.feedbackText);
-            } catch (e) { /* silently skip — keeps "—" / empty */ }
+                if (result) { applyAiGrade(sub[0], result.total, result.feedbackText); scored++; }
+                else failures.push('no Google Doc link');
+            } catch (e) { failures.push(e.message || String(e)); }   // card keeps "—" / empty
             done++;
             updateBtn();
         }));
@@ -2948,9 +2950,14 @@ async function runBatchDocGrading(deliverableId) {
         if (i + BATCH_SIZE < rows.length) await new Promise(r => setTimeout(r, 600));
     }
 
-    btn.innerHTML = `<i class="fas fa-check"></i> Graded ${done}`;
+    btn.innerHTML = `<i class="fas fa-check"></i> Graded ${scored} / ${done}`;
     btn.disabled = false;
-    showToast(`AI grading complete — ${done} students scored. Review grades, adjust if needed, then Save and Close.`, 'success', 6000);
+    if (failures.length) {
+        showToast(`AI grading: ${scored} scored, ${failures.length} failed. First error: ${failures[0]}` +
+            (/No rubric configured/.test(failures[0]) ? ' (deploy the latest google-apps-script.js to this course)' : ''), 'error', 12000);
+    } else {
+        showToast(`AI grading complete — ${scored} students scored. Review grades, adjust if needed, then Save and Close.`, 'success', 6000);
+    }
 }
 
 // Re-runs the AI grader for one student (e.g. after they update a submitted doc).
