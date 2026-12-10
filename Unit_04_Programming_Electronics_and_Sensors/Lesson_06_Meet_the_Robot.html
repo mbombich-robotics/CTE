@@ -319,11 +319,12 @@
         <p class="subtitle">Same Python. New home: the Pico on your robot.</p>
 
         <div style="margin:32px auto; max-width:620px;">
-            <div class="code-block" style="text-align:left; font-size:1.1rem;"><span class="op">&gt;&gt;&gt; </span><span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
-<span class="op">&gt;&gt;&gt; </span><span class="fn">RobotStart</span>()
-<span class="out">Robot ready (library ...)</span>
-<span class="op">&gt;&gt;&gt; </span><span class="fn">FwdDist</span>()
-<span class="out">42.3</span></div>
+            <div class="code-block" style="text-align:left; font-size:1.1rem;"><span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="fn">print</span>(<span class="fn">FwdDist</span>(), <span class="fn">LeftDist</span>(), <span class="fn">RightDist</span>())
+    <span class="fn">Wait</span>(<span class="num">200</span>)</div>
         </div>
 
         <p style="color:#8be9fd; font-size:1.05rem;">Today is a <strong>bench test</strong>: robot on blocks, wheels in the air. We check every sensor and motor before it ever touches the floor.</p>
@@ -339,11 +340,11 @@
         <div style="display:flex; flex-direction:column; gap:28px; margin-top:34px; max-width:840px;">
             <div style="display:flex; gap:24px; align-items:center; background:rgba(0,212,255,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #00d4ff;">
                 <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#00d4ff; flex-shrink:0;">01</span>
-                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#00d4ff;">Connect</strong> Thonny to the Pico and use its Shell</p>
+                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#00d4ff;">Connect</strong> Thonny to the Pico and find your files on it</p>
             </div>
             <div style="display:flex; gap:24px; align-items:center; background:rgba(255,149,0,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #ff9500;">
                 <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#ff9500; flex-shrink:0;">02</span>
-                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#ff9500;">Bench-test</strong> the distance sensors from the Shell and the motors with your own program</p>
+                <p style="margin:0; font-size:1.35rem; color:#e0e6f0;"><strong style="color:#ff9500;">Bench-test</strong> the distance sensors and the motors with your own programs</p>
             </div>
             <div style="display:flex; gap:24px; align-items:center; background:rgba(80,250,123,0.06); padding:18px 24px; border-radius:12px; border-left:5px solid #50fa7b;">
                 <span style="font-family:'Orbitron',sans-serif; font-size:2.2rem; font-weight:900; color:#50fa7b; flex-shrink:0;">03</span>
@@ -390,10 +391,10 @@
                     <ul class="bullet-list">
                         <li><strong>1.</strong> Plug the robot's Pico into the computer with the USB cable.</li>
                         <li><strong>2.</strong> Click the bottom-right corner of Thonny (where it said <code>Local Python 3</code>). Choose <code>MicroPython (Raspberry Pi Pico)</code>.</li>
-                        <li><strong>3.</strong> Click the red <strong>Stop</strong> button. You should get a <code>&gt;&gt;&gt;</code> prompt.</li>
+                        <li><strong>3.</strong> Thonny shows <code>MicroPython</code> and <code>Raspberry Pi Pico</code>. No error means you're connected.</li>
                     </ul>
                 </div>
-                <p>Didn't connect? Unplug the USB, plug it back in, and click Stop again.</p>
+                <p>Wheels already moving? Click the red <strong>Stop</strong> button. Didn't connect? Unplug the USB, plug it back in, and choose the Pico again.</p>
             </div>
             <div>
                 <div class="box">
@@ -417,9 +418,10 @@ main.py       <span class="cm"># YOUR program</span></div>
         <div class="grid-2">
             <div>
                 <p>The Pico runs <span class="highlight">MicroPython</span>: a small Python made for tiny computers. Everything from Lessons 4.1–4.5 works.</p>
-                <div class="code-block" style="font-size:1.1rem;"><span class="op">&gt;&gt;&gt; </span><span class="fn">print</span>(<span class="str">"Hello from the Pico"</span>)
-<span class="out">Hello from the Pico</span>
-<span class="op">&gt;&gt;&gt; </span><span class="num">30</span> <span class="op">*</span> <span class="num">4</span>
+                <div class="code-block" style="font-size:1.1rem;"><span class="fn">print</span>(<span class="str">"Hello from the Pico"</span>)
+<span class="fn">print</span>(<span class="num">30</span> <span class="op">*</span> <span class="num">4</span>)</div>
+                <p>Press <strong>F5</strong> with Thonny on the Pico. Thonny shows:</p>
+                <div class="code-block" style="font-size:1.1rem;"><span class="out">Hello from the Pico</span>
 <span class="out">120</span></div>
             </div>
             <div>
@@ -439,9 +441,9 @@ main.py       <span class="cm"># YOUR program</span></div>
 
         <div class="grid-2">
             <div>
-                <div class="code-block" style="font-size:1.1rem;"><span class="op">&gt;&gt;&gt; </span><span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
-<span class="op">&gt;&gt;&gt; </span><span class="fn">RobotStart</span>()
-<span class="out">Robot ready (library ...)</span></div>
+                <div class="code-block" style="font-size:1.1rem;"><span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()</div>
+                <p>When it runs, Thonny shows <span class="success">Robot ready (library ...)</span></p>
                 <ul class="bullet-list">
                     <li><code>from robot import *</code> loads the library's functions.</li>
                     <li><code>RobotStart()</code> turns on the sensors and motors. It takes about a second.</li>
@@ -467,13 +469,17 @@ main.py       <span class="cm"># YOUR program</span></div>
         <div class="grid-2">
             <div>
                 <p>Three distance sensors: front, left, right. Each one <strong>returns</strong> a number in cm.</p>
-                <div class="code-block" style="font-size:1.1rem;"><span class="op">&gt;&gt;&gt; </span><span class="fn">FwdDist</span>()
-<span class="out">42.3</span>
-<span class="op">&gt;&gt;&gt; </span><span class="fn">LeftDist</span>()
-<span class="out">-1</span>
-<span class="op">&gt;&gt;&gt; </span><span class="fn">RightDist</span>()
-<span class="out">18.0</span></div>
-                <p>Hold your hand in front of a sensor, call it again, move your hand, call it again.</p>
+                <div class="code-block" style="font-size:0.95rem;"><span class="cm"># sensor_check_yourname.py — front, left, right in cm</span>
+<span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="fn">print</span>(<span class="fn">FwdDist</span>(), <span class="fn">LeftDist</span>(), <span class="fn">RightDist</span>())
+    <span class="fn">Wait</span>(<span class="num">200</span>)</div>
+                <div class="code-block" style="font-size:0.95rem;"><span class="out">42.3 -1 18.0</span>
+<span class="out">35.1 -1 18.2</span>
+<span class="out">9.8 -1 17.9</span></div>
+                <p>Move your hand in front of a sensor and watch its number change. The red <strong>Stop</strong> button ends it.</p>
             </div>
             <div>
                 <div class="box-orange">
@@ -481,9 +487,8 @@ main.py       <span class="cm"># YOUR program</span></div>
                     <p style="margin-bottom:0;"><code>-1</code> means "no reading I can trust": nothing in range, a dark or black surface, or a sensor problem. That's the trap from Lesson 4.3, now for real.</p>
                 </div>
                 <div class="box" style="margin-top:14px;">
-                    <h3>Everything at once</h3>
-                    <div class="code-block" style="font-size:0.95rem; margin-bottom:6px;"><span class="op">&gt;&gt;&gt; </span><span class="fn">print</span>(<span class="fn">RobotStatus</span>())</div>
-                    <p style="margin-bottom:0;">One line with all three distances and both wheel speeds.</p>
+                    <h3>Why <code>Wait(200)</code>?</h3>
+                    <p style="margin-bottom:0;">Five readings a second: slow enough to read. And every <code>Wait()</code> tells the robot your program is still running.</p>
                 </div>
             </div>
         </div>
@@ -497,36 +502,28 @@ main.py       <span class="cm"># YOUR program</span></div>
 
         <div class="grid-2">
             <div>
-                <div class="code-block" style="font-size:0.9rem; line-height:1.55;"><span class="cm"># motor_check_yourname.py</span>
-<span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+                <div class="code-block" style="font-size:1rem;"><span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
 <span class="fn">RobotStart</span>()
 
-<span class="kw">def</span> <span class="fn">pause</span>():
-    <span class="fn">Wait</span>(<span class="num">1500</span>)    <span class="cm"># wheels run 1.5 s</span>
-    <span class="fn">Stop</span>()
-    <span class="fn">Wait</span>(<span class="num">1000</span>)    <span class="cm"># rest</span>
-
-<span class="fn">print</span>(<span class="str">"1  LeftMtrSpd(20)"</span>)
-<span class="fn">LeftMtrSpd</span>(<span class="num">20</span>)
-<span class="fn">pause</span>()
-<span class="fn">print</span>(<span class="str">"2  RightMtrSpd(20)"</span>)
-<span class="fn">RightMtrSpd</span>(<span class="num">20</span>)
-<span class="fn">pause</span>()
-<span class="cm"># ... tests 3–5, then read the actual speeds</span></div>
-                <p>Each test prints its number, runs the wheels for 1.5 s, stops, and rests. Your file, your name on it: <code>motor_check_maria.py</code>.</p>
+<span class="fn">DriveSpd</span>(<span class="num">20</span>, <span class="num">20</span>)    <span class="cm"># left wheel, right wheel</span>
+<span class="fn">Wait</span>(<span class="num">2000</span>)          <span class="cm"># let them spin for 2 s</span>
+<span class="fn">Stop</span>()</div>
+                <p>Both wheels forward for 2 seconds, then stop.</p>
+                <p><strong>Check the names:</strong> change it to <code>DriveSpd(-20, 20)</code>. A minus sign means backward, so the <strong>left</strong> wheel should go back. Then try <code>DriveSpd(20, -20)</code>.</p>
+                <p>Save it as your own file: <code>motor_check_maria.py</code>.</p>
             </div>
             <div>
                 <div class="box-orange">
                     <h3>🧠 Quick Poll</h3>
-                    <p><code>DriveSpd(-20, 20)</code>. Which way does each wheel spin, and which way would the robot turn on the floor?</p>
+                    <p>On the floor, which way would <code>DriveSpd(-20, 20)</code> turn the robot?</p>
                     <button class="reveal-btn" onclick="toggleReveal('poll-spin')">Reveal Answer →</button>
                     <div id="poll-spin" class="hidden-answer">
-                        <p style="margin-bottom:0;"><strong class="success">Left backward, right forward.</strong> On the floor it would spin in place to the <strong>left</strong>. Check it on your robot.</p>
+                        <p style="margin-bottom:0;"><strong class="success">It spins in place to the left.</strong> Left wheel back, right wheel forward. You'll use this in Lesson 4.8.</p>
                     </div>
                 </div>
                 <div class="box" style="margin-top:14px;">
-                    <h3>Why a program, not the Shell?</h3>
-                    <p style="margin-bottom:0;">Type <code>DriveSpd(20, 20)</code> in the Shell and the wheels stop after about a second while you type the next line. That's the <strong>safety stop</strong>. In a program, <code>Wait()</code> keeps the robot awake.</p>
+                    <h3>Yes, the wheels move</h3>
+                    <p style="margin-bottom:0;">Robot <strong>on blocks</strong>, wheels in the air. The wheels spin for 2 s, so you can see which wheel turns and which way.</p>
                 </div>
             </div>
         </div>
@@ -601,12 +598,12 @@ time.<span class="fn">sleep</span>(<span class="num">3</span>)</div>
 <div class="slide">
     <div class="slide-content" style="text-align:center;">
         <h2>Your Turn: Bench Test</h2>
-        <p style="max-width:740px; margin:0 auto 10px;">Robot on blocks. Everyone completes <span class="success">Core</span>. Once you clear it, push into Stretch and Challenge.</p>
+        <p style="max-width:740px; margin:0 auto 10px;">One robot per group, four roles. Robot on blocks. Everyone completes <span class="success">Core</span>, then pushes into Stretch and Challenge.</p>
 
         <div class="tier-row" style="max-width:980px; margin:22px auto 30px;">
             <div class="tier tier-core">
                 <h3>🟢 Core (Required)</h3>
-                <p>Connect to the Pico, fill in a sensor check and a motor check, then save and run your first <code>main.py</code>.</p>
+                <p>Take a role: Sensor Tester, Motor Mapper, Speed Checker or Launcher. Write your own program, take your turn on the robot, then share results.</p>
             </div>
             <div class="tier tier-stretch">
                 <h3>🔵 Stretch</h3>

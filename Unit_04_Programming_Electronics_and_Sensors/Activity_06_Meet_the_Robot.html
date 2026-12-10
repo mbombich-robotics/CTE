@@ -278,10 +278,14 @@
 <!-- ── SIDEBAR ── -->
 <nav class="sidebar">
     <div class="sidebar-title">Activity 4.6</div>
-    <a href="#connect"   class="nav-item active"><span class="nav-num">1</span> Connect</a>
-    <a href="#sensors"   class="nav-item"><span class="nav-num">2</span> Sensor Check</a>
-    <a href="#motors"    class="nav-item"><span class="nav-num">3</span> Motor Check</a>
-    <a href="#mainpy"    class="nav-item"><span class="nav-num">4</span> First main.py</a>
+    <a href="#roles"     class="nav-item active"><span class="nav-num">R</span> Roles</a>
+    <a href="#check"     class="nav-item"><span class="nav-num">✓</span> Check First</a>
+    <a href="#turn"      class="nav-item"><span class="nav-num">🤖</span> Your Turn</a>
+    <a href="#sensors"   class="nav-item"><span class="nav-num">1</span> Sensor Tester</a>
+    <a href="#motors"    class="nav-item"><span class="nav-num">2</span> Motor Mapper</a>
+    <a href="#speed"     class="nav-item"><span class="nav-num">3</span> Speed Checker</a>
+    <a href="#mainpy"    class="nav-item"><span class="nav-num">4</span> Launcher</a>
+    <a href="#share"     class="nav-item"><span class="nav-num">★</span> Share</a>
     <div class="nav-divider"></div>
     <a href="#stretch"   class="nav-item"><span class="nav-num">S</span> Stretch</a>
     <a href="#challenge" class="nav-item"><span class="nav-num">★</span> Challenge</a>
@@ -295,13 +299,13 @@
 <main>
     <div class="activity-header">
         <h1>Activity 4.6 — Bench Test</h1>
-        <p style="color:#6272a4; margin-bottom:0;">Work at your own pace. Finish all the Core parts (1–4), show Mr. B, then keep going with Stretch and Challenge.</p>
+        <p style="color:#6272a4; margin-bottom:0;">One robot, four roles. Do your role, share what you found, show Mr. B as a group, then keep going with Stretch and Challenge.</p>
         <div class="header-meta">
             <span class="meta-tag meta-time">~40 minutes</span>
             <span class="meta-tag meta-level">Lesson 4.6</span>
         </div>
         <div class="tier-key">
-            <div class="key-core"><strong>🟢 Core</strong>Everyone does these.</div>
+            <div class="key-core"><strong>🟢 Core</strong>Your role, then the share-out.</div>
             <div class="key-stretch"><strong>🔵 Stretch</strong>Same skills, less help.</div>
             <div class="key-challenge"><strong>🟣 Challenge</strong>Figure it out yourself.</div>
         </div>
@@ -315,12 +319,87 @@
         </div>
     </div>
 
-    <!-- ═══════════════════════════ PART 1: CONNECT -->
-    <section id="connect">
+    <!-- ═══════════════════════════ ROLES -->
+    <section id="roles">
         <div class="section-header">
-            <div class="section-num">1</div>
-            <div class="section-title">Connect to the Pico <span class="tier-tag tag-core">Core</span></div>
-            <div class="section-time">~5 min</div>
+            <div class="section-num">R</div>
+            <div class="section-title">Pick Your Role <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~2 min</div>
+        </div>
+
+        <p>Your group shares one robot. Each of you takes <strong>one role</strong>, writes your own program on your own computer, then takes a turn with the robot. The robot goes round the group in this order.</p>
+
+        <table class="predict">
+            <thead><tr><th>Turn</th><th>Role</th><th>Your job</th><th>Your file</th></tr></thead>
+            <tbody>
+                <tr><td>1st</td><td><a href="#sensors" style="color:#00d4ff">1 · Sensor Tester</a></td><td>Read all three distance sensors</td><td>sensor_check_yourname.py</td></tr>
+                <tr><td>2nd</td><td><a href="#motors" style="color:#00d4ff">2 · Motor Mapper</a></td><td>Check which wheel is which</td><td>motor_check_yourname.py</td></tr>
+                <tr><td>3rd</td><td><a href="#speed" style="color:#00d4ff">3 · Speed Checker</a></td><td>Measure real wheel speed, see the safety stop</td><td>speed_check_yourname.py</td></tr>
+                <tr><td>4th</td><td><a href="#mainpy" style="color:#00d4ff">4 · Launcher</a></td><td>First <code>main.py</code> and the emergency stop</td><td>main.py</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout callout-info">
+            <div class="callout-icon">👥</div>
+            <div class="callout-body">
+                <strong>Only three in your group?</strong>
+                <p>One person takes both Role 2 and Role 3. The Launcher always goes last: <code>main.py</code> replaces the one already on the robot.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ CHECK FIRST -->
+    <section id="check">
+        <div class="section-header">
+            <div class="section-num">✓</div>
+            <div class="section-title">Check Your Code Before Your Turn <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">while you wait</div>
+        </div>
+
+        <p>You don't need the robot to test your program. A <strong>stand-in</strong> <code>robot.py</code> has the same robot functions, but nothing moves: each command prints what the robot would do.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Get the stand-in (once)</strong>
+                    <p><a href="robot.py" download style="color:#00d4ff">Download robot.py</a> and put it in the <strong>same folder</strong> where you save your programs on this computer.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Run your program on the computer</strong>
+                    <p>Keep Thonny on <code>Local Python 3</code> (bottom-right corner). Save your program in that folder and press <strong>F5</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <table class="predict">
+            <thead><tr><th>You see</th><th>What it means</th></tr></thead>
+            <tbody>
+                <tr><td>[robot] DriveSpd(20, 20) -&gt; left wheel forward 20, right wheel forward 20</td><td>✓ Your program ran. Check the wheels do what you meant.</td></tr>
+                <tr><td>NameError: name 'DriveS' is not defined</td><td>✗ A misspelled name. Check capitals: <code>DriveSpd</code>, not <code>DriveS</code> or <code>drivespd</code>.</td></tr>
+                <tr><td>SyntaxError or IndentationError</td><td>✗ A missing <code>:</code>, bracket, quote or indent on the line it points to.</td></tr>
+                <tr><td>RuntimeError: Call RobotStart() first</td><td>✗ Put <code>RobotStart()</code> right after the import.</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout callout-warn">
+            <div class="callout-icon">⚠</div>
+            <div class="callout-body">
+                <strong>Never put robot.py on the Pico</strong>
+                <p>The stand-in only lives on the computer. On your turn, save <strong>your</strong> program to the Pico, not <code>robot.py</code>. The distances it gives are pretend, and it can't show the safety stop: for those you need the real robot.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════ YOUR TURN ON THE ROBOT -->
+    <section id="turn">
+        <div class="section-header">
+            <div class="section-num">🤖</div>
+            <div class="section-title">Your Turn on the Robot <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~5 min each</div>
         </div>
 
         <div class="steps">
@@ -328,116 +407,102 @@
                 <div class="step-n">1</div>
                 <div class="step-body">
                     <strong>Plug in</strong>
-                    <p>Robot on blocks, then connect the Pico to your computer with the USB cable. The wheels might start moving: the Pico runs whatever <code>main.py</code> is already on it.</p>
+                    <p>Robot on blocks, then connect its USB cable to <strong>your</strong> computer. The wheels might start moving: the Pico runs whatever <code>main.py</code> is already on it.</p>
                 </div>
             </div>
             <div class="step">
                 <div class="step-n">2</div>
                 <div class="step-body">
                     <strong>Switch Thonny to the Pico</strong>
-                    <p>Click the bottom-right corner of Thonny and choose <code>MicroPython (Raspberry Pi Pico)</code>.</p>
+                    <p>Click the bottom-right corner of Thonny and choose <code>MicroPython (Raspberry Pi Pico)</code>. Thonny shows <code>MicroPython</code> and <code>Raspberry Pi Pico</code>: no error means you're connected. Wheels moving? Click the red <strong>Stop</strong> button. Didn't connect? Unplug the USB, plug it back in, and choose the Pico again.</p>
                 </div>
             </div>
             <div class="step">
                 <div class="step-n">3</div>
                 <div class="step-body">
-                    <strong>Click the red Stop button</strong>
-                    <p>This stops any program that's running and gives you a <code>&gt;&gt;&gt;</code> prompt in the Shell. Type <code>print("Hello from the Pico")</code>.</p>
+                    <strong>Look at the Pico's files</strong>
+                    <p><strong>View → Files.</strong> Find the <code>lib</code> folder (the robot library: never edit it), <code>main.py</code>, and the files from the people before you.</p>
                 </div>
             </div>
             <div class="step">
                 <div class="step-n">4</div>
                 <div class="step-body">
-                    <strong>Look at the Pico's files</strong>
-                    <p><strong>View → Files.</strong> Find the <code>lib</code> folder (the robot library: never edit it) and <code>main.py</code> (your program).</p>
+                    <strong>Put your program on the Pico</strong>
+                    <p><strong>File → Save as</strong> → <strong>Raspberry Pi Pico</strong> → the same name, all lowercase, no spaces (for example <code>motor_check_maria.py</code>). Only the Launcher saves as <code>main.py</code>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">5</div>
+                <div class="step-body">
+                    <strong>Run it (F5) and do your role</strong>
+                    <p>Follow your role's steps below. The red <strong>Stop</strong> button ends your program at any time.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">6</div>
+                <div class="step-body">
+                    <strong>Hand it on</strong>
+                    <p>Click <strong>Stop</strong>, unplug the USB, and pass the robot (still on its blocks) to the next role.</p>
                 </div>
             </div>
         </div>
-
-        <div class="done-when"><b>✓ Done when:</b> the Pico answered your <code>print</code>, and you found <code>lib</code> and <code>main.py</code> in the Files view.</div>
     </section>
 
-    <!-- ═══════════════════════════ PART 2: SENSORS -->
+    <!-- ═══════════════════════════ ROLE 1: SENSORS -->
     <section id="sensors">
         <div class="section-header">
-            <div class="section-num">2</div>
-            <div class="section-title">Sensor Check <span class="tier-tag tag-core">Core</span></div>
-            <div class="section-time">~10 min</div>
+            <div class="section-num">1</div>
+            <div class="section-title">Role 1 · Sensor Tester <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">1st on the robot</div>
         </div>
 
-        <p>In the Shell, wake the robot up:</p>
+        <p>Click <strong>File → New</strong> and copy this into the <strong style="color:#00d4ff">editor</strong>. Change <code>yourname</code> in the first line to your name. Then take your <a href="#turn" style="color:#00d4ff">turn on the robot</a>.</p>
 
         <div class="code-wrap">
-            <div class="code-label">Shell</div>
-<pre><span class="op">&gt;&gt;&gt; </span><span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
-<span class="op">&gt;&gt;&gt; </span><span class="fn">RobotStart</span>()
-<span class="out">Robot ready (library ...)</span></pre>
+            <div class="code-label">sensor_check_yourname.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="cm"># sensor_check_yourname.py — front, left, right in cm</span>
+<span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="fn">print</span>(<span class="fn">FwdDist</span>(), <span class="fn">LeftDist</span>(), <span class="fn">RightDist</span>())
+    <span class="fn">Wait</span>(<span class="num">200</span>)</pre>
         </div>
 
-        <p>Now test each sensor. Hold your hand (or a notebook) in front of it at the distances below, and call the function each time. A ruler helps.</p>
+        <p>On the robot it prints three numbers five times a second: front, left, right. Hold your hand (or a notebook) in front of each sensor at these distances and write down what it says. A ruler helps.</p>
 
         <table class="predict">
-            <thead><tr><th>Function</th><th>Hand ~10 cm</th><th>Hand ~30 cm</th><th>Nothing there</th></tr></thead>
+            <thead><tr><th>Sensor</th><th>Hand ~10 cm</th><th>Hand ~30 cm</th><th>Nothing there</th></tr></thead>
             <tbody>
-                <tr><td>FwdDist()</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>LeftDist()</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>RightDist()</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>Front (1st number)</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>Left (2nd number)</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>Right (3rd number)</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
             </tbody>
         </table>
 
-        <div class="callout callout-info">
-            <div class="callout-icon">💡</div>
-            <div class="callout-body">
-                <strong>Shortcut</strong>
-                <p>Press the <strong>up arrow</strong> in the Shell to bring back your last line, then Enter. Much faster than retyping.</p>
-            </div>
-        </div>
-
-        <div class="done-when"><b>✓ Done when:</b> all three sensors change when your hand moves. If one always says <code>-1</code>, tell Mr. B.</div>
+        <div class="done-when"><b>✓ Done when:</b> your file is on the Pico, the table is full, and all three sensors change when your hand moves. If one always says <code>-1</code>, tell Mr. B.</div>
     </section>
 
-    <!-- ═══════════════════════════ PART 3: MOTORS -->
+    <!-- ═══════════════════════════ ROLE 2: MOTOR NAMES -->
     <section id="motors">
         <div class="section-header">
-            <div class="section-num">3</div>
-            <div class="section-title">Motor Check <span class="tier-tag tag-core">Core</span></div>
-            <div class="section-time">~10 min</div>
+            <div class="section-num">2</div>
+            <div class="section-title">Role 2 · Motor Mapper <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">2nd on the robot</div>
         </div>
 
-        <p>The motors are tested with a <strong>program</strong>, not the Shell: typed in the Shell, the wheels stop after about a second while you type the next line. Click <strong>File → New</strong> and copy this into the <strong style="color:#00d4ff">editor</strong>. Change <code>yourname</code> in the first line to your name.</p>
+        <p>The wheels <strong>will spin</strong>: robot on blocks. Copy this into a new file and change <code>yourname</code>. Then take your <a href="#turn" style="color:#00d4ff">turn on the robot</a>.</p>
 
         <div class="code-wrap">
             <div class="code-label">motor_check_yourname.py</div>
             <button class="copy-btn" onclick="copyCode(this)">copy</button>
-<pre><span class="cm"># motor_check_yourname.py — test each motor command</span>
+<pre><span class="cm"># motor_check_yourname.py — which wheel is which?</span>
 <span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
 <span class="fn">RobotStart</span>()
 
-<span class="kw">def</span> <span class="fn">pause</span>():
-    <span class="fn">Wait</span>(<span class="num">1500</span>)    <span class="cm"># let the wheels run 1.5 s</span>
-    <span class="fn">Stop</span>()
-    <span class="fn">Wait</span>(<span class="num">1000</span>)    <span class="cm"># rest before the next test</span>
-
-<span class="fn">print</span>(<span class="str">"1  LeftMtrSpd(20)"</span>)
-<span class="fn">LeftMtrSpd</span>(<span class="num">20</span>)
-<span class="fn">pause</span>()
-<span class="fn">print</span>(<span class="str">"2  RightMtrSpd(20)"</span>)
-<span class="fn">RightMtrSpd</span>(<span class="num">20</span>)
-<span class="fn">pause</span>()
-<span class="fn">print</span>(<span class="str">"3  DriveSpd(20, 20)"</span>)
-<span class="fn">DriveSpd</span>(<span class="num">20</span>, <span class="num">20</span>)
-<span class="fn">pause</span>()
-<span class="fn">print</span>(<span class="str">"4  DriveSpd(-20, -20)"</span>)
-<span class="fn">DriveSpd</span>(<span class="op">-</span><span class="num">20</span>, <span class="op">-</span><span class="num">20</span>)
-<span class="fn">pause</span>()
-<span class="fn">print</span>(<span class="str">"5  DriveSpd(-20, 20)"</span>)
-<span class="fn">DriveSpd</span>(<span class="op">-</span><span class="num">20</span>, <span class="num">20</span>)
-<span class="fn">pause</span>()
-
-<span class="fn">print</span>(<span class="str">"6  actual speeds at 30 cm/s:"</span>)
-<span class="fn">DriveSpd</span>(<span class="num">30</span>, <span class="num">30</span>)
-<span class="fn">Wait</span>(<span class="num">800</span>)
-<span class="fn">print</span>(<span class="fn">LeftMtrAct</span>(), <span class="fn">RightMtrAct</span>())
+<span class="fn">DriveSpd</span>(<span class="num">20</span>, <span class="num">20</span>)    <span class="cm"># left wheel, right wheel</span>
+<span class="fn">Wait</span>(<span class="num">2000</span>)          <span class="cm"># let them spin for 2 s</span>
 <span class="fn">Stop</span>()</pre>
         </div>
 
@@ -445,51 +510,90 @@
             <div class="step">
                 <div class="step-n">1</div>
                 <div class="step-body">
-                    <strong>Save it on the robot</strong>
-                    <p><code>Ctrl + S</code> → <strong>Raspberry Pi Pico</strong> → name it <code>motor_check_yourname.py</code> (for example <code>motor_check_maria.py</code>). All lowercase, no spaces. Don't replace <code>main.py</code>.</p>
+                    <strong>Run it</strong>
+                    <p>Both wheels should spin forward for 2 seconds, then stop.</p>
                 </div>
             </div>
             <div class="step">
                 <div class="step-n">2</div>
                 <div class="step-body">
-                    <strong>Run it (F5) and fill in the table</strong>
-                    <p>Each test prints its number in the Shell, then the wheels run for 1.5 s. Run it again if you missed one.</p>
+                    <strong>Reverse one wheel</strong>
+                    <p>Change the line to <code>DriveSpd(-20, 20)</code>, save and run. Then try <code>DriveSpd(20, -20)</code>. A minus sign means backward.</p>
                 </div>
             </div>
         </div>
 
         <table class="predict">
-            <thead><tr><th>Test</th><th>Which wheel(s)?</th><th>Forward or back?</th></tr></thead>
+            <thead><tr><th>Command</th><th>Left wheel</th><th>Right wheel</th></tr></thead>
             <tbody>
-                <tr><td>1  LeftMtrSpd(20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>2  RightMtrSpd(20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>3  DriveSpd(20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>4  DriveSpd(-20, -20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
-                <tr><td>5  DriveSpd(-20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>DriveSpd(20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>DriveSpd(-20, 20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>DriveSpd(20, -20)</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
             </tbody>
         </table>
 
-        <p>Test 6 prints the wheels' <em>actual</em> speeds. Both should be close to 30.</p>
+        <p>Write <strong>forward</strong> or <strong>back</strong> in each box. <code>DriveSpd(-20, 20)</code> must make the <strong>left</strong> wheel go back. If the right one goes back instead, tell Mr. B.</p>
 
-        <p><strong>See the safety stop:</strong> delete the last line, <code>Stop()</code>. Save and run. The wheels keep turning after the program ends, then stop by themselves. Type <code>print(RobotStatus())</code> in the Shell and find <strong>SAFETY STOP</strong>. What made it happen? Then put <code>Stop()</code> back and save.</p>
-
-        <div class="done-when"><b>✓ Done when:</b> <code>motor_check_yourname.py</code> is saved on the Pico, the table is full, both actual speeds are close to 30, and you can explain the SAFETY STOP.</div>
+        <div class="done-when"><b>✓ Done when:</b> your file is on the Pico and the table is full.</div>
     </section>
 
-    <!-- ═══════════════════════════ PART 4: MAIN.PY -->
+    <!-- ═══════════════════════════ ROLE 3: SPEED + SAFETY STOP -->
+    <section id="speed">
+        <div class="section-header">
+            <div class="section-num">3</div>
+            <div class="section-title">Role 3 · Speed Checker <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">3rd on the robot</div>
+        </div>
+
+        <p>The wheels <strong>will spin</strong>: robot on blocks. Copy this into a new file and change <code>yourname</code>. Then take your <a href="#turn" style="color:#00d4ff">turn on the robot</a>.</p>
+
+        <div class="code-wrap">
+            <div class="code-label">speed_check_yourname.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="cm"># speed_check_yourname.py — how fast do the wheels really go?</span>
+<span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+<span class="fn">RobotStart</span>()
+
+<span class="fn">DriveSpd</span>(<span class="num">30</span>, <span class="num">30</span>)
+<span class="fn">Wait</span>(<span class="num">2000</span>)
+<span class="fn">print</span>(<span class="fn">LeftMtrAct</span>(), <span class="fn">RightMtrAct</span>())    <span class="cm"># actual speeds, cm/s</span>
+<span class="fn">Stop</span>()</pre>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Run it</strong>
+                    <p>You asked for 30 cm/s. It prints how fast each wheel <em>really</em> went. Both numbers should be close to 30. Write them down: left ______ right ______</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>See the safety stop</strong>
+                    <p>Delete the last line, <code>Stop()</code>. Save and run. The wheels keep turning after the program ends, then stop by themselves about a second later. That's the <strong>safety stop</strong>. What made it happen? Then put <code>Stop()</code> back and save.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="done-when"><b>✓ Done when:</b> your file is on the Pico, both speeds are written down, and you can explain the safety stop.</div>
+    </section>
+
+    <!-- ═══════════════════════════ ROLE 4: MAIN.PY -->
     <section id="mainpy">
         <div class="section-header">
             <div class="section-num">4</div>
-            <div class="section-title">Your First main.py <span class="tier-tag tag-core">Core</span></div>
-            <div class="section-time">~10 min</div>
+            <div class="section-title">Role 4 · Launcher <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">last on the robot</div>
         </div>
 
-        <p>Type this in the <strong style="color:#00d4ff">editor</strong>:</p>
+        <p>Copy this into a new file and change <code>yourname</code> in the first line. Then take your <a href="#turn" style="color:#00d4ff">turn on the robot</a>. At step 4, save it on the Pico as <code>main.py</code> and say yes to replace the old one.</p>
 
         <div class="code-wrap">
             <div class="code-label">main.py</div>
             <button class="copy-btn" onclick="copyCode(this)">copy</button>
-<pre><span class="cm"># main.py — first run</span>
+<pre><span class="cm"># main.py — first run, by yourname</span>
 <span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
 <span class="fn">RobotStart</span>()
 
@@ -504,33 +608,44 @@
             <div class="step">
                 <div class="step-n">1</div>
                 <div class="step-body">
-                    <strong>Save it on the robot</strong>
-                    <p><code>Ctrl + S</code> → choose <strong>Raspberry Pi Pico</strong> → name it <code>main.py</code> → yes, replace the old one.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-n">2</div>
-                <div class="step-body">
                     <strong>Run it (F5)</strong>
                     <p>Both wheels spin forward for 2 seconds, then stop, then the status line prints.</p>
                 </div>
             </div>
             <div class="step">
-                <div class="step-n">3</div>
+                <div class="step-n">2</div>
                 <div class="step-body">
                     <strong>Practice the emergency stop</strong>
                     <p>Change <code>Wait(2000)</code> to <code>Wait(10000)</code>. Save, run, and click the red <strong>Stop</strong> button while the wheels are turning. They should stop within about a second. Then change it back to 2000 and save.</p>
                 </div>
             </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <div class="step-body">
+                    <strong>Why main.py?</strong>
+                    <p>When the robot powers up with no computer, the Pico looks for a file called <code>main.py</code> and runs it. Any other name, it ignores.</p>
+                </div>
+            </div>
         </div>
 
         <div class="done-when"><b>✓ Done when:</b> <code>main.py</code> is saved <strong>on the Pico</strong>, runs for 2 seconds, and you've stopped it early with the Stop button.</div>
+    </section>
+
+    <!-- ═══════════════════════════ SHARE + CHECK-OFF -->
+    <section id="share">
+        <div class="section-header">
+            <div class="section-num">★</div>
+            <div class="section-title">Share and Check Off <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~5 min</div>
+        </div>
+
+        <p>Each role tells the group what they found. <strong>Everyone</strong> copies the group's results onto their own sheet: the sensor table, the motor table, the two real speeds, and why the safety stop happened.</p>
 
         <div class="checkpoint">
             <div class="checkpoint-icon">✋</div>
             <div class="checkpoint-body">
-                <strong>Core check-off — show Mr. B</strong>
-                <p>Show your sensor and motor tables and your <code>motor_check</code> file, then run <code>main.py</code> from the Pico. Then move on to Stretch.</p>
+                <strong>Core check-off — show Mr. B as a group</strong>
+                <p>Show all four files on the Pico (View → Files) and run <code>main.py</code>. Mr. B will ask each of you about your own role. Then move on to Stretch.</p>
             </div>
         </div>
     </section>
@@ -549,7 +664,7 @@
                     <span class="challenge-num">S1</span>
                     <span class="challenge-title">Sensor logger</span>
                 </div>
-                <p>Change <code>main.py</code> so it prints <code>FwdDist()</code> 20 times, a quarter second apart (<code>Wait(250)</code>). Run it and slowly move your hand toward the sensor and away. Use a <code>for</code> loop.</p>
+                <p>Change <code>main.py</code> so it prints <code>FwdDist()</code> 20 times, a quarter second apart (<code>Wait(250)</code>). Run it and slowly move your hand toward the sensor and away. Use a <code>while</code> loop with a counter.</p>
                 <p>Bonus: print all three distances on each line.</p>
             </div>
 
