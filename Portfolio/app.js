@@ -14,7 +14,7 @@ const URL_TRACK = _rawTrack;
 
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.14.93',
+    VERSION: 'v2.14.94',
 
     // Backend URL - swapped at login via setBackendForCourse(); default is HS AE&R
     SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbyDV5If2s_zHp2louBI8pE2J3rnC46q7OXEUWkGKCVgLP05iWjNN0x-4UKGzuBBGRLw/exec',
@@ -1050,13 +1050,15 @@ const DELIVERABLES = [
         title: 'P2.3 — Finished Ornament',
         unit: 'p2',
         week: 15,
-        points: 30,
+        points: 10,
         phase: 'ornament',
         tracks: ['dbl'],
         type: 'googleDoc',             // template: reuses DELIVERABLE_DOC_TEMPLATE_427 (same doc as P2.2)
-        description: 'Your finished ornament/gift. Take a photo of it and put the photo in your doc (<strong>Insert → Image</strong>). Due Fri Dec 11.',
+        description: 'Your finished ornament/gift. Put two photos in your doc (<strong>Insert → Image</strong>) and type how many grams of filament it used. Due Fri Dec 11.',
         requirements: [
-            'Photo of your finished piece'
+            'Photo: finished piece in normal light',
+            'Photo: finished piece with the LED on in a dim room',
+            'Filament used: the actual grams for the finished piece'
         ]
     },
     // ── DBL: Project 3 — LED Sign / Wall Art ─────────────────────────────

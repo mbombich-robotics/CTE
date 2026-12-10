@@ -6,7 +6,7 @@
 // ============================================
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.9.84',
+    VERSION: 'v2.9.85',
 
     // Google OAuth Client ID (same as student portals)
     GOOGLE_CLIENT_ID: '1002661691088-8g0dskdehhmgc8jigbua15l3ih7td4ka.apps.googleusercontent.com',
@@ -71,10 +71,10 @@ const CONFIG = {
             deliverablePoints: {
                 0: 20, 10: 10, 11: 28,
                 421: 20, 422: 20, 423: 20, 424: 4, 425: 10, 426: 10, 427: 20, 428: 20,
-                480: 10,  // P2 total = 60: 480 + 482 + 483 + 484
+                480: 10,  // P2 total = 40: 480 + 482 + 483 + 484
                 431: 50,
                 471: 40, 472: 20,
-                481: 30, 482: 10, 483: 10, 484: 30,
+                481: 30, 482: 10, 483: 10, 484: 10,
                 491: 20, 492: 20, 493: 25, 494: 50,
                 501: 20, 502: 25, 503: 50,
                 511: 20, 512: 25, 513: 75,
@@ -247,7 +247,7 @@ const COMPONENT_BATCH_CRITERIA = [
 
 // Deliverable IDs that support Batch AI Grade and the per-student "Re-grade with AI" button.
 // CAD Quiz practicals (28, 426) are left out: Verify Work grades them before the student submits.
-const DOC_GRADABLE_IDS = new Set([11, 21, 22, 23, 421, 422, 423, 424, 425, 480, 482]);
+const DOC_GRADABLE_IDS = new Set([11, 21, 22, 23, 421, 422, 423, 424, 425, 480, 482, 483, 484]);
 
 // Criteria definitions for Design Brief AI grading
 const BRIEF_CRITERIA = {
@@ -317,6 +317,9 @@ const BRIEF_CRITERIA = {
         { id: 'design_intent', label: 'Design Intent', max: 3 },
         { id: 'recipient',     label: 'Recipient',     max: 3 },
     ],
+    // DBL P2.2 / P2.3 — image count only, no AI judging (backend IMAGE_COUNT_GRADING)
+    483: [ { id: 'screenshots', label: 'Screenshots (5 pts each, F360 + Bambu)', max: 10 } ],
+    484: [ { id: 'photo',       label: 'Photo of Finished Piece',                max: 10 } ],
     // CAD Quiz Practicals — screenshot check, pass/fail (2 × 5 pts = 10 pts)
     426: [   // DBL: Doorstop Wedge
         { id: 'iso_view',           label: 'Isometric View',           max: 5 },

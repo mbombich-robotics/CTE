@@ -19,7 +19,7 @@
 // ============================================
 // CONFIGURATION
 // ============================================
-const BACKEND_VERSION = 'v2.14.99';
+const BACKEND_VERSION = 'v2.15.0';
 
 // Shared secret — must match CONFIG.TEACHER_TOKEN in teacher-portal.js
 const TEACHER_TOKEN = 'rp-portal-teach-2026';
@@ -959,8 +959,15 @@ function saveDeliverable(student, id, deliverable) {
   }
 }
 
-// Deliverables graded on completion: { id: points }. DBL P2.2 (483).
-const COMPLETION_CREDIT_POINTS = { 483: 10 };
+// Deliverables graded on completion: { id: points }. (DBL P2.2 483 is now image-count graded, see IMAGE_COUNT_GRADING.)
+const COMPLETION_CREDIT_POINTS = {};
+
+// Deliverables graded only on whether images are present (no AI call). Teacher Batch AI Grade uses this.
+// perImage points per image, up to max. DBL P2.2: 2 screenshots x 5. DBL P2.3: any photo = 10.
+const IMAGE_COUNT_GRADING = {
+  483: { key: 'screenshots', perImage: 5,  max: 10, need: 'the F360 model and the Bambu Studio preview' },
+  484: { key: 'photo',       perImage: 10, max: 10, need: 'a photo of your finished piece' },
+};
 
 // Screenshot-checked deliverables (Verify Work -> score recorded on submit):
 // CAD Quiz practicals 28 / 426 and DBL Fusion tutorials 427 (D2.6) / 428 (D2.7).
@@ -3115,8 +3122,9 @@ function handleGetDocAIFeedback(data) {
     var body = doc.getBody();
     var text = body.getText();
 
-    // Practicals are screenshots only, so they skip the "doc is too short" text check.
-    if (!isPractical && (!text || text.trim().length < 80)) {
+    // Practicals and image-count deliverables are screenshots only, so they skip the "doc is too short" text check.
+    var imageRule = IMAGE_COUNT_GRADING[deliverableId];
+    if (!isPractical && !imageRule && (!text || text.trim().length < 80)) {
       return { success: false, error: 'Your document looks empty or very short. Fill in each section first, then come back for feedback.' };
     }
 
@@ -3132,8 +3140,11 @@ function handleGetDocAIFeedback(data) {
       ? '[DOCUMENT CONTAINS ' + imageCount + ' IMAGE(S) — presence confirmed by server]\n\n'
       : '[DOCUMENT CONTAINS 0 IMAGES]\n\n';
 
+    // Image-count deliverables: points for images present, no AI call.
     // CAD Quiz practicals are graded by looking at the screenshots themselves.
-    var grades = isPractical
+    var grades = imageRule
+      ? imageCountGrades_(imageRule, imageCount)
+      : isPractical
       ? (FUSION_TUTORIAL_SPECS[deliverableId] ? gradeFusionTutorialScreenshots(body, deliverableId) : gradeCadPracticalScreenshots(body, deliverableId))
       : gradeDocWithRubric(imageNote + text, deliverableId,
           DOC_RUBRIC_SEES_IMAGES.indexOf(deliverableId) !== -1 ? collectDocImages_(body).content : null);
@@ -3165,6 +3176,17 @@ function handleGetDocAIFeedback(data) {
     }
     return { success: false, error: 'Could not read your document: ' + e.message };
   }
+}
+
+// { key: {score, max, feedback} } from the number of images in the doc.
+function imageCountGrades_(rule, imageCount) {
+  var score = Math.min(imageCount * rule.perImage, rule.max);
+  var fb = score >= rule.max
+    ? imageCount + ' image(s) found.'
+    : (imageCount ? 'Only ' + imageCount + ' image(s) found. ' : 'No images found. ') + 'Add ' + rule.need + '.';
+  var g = {};
+  g[rule.key] = { score: score, max: rule.max, feedback: fb };
+  return g;
 }
 
 /**
