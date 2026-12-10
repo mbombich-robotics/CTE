@@ -14,7 +14,7 @@ const URL_TRACK = _rawTrack;
 
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.14.94',
+    VERSION: 'v2.14.95',
 
     // Backend URL - swapped at login via setBackendForCourse(); default is HS AE&R
     SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbyDV5If2s_zHp2louBI8pE2J3rnC46q7OXEUWkGKCVgLP05iWjNN0x-4UKGzuBBGRLw/exec',
@@ -294,6 +294,25 @@ const DELIVERABLES = [
             'Hand drill certification — safety rules + supervised demonstration',
             'Safety quiz passed (end of Week 10) — OSHA, PPE, LOTO, SDS',
             'Signed certification card on file before Week 11 build phase begins'
+        ]
+    },
+    // ── Unit 4 activity submissions (Google Doc, AI graded). Template: DELIVERABLE_DOC_TEMPLATE_147
+    {
+        id: 147,
+        shortLabel: 'A4.7',
+        title: 'A4.7 — Drive Straight',
+        unit: '04',
+        week: 15,
+        points: 20,
+        phase: 'programming',
+        tracks: ['hsaer', '8aer'],
+        type: 'googleDoc',
+        description: 'Your own work from Activity 4.7, not the group\'s. Fill in your tables (the math, your first runs, your LEFT_TRIM tuning, the 25-foot run), paste your whole <strong>yourname.py</strong> program, and answer Q1–Q5.',
+        requirements: [
+            'Section 1: the Do the Math table, filled in',
+            'Sections 2–4: your run data (first runs, LEFT_TRIM tries, 25-foot runs)',
+            'Section 5: your whole program, pasted from Thonny',
+            'Section 6: answers to Q1–Q5'
         ]
     },
     // ── Unit 4: Programming Basics — D4.1 (Lessons 4.1–4.3) ────────────

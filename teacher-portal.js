@@ -6,7 +6,7 @@
 // ============================================
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.9.86',
+    VERSION: 'v2.9.87',
 
     // Google OAuth Client ID (same as student portals)
     GOOGLE_CLIENT_ID: '1002661691088-8g0dskdehhmgc8jigbua15l3ih7td4ka.apps.googleusercontent.com',
@@ -30,6 +30,7 @@ const CONFIG = {
                 21: 20, 22: 20, 23: 20, 24: 20, 25: 20, 26: 20, 27: 20, 28: 10,
                 31: 50,
                 41: 50, 42: 50, 43: 50, 44: 50, 52: 75,
+                147: 20,   // A4.7 Drive Straight
                 71: 25, 72: 30,
                 86: 30, 87: 30, 88: 25,
                 55: 50, 53: 100, 54: 50,
@@ -53,6 +54,7 @@ const CONFIG = {
                 21: 20, 22: 20, 28: 10,
                 31: 50,
                 89: 20, 90: 25, 94: 25, 95: 30, 96: 40,
+                147: 20,   // A4.7 Drive Straight
                 81: 25, 82: 25, 83: 20, 84: 25, 85: 20,
                 1: 50, 2: 75, 3: 40, 4: 50, 5: 75, 6: 50, 7: 50, 8: 50, 9: 75
             },
@@ -116,6 +118,7 @@ const TRACK_DELIVERABLES = {
         // Unit 3: Shop Safety
         { id: 31, label: 'D3.1 — Tool Safety Certifications',           week: 10 },
         // Unit 4: Programming & sensors
+        { id: 147, label: 'A4.7 — Drive Straight',                     week: 15 },
         { id: 41, label: 'D4.1 — Programming Basics: Lessons 4.1–4.3', week: 13 },
         { id: 42, label: 'D4.2 — Programming Basics: Lessons 4.4–4.6', week: 15 },
         { id: 43, label: 'D4.3 — IMU Navigation',                      week: 18 },
@@ -151,6 +154,7 @@ const TRACK_DELIVERABLES = {
         // Unit 3: Safety
         { id: 31, label: 'D3.1 — Tool Safety Certifications',      week: 10 },
         // Unit 4: Programming
+        { id: 147, label: 'A4.7 — Drive Straight',                week: 15 },
         { id: 90, label: 'D4.1 — Blink (A4.1)',                   week: 9  },
         { id: 94, label: 'D4.2 — SOS with Functions',              week: 10 },
         { id: 95, label: 'D4.3 — Robot Drives a Square',           week: 11 },
@@ -247,7 +251,7 @@ const COMPONENT_BATCH_CRITERIA = [
 
 // Deliverable IDs that support Batch AI Grade and the per-student "Re-grade with AI" button.
 // CAD Quiz practicals (28, 426) are left out: Verify Work grades them before the student submits.
-const DOC_GRADABLE_IDS = new Set([11, 21, 22, 23, 421, 422, 423, 424, 425, 480, 482, 483, 484]);
+const DOC_GRADABLE_IDS = new Set([11, 21, 22, 23, 147, 421, 422, 423, 424, 425, 480, 482, 483, 484]);
 
 // Criteria definitions for Design Brief AI grading
 const BRIEF_CRITERIA = {
@@ -316,6 +320,14 @@ const BRIEF_CRITERIA = {
         { id: 'scope',         label: 'Scope',         max: 4 },
         { id: 'design_intent', label: 'Design Intent', max: 3 },
         { id: 'recipient',     label: 'Recipient',     max: 3 },
+    ],
+    // HS AER + 8AER A4.7: Drive Straight — 5 criteria × 4 pts = 20 pts
+    147: [
+        { id: 'math_table', label: 'Do the Math Table',     max: 4 },
+        { id: 'program',    label: 'Program (drive_cm)',    max: 4 },
+        { id: 'test_runs',  label: 'Test Runs (1 m + 25 ft)', max: 4 },
+        { id: 'tuning',     label: 'Tuning Log (LEFT_TRIM)', max: 4 },
+        { id: 'questions',  label: 'Questions Q1–Q5',       max: 4 },
     ],
     // DBL P2.2 / P2.3 — image count only, no AI judging (backend IMAGE_COUNT_GRADING)
     483: [ { id: 'screenshots', label: 'Screenshots (5 pts each, F360 + Bambu)', max: 10 } ],

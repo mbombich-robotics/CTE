@@ -278,10 +278,12 @@
 <!-- ── SIDEBAR ── -->
 <nav class="sidebar">
     <div class="sidebar-title">Activity 4.7</div>
-    <a href="#math"      class="nav-item active"><span class="nav-num">1</span> Do the Math</a>
+    <a href="#files"     class="nav-item active"><span class="nav-num">0</span> Your File</a>
+    <a href="#math"      class="nav-item"><span class="nav-num">1</span> Do the Math</a>
     <a href="#firstrun"  class="nav-item"><span class="nav-num">2</span> First Floor Run</a>
     <a href="#function"  class="nav-item"><span class="nav-num">3</span> drive_cm()</a>
     <a href="#tune"      class="nav-item"><span class="nav-num">4</span> Tune It</a>
+    <a href="#run25"     class="nav-item"><span class="nav-num">5</span> 25-Foot Run</a>
     <div class="nav-divider"></div>
     <a href="#stretch"   class="nav-item"><span class="nav-num">S</span> Stretch</a>
     <a href="#challenge" class="nav-item"><span class="nav-num">★</span> Challenge</a>
@@ -294,8 +296,8 @@
 <!-- ── MAIN ── -->
 <main>
     <div class="activity-header">
-        <h1>Activity 4.7 — The 1-Meter Run</h1>
-        <p style="color:#6272a4; margin-bottom:0;">Work at your own pace. Everyone in the group writes their own program. Finish all the Core parts (1–4), show Mr. B, then keep going with Stretch and Challenge.</p>
+        <h1>Activity 4.7 — Drive Straight, Stop on the Mark</h1>
+        <p style="color:#6272a4; margin-bottom:0;">Work at your own pace. Everyone in the group writes their own program and turns in their own A4.7. Finish all the Core parts (0–5), then keep going with Stretch and Challenge.</p>
         <div class="header-meta">
             <span class="meta-tag meta-time">~45 minutes</span>
             <span class="meta-tag meta-level">Lesson 4.7</span>
@@ -311,9 +313,70 @@
         <div class="callout-icon">⚠</div>
         <div class="callout-body">
             <strong>Floor rules</strong>
-            <p>2 meters of clear floor. Speeds 20–30 cm/s. Hands off until the wheels stop. The cable buddy holds the USB cable loose and walks behind. Thonny's red Stop button ends your program at any time.</p>
+            <p>A clear lane: 2 meters for test runs, 25 feet for Part 5. Speeds 20–30 cm/s. Hands off until the wheels stop. Plugged in, a cable buddy holds the USB cable loose and walks behind, and Thonny's red Stop button ends your program. Unplugged, pick the robot up to stop it.</p>
         </div>
     </div>
+
+    <!-- ═══════════════════════════ YOUR FILE + MAIN.PY -->
+    <section id="files">
+        <div class="section-header">
+            <div class="section-num">0</div>
+            <div class="section-title">Your File and main.py <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">read first</div>
+        </div>
+
+        <p>Your group shares one robot, but <strong>everyone writes their own program</strong> in a file with their name: <code>maria.py</code>, <code>devon.py</code>, <code>aj.py</code>. All lowercase, no spaces, no dashes, and it can't start with a number.</p>
+        <p>The robot runs <code>main.py</code>. Your group's <code>main.py</code> has one <code>import</code> line per person. Only the person testing right now has a line <strong>without</strong> a <code>#</code>:</p>
+
+        <div class="code-wrap">
+            <div class="code-label">main.py (on the Pico)</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="cm"># main.py — runs our group's programs</span>
+<span class="cm"># Only ONE line without a #: the person testing now.</span>
+<span class="kw">import</span> maria
+<span class="cm"># import devon</span>
+<span class="cm"># import aj</span></pre>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Plug the robot into your computer</strong>
+                    <p>Bottom-right corner of Thonny → <code>MicroPython (Raspberry Pi Pico)</code>. If the wheels move, click the red Stop.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Save your program on the Pico</strong>
+                    <p><strong>File → Save as…</strong> → <strong>Raspberry Pi Pico</strong> → <code>yourname.py</code>. Same name every time; say yes to replace your old one. Never save over <code>main.py</code> or someone else's file.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <div class="step-body">
+                    <strong>Switch main.py to you</strong>
+                    <p><strong>View → Files</strong>, double-click <code>main.py</code> on the Pico. Take the <code>#</code> off your line and put a <code>#</code> on everyone else's. No line for you yet? Add <code>import yourname</code>. Save (<code>Ctrl + S</code>).</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">4</div>
+                <div class="step-body">
+                    <strong>Run it</strong>
+                    <p>With <code>main.py</code> open, press <code>F5</code>. Nothing happens on a second try? Click in the Shell and press <code>Ctrl + D</code>: the Pico restarts and runs <code>main.py</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout callout-info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-body">
+                <strong>Turn it in: A4.7 in your portfolio</strong>
+                <p>Open <strong>A4.7 — Drive Straight</strong> and click <strong>Create My Document</strong>. Fill in your tables as you go, paste your whole <code>yourname.py</code> at the end, answer Q1–Q5, then submit. Your own numbers and your own program, not the group's.</p>
+            </div>
+        </div>
+    </section>
 
     <!-- ═══════════════════════════ PART 1: MATH -->
     <section id="math">
@@ -333,6 +396,7 @@
                 <tr><td>100 cm</td><td>20 cm/s</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
                 <tr><td>90 cm</td><td>30 cm/s</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
                 <tr><td>150 cm</td><td>25 cm/s</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>762 cm (25 ft)</td><td>25 cm/s</td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
             </tbody>
         </table>
 
@@ -350,9 +414,9 @@
         <p>Connect to the Pico (bottom-right corner → <code>MicroPython (Raspberry Pi Pico)</code>, then red Stop). Click <strong>File → New</strong> and copy this into the <strong style="color:#00d4ff">editor</strong>. Change <code>yourname</code> in the first line to your name.</p>
 
         <div class="code-wrap">
-            <div class="code-label">straight_yourname.py</div>
+            <div class="code-label">yourname.py</div>
             <button class="copy-btn" onclick="copyCode(this)">copy</button>
-<pre><span class="cm"># straight_yourname.py — drive 100 cm</span>
+<pre><span class="cm"># yourname.py — drive 100 cm</span>
 <span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
 <span class="fn">RobotStart</span>()
 
@@ -366,8 +430,8 @@
             <div class="step">
                 <div class="step-n">1</div>
                 <div class="step-body">
-                    <strong>Save it on the robot, with your name</strong>
-                    <p><code>Ctrl + S</code> → <strong>Raspberry Pi Pico</strong> → name it <code>straight_yourname.py</code> (for example <code>straight_maria.py</code>). All lowercase, no spaces. Don't replace <code>main.py</code>.</p>
+                    <strong>Save it on the robot and switch main.py to you</strong>
+                    <p>Save as <code>yourname.py</code> on the <strong>Raspberry Pi Pico</strong> (for example <code>maria.py</code>), then take the <code>#</code> off your line in <code>main.py</code>. See <a href="#files" style="color:#00d4ff">Part 0</a>.</p>
                 </div>
             </div>
             <div class="step">
@@ -380,7 +444,7 @@
             <div class="step">
                 <div class="step-n">3</div>
                 <div class="step-body">
-                    <strong>Run it (F5) and measure</strong>
+                    <strong>Run main.py (F5) and measure</strong>
                     <p>Measure from the start line to the back of the robot. Then measure how far it ended up left or right of straight. Write both in the table below.</p>
                 </div>
             </div>
@@ -395,7 +459,7 @@
             </tbody>
         </table>
 
-        <div class="done-when"><b>✓ Done when:</b> your own file is saved on the Pico and you have 3 runs measured.</div>
+        <div class="done-when"><b>✓ Done when:</b> your own file is saved on the Pico, <code>main.py</code> runs it, and you have 3 runs measured.</div>
     </section>
 
     <!-- ═══════════════════════════ PART 3: FUNCTION -->
@@ -409,9 +473,9 @@
         <p>Change your program so a function does the math. Copy this into your file in place of the old drive lines, then fill in the three blanks.</p>
 
         <div class="code-wrap">
-            <div class="code-label">straight_yourname.py</div>
+            <div class="code-label">yourname.py</div>
             <button class="copy-btn" onclick="copyCode(this)">copy</button>
-<pre><span class="cm"># straight_yourname.py — drive_cm()</span>
+<pre><span class="cm"># yourname.py — drive_cm()</span>
 <span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
 <span class="fn">RobotStart</span>()
 
@@ -487,9 +551,61 @@
             <div class="checkpoint-icon">✋</div>
             <div class="checkpoint-body">
                 <strong>Core check-off — show Mr. B</strong>
-                <p>Show your tables, then run your own <code>straight_yourname.py</code> for the 1-meter run. Then move on to Stretch.</p>
+                <p>Show your tables, then run your own program from <code>main.py</code> for the 1-meter run. Then go on to Part 5.</p>
             </div>
         </div>
+    </section>
+
+    <!-- ═══════════════════════════ PART 5: 25 FEET -->
+    <section id="run25">
+        <div class="section-header">
+            <div class="section-num">5</div>
+            <div class="section-title">The 25-Foot Run <span class="tier-tag tag-core">Core</span></div>
+            <div class="section-time">~15 min</div>
+        </div>
+
+        <p>Now go long: stop on the tape mark <strong>25 feet (762 cm)</strong> down the hall. Use your tuned <code>drive_cm()</code> and change only the last line of your file:</p>
+
+        <div class="code-wrap">
+            <div class="code-label">last line of yourname.py</div>
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre><span class="fn">drive_cm</span>(<span class="num">762</span>, <span class="num">25</span>)   <span class="cm"># 25 ft × 30.48 = 762 cm</span></pre>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div class="step-body">
+                    <strong>Save, switch main.py to you, then unplug</strong>
+                    <p>The USB cable won't reach 25 feet. When the robot powers up with no computer, it runs <code>main.py</code>, and that runs your file.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div class="step-body">
+                    <strong>Line it up and power it up</strong>
+                    <p>Back of the robot on the start line. Turn the robot off and on. Your <code>Wait(2000)</code> gives you 2 seconds to get your hands clear.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <div class="step-body">
+                    <strong>Measure from the mark</strong>
+                    <p>How far short or long of the mark, and how far left or right. Short? Try a bigger distance, like <code>drive_cm(770, 25)</code>. Curving? Fix <code>LEFT_TRIM</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <table class="predict">
+            <thead><tr><th>Run</th><th>Call</th><th>Short or long of the mark (cm)</th><th>Left/right (cm)</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>2</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+                <tr><td>3</td><td><span class="blank"></span></td><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="done-when"><b>✓ Done when:</b> you have 3 runs recorded and your best run stops within <strong>15 cm</strong> of the mark. Then submit A4.7 in your portfolio.</div>
     </section>
 
     <!-- ═══════════════════════════ STRETCH -->
@@ -582,7 +698,7 @@
             </div>
             <div class="question">
                 <span class="question-num">Q5</span>
-                <p>Why does everyone in the group save their own file, like <code>straight_maria.py</code>, instead of all using <code>main.py</code>?</p>
+                <p>Your group's <code>main.py</code> has one <code>import</code> line without a <code>#</code>. What does that line do, and why does everyone keep their own file, like <code>maria.py</code>, instead of sharing one program?</p>
             </div>
         </div>
     </section>

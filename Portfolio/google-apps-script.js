@@ -19,7 +19,7 @@
 // ============================================
 // CONFIGURATION
 // ============================================
-const BACKEND_VERSION = 'v2.15.0';
+const BACKEND_VERSION = 'v2.15.1';
 
 // Shared secret — must match CONFIG.TEACHER_TOKEN in teacher-portal.js
 const TEACHER_TOKEN = 'rp-portal-teach-2026';
@@ -3023,7 +3023,7 @@ function handleCreateDeliverableDoc(data) {
 
   // Look up template: specific key first, then shared component fallback.
   // CAD Quiz practicals (28, 426), DBL D2.6 / D2.7 (427, 428), P2.0 (480), P2.1 (482), P2.2 (483) and P2.3 (484) never fall back to Component.
-  var NO_COMPONENT_FALLBACK = [28, 426, 427, 428, 480, 482, 483, 484];
+  var NO_COMPONENT_FALLBACK = [28, 147, 426, 427, 428, 480, 482, 483, 484];
   var props      = PropertiesService.getScriptProperties();
   var templateId = props.getProperty('DELIVERABLE_DOC_TEMPLATE_' + templateLookupId)
                 || (NO_COMPONENT_FALLBACK.indexOf(deliverableId) === -1
@@ -3388,6 +3388,44 @@ reflection (max 4): Depth and specificity of the Section 4 reflection. 4=specifi
       'Otherwise → name the one thing to add.\n\n' +
       'Return ONLY valid JSON, no markdown or explanation:\n' +
       '{"scope": {"score": 4, "max": 4, "feedback": "..."}, "design_intent": {"score": 3, "max": 3, "feedback": "..."}, "recipient": {"score": 3, "max": 3, "feedback": "..."}}\n\n' +
+      'STUDENT DOCUMENT:';
+
+  } else if (deliverableId === 147) {
+    // ── HS AER + 8AER A4.7: Drive Straight — tables, program, questions (5 × 4 = 20) ──
+    criteriaKeys = ['math_table', 'program', 'test_runs', 'tuning', 'questions'];
+    overridePrefix =
+      'You are grading a high school or 8th grade student\'s Activity 4.7 (Drive Straight) Google Doc. ' +
+      'Students program a small robot in MicroPython. The robot library gives DriveSpd(left, right) in cm/s, Wait(ms), Stop() and RobotStart(). ' +
+      'Each student writes their own program in a file named after themselves (for example maria.py); the group\'s main.py imports one student\'s file at a time. ' +
+      'The document is a template: ignore template instructions and example rows. Placeholder text (underscores, "___", empty table cells) does NOT count. ' +
+      'Students may write numbers with or without units. Be fair, not picky: reward real data and correct thinking even when wording is short.\n\n' +
+      'CRITERIA (each max 4):\n\n' +
+      'math_table (max 4): Section 1 table, time = distance / speed, then x 1000 for the Wait() number. Correct answers: ' +
+      '50 cm at 25 cm/s = 2 s, 2000; 100 cm at 20 cm/s = 5 s, 5000; 90 cm at 30 cm/s = 3 s, 3000; 150 cm at 25 cm/s = 6 s, 6000; ' +
+      '762 cm (25 ft) at 25 cm/s = 30.48 s, 30480 (accept 30.5 s / 30500). The first row (100 cm at 25 cm/s = 4 s, 4000) is a printed example: do not count it. ' +
+      'A row is right when both its seconds and its Wait() number are right. 4=all 5 rows right; 3=4 rows right; 2=2-3 rows right; 1=1 row right, or rows attempted but wrong; 0=blank.\n\n' +
+      'program (max 4): The student\'s pasted program in Section 5. Look for: from robot import * and RobotStart(); a function def drive_cm(dist, speed) whose time is dist / speed * 1000 (any equivalent form); ' +
+      'a LEFT_TRIM variable used in DriveSpd (for example DriveSpd(speed + LEFT_TRIM, speed); trim on either wheel is fine); Wait(ms); Stop(); and a call such as drive_cm(762, 25) or drive_cm(100, 25). ' +
+      'Extra code (print(ms), a FIX correction number, extra calls) is fine. ' +
+      '4=all of these are present and correct; 3=one piece missing or wrong (for example no LEFT_TRIM, or a math slip); 2=the robot would drive but there is no drive_cm function, or two pieces missing; ' +
+      '1=a fragment, or code that clearly would not run (for example DriveSpd with one number); 0=no code pasted.\n\n' +
+      'test_runs (max 4): Section 2 First Floor Run (3 runs: distance and left/right drift) and Section 4 The 25-Foot Run (runs: how far from the mark, short or long, and drift). ' +
+      '4=Section 2 has 3 runs with both numbers AND Section 4 has at least 2 runs with a distance from the mark; 3=both sections have data but one is incomplete; ' +
+      '2=only one of the two sections has data; 1=a single run recorded; 0=no run data.\n\n' +
+      'tuning (max 4): Section 3 Tune It log: each try lists a LEFT_TRIM value and the distance and drift it gave. ' +
+      '4=3 or more tries, LEFT_TRIM changes between tries, and the changes move in a sensible direction (curving right -> lower LEFT_TRIM; curving left -> higher) or the drift gets smaller; ' +
+      '3=2-3 tries with values and results, direction mostly sensible; 2=tries listed but values or results missing; 1=one try; 0=blank.\n\n' +
+      'questions (max 4): Section 6. Answer key: ' +
+      'Q1 80 / 20 = 4 s, x 1000 = 4000 ms (must show the math). ' +
+      'Q2 Wait() takes milliseconds, and distance / speed gives seconds; 1 s = 1000 ms. ' +
+      'Q3 any two real reasons: wheels slip, the robot takes time to speed up and slow down, the motors are not identical, battery level, the floor surface, the start position was off, the wheel speed is not exactly what was asked. ' +
+      'Q4 curving left means the RIGHT wheel is going farther, so make LEFT_TRIM higher (speed up the left wheel). ' +
+      'Q5 the one import line without a # is the program that runs when main.py runs (at power-up or F5); lines with # are skipped. Everyone keeps their own file so their own work and tuning are saved and nobody overwrites anyone else\'s program (to switch testers, move the #). ' +
+      'Score: 4=all 5 right; 3=4 right; 2=3 right; 1=1-2 right; 0=none answered. Partly right answers count as half.\n\n' +
+      'FEEDBACK STYLE: Speak to the student as "you". One or two short sentences per criterion. Full marks: say what is right. Otherwise: name the row, line of code, or question to fix.\n\n' +
+      'Return ONLY valid JSON, no markdown or explanation:\n' +
+      '{"math_table": {"score": 4, "max": 4, "feedback": "..."}, "program": {"score": 4, "max": 4, "feedback": "..."}, "test_runs": {"score": 4, "max": 4, "feedback": "..."}, ' +
+      '"tuning": {"score": 4, "max": 4, "feedback": "..."}, "questions": {"score": 4, "max": 4, "feedback": "..."}}\n\n' +
       'STUDENT DOCUMENT:';
 
   } else if (deliverableId === 425) {
