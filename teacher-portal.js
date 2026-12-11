@@ -6,7 +6,7 @@
 // ============================================
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.9.88',
+    VERSION: 'v2.9.89',
 
     // Google OAuth Client ID (same as student portals)
     GOOGLE_CLIENT_ID: '1002661691088-8g0dskdehhmgc8jigbua15l3ih7td4ka.apps.googleusercontent.com',
@@ -92,6 +92,10 @@ const CONFIG = {
 
     // Semester start date
     SEMESTER_START: new Date('2026-08-31'),
+
+    // First day of each marking period (day after Records Day). Reminder emails only list
+    // work from the current marking period; earlier work can't be made up.
+    MARKING_PERIOD_STARTS: ['2026-08-31', '2026-11-02', '2027-01-25'],
 
     // Shared secret for writing config to the backend (must match TEACHER_TOKEN in both Apps Scripts)
     TEACHER_TOKEN: 'rp-portal-teach-2026'
@@ -496,16 +500,35 @@ const NO_COUNT_BADGE = '<span class="status-badge" style="background:var(--gray-
 // of the deliverable's week (only for weeks up to the current week). Drives both the
 // "done/due" count and the Behind badge, so the two always agree.
 function dueDeliverablesSoFar(courseId) {
-    const dueDates = courseId === state.activeCourse ? (state.deliverableDueDates || {}) : {};
-    const start = CONFIG.SEMESTER_START;   // parsed as UTC midnight; rebuild as a local date
     const now = new Date();
     return (TRACK_DELIVERABLES[courseId] || []).filter(d => {
         if (!isDeliverableRequired(courseId, d.id)) return false;
-        if (dueDates[d.id]) return now > new Date(dueDates[d.id]);
-        if (d.week == null || d.week > state.currentWeek) return false;   // no week (e.g. D6.0) = not scheduled yet
-        const friday = new Date(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate() + (d.week - 1) * 7 + 4, 15, 0, 0);
-        return now > friday;
+        const dueDates = courseId === state.activeCourse ? (state.deliverableDueDates || {}) : {};
+        if (!dueDates[d.id] && (d.week == null || d.week > state.currentWeek)) return false;   // no week (e.g. D6.0) = not scheduled yet
+        const deadline = deliverableDeadline(courseId, d);
+        return deadline != null && now > deadline;
     });
+}
+
+// Deadline of a deliverable: schedule-data.json due date (active course) or Friday 3 PM of its week.
+function deliverableDeadline(courseId, d) {
+    const dueDates = courseId === state.activeCourse ? (state.deliverableDueDates || {}) : {};
+    if (dueDates[d.id]) return new Date(dueDates[d.id]);
+    if (d.week == null) return null;
+    const start = CONFIG.SEMESTER_START;   // parsed as UTC midnight; rebuild as a local date
+    return new Date(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate() + (d.week - 1) * 7 + 4, 15, 0, 0);
+}
+
+// Local midnight on the first day of the current marking period.
+function currentMarkingPeriodStart() {
+    const now = new Date();
+    let start = null;
+    CONFIG.MARKING_PERIOD_STARTS.forEach(iso => {
+        const [y, m, day] = iso.split('-').map(Number);
+        const d = new Date(y, m - 1, day);
+        if (d <= now) start = d;
+    });
+    return start;
 }
 
 // Returns the first deliverable record due in a given week for a course (or null).
@@ -965,7 +988,12 @@ function processStudentData() {
         // No Count deliverables (accommodations) are not due for this student at all.
         const myDue = dueList.filter(d => !isNoCount(email, d.id));
         const missing = myDue.filter(d => !completedIdSet.has(d.id));
-        const missingTitles = missing.map(d => d.label);   // sent with reminder emails so they match this count
+        const missingTitles = missing.map(d => d.label);
+        // Reminder emails skip work from earlier marking periods (it can't be made up).
+        const mpStart = currentMarkingPeriodStart();
+        const reminderTitles = missing
+            .filter(d => { const dl = deliverableDeadline(state.activeCourse, d); return !mpStart || !dl || dl >= mpStart; })
+            .map(d => d.label);
         const dueCount = myDue.length;
         const dueDone = dueCount - missing.length;
         const totalBehind = missing.length;
@@ -991,6 +1019,7 @@ function processStudentData() {
             progress,
             behindCount: totalBehind,
             missingTitles,
+            reminderTitles,
             status,
             fullState
         };
@@ -2000,7 +2029,7 @@ async function sendReminderEmails() {
         return;
     }
 
-    if (!confirm(`Send reminder emails to students who are behind on deliverables?\n\nThis will email all students with missing or overdue deliverables.`)) {
+    if (!confirm(`Send reminder emails to students who are behind on deliverables?\n\nThis will email students with missing work from this marking period. Work from earlier marking periods is left out.`)) {
         return;
     }
 
@@ -2009,10 +2038,14 @@ async function sendReminderEmails() {
 
     try {
         const course = CONFIG.COURSES[state.activeCourse];
-        // Send exactly what the portal shows as missing, so emails match the Behind (n) badges.
+        // Only work due this marking period; earlier work can't be made up.
         const reminders = state.students
-            .filter(s => s.missingTitles?.length)
-            .map(s => ({ email: s.email, name: s.name, missing: s.missingTitles }));
+            .filter(s => s.reminderTitles?.length)
+            .map(s => ({ email: s.email, name: s.name, missing: s.reminderTitles }));
+        if (!reminders.length) {
+            showToast('No missing work from this marking period - no reminders to send.', 'info');
+            return;
+        }
         const response = await fetch(course.apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain' },
