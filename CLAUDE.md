@@ -64,7 +64,7 @@ Each new Unit 4 lesson (4.1 Thonny & REPL, 4.2 Variables & Types, …) ships as:
 - Each robot is shared by a **group** of students in one period (not across periods).
 - Program file names include the **writer's name** (individual accountability). Each student writes their own version of the simpler programs (drive straight, drive a square).
 - From 4.7 on: each student's program is `theirname.py` on the Pico; the group's `main.py` has one `import <name>` line per member, all but the tester's commented out. Students Save As onto the Pico, then edit `main.py` and run it (F5, or power-up unplugged).
-- Activities are turned in as AI-graded portfolio Google Docs, starting with A4.7 (id 147, template `DELIVERABLE_DOC_TEMPLATE_147`).
+- Activities are turned in as AI-graded portfolio Google Docs, starting with A4.7–4.8 combined (id 147, template `DELIVERABLE_DOC_TEMPLATE_147`).
 
 ## Git workflow
 
