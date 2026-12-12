@@ -6,7 +6,7 @@
 // ============================================
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.9.89',
+    VERSION: 'v2.9.90',
 
     // Google OAuth Client ID (same as student portals)
     GOOGLE_CLIENT_ID: '1002661691088-8g0dskdehhmgc8jigbua15l3ih7td4ka.apps.googleusercontent.com',
@@ -3003,6 +3003,158 @@ async function runBatchDocGrading(deliverableId) {
     } else {
         showToast(`AI grading complete — ${scored} students scored. Review grades, adjust if needed, then Save and Close.`, 'success', 6000);
     }
+}
+
+// ============================================
+// GRADE ALL UNGRADED — every AI-gradable deliverable in the active course
+// ============================================
+// AI-grades and SAVES each submitted, ungraded doc (all periods), then shows a report.
+// Ungraded work the AI can't grade is listed in the report for hand grading.
+async function gradeAllUngraded() {
+    const btn       = document.getElementById('gradeAllUngradedBtn');
+    const courseKey = state.activeCourse;
+    const course    = CONFIG.COURSES[courseKey];
+    const dels      = TRACK_DELIVERABLES[courseKey] || [];
+    const isUngraded = sub => sub[9] === null || sub[9] === undefined || sub[9] === '' || Number(sub[9]) === 0;
+
+    // Latest completed, ungraded row per student per deliverable (No Count and unknown students skipped).
+    const latest = {};
+    (state.rawData?.deliverables || []).forEach(sub => {
+        if (sub[7] !== 'completed') return;
+        if (!state.students.find(s => s.email === sub[0])) return;
+        if (isNoCount(sub[0], sub[2])) return;
+        latest[sub[0] + '|' + sub[2]] = sub;
+    });
+    const ungraded = Object.values(latest).filter(isUngraded);
+
+    const jobs = [], handGrade = [];
+    dels.forEach(d => {
+        const rows = ungraded.filter(sub => Number(sub[2]) === d.id);
+        if (!rows.length) return;
+        if (DOC_GRADABLE_IDS.has(d.id)) jobs.push({ d, rows });
+        else handGrade.push({ d, rows });
+    });
+    const total = jobs.reduce((n, j) => n + j.rows.length, 0);
+
+    if (!total && !handGrade.length) { showToast('Nothing to grade: no submitted, ungraded work in this course.', 'info'); return; }
+    if (total && !confirm(`AI-grade and save ${total} submission${total === 1 ? '' : 's'} across ${jobs.length} deliverable${jobs.length === 1 ? '' : 's'} (all periods)?\n\nGrades are saved right away. Students see them in their portfolio. A report shows everything that was done.`)) return;
+
+    const results = [];   // { label, name, period, score, max, status, detail }
+    const nameOf  = email => state.students.find(s => s.email === email) || { name: email, period: '' };
+    const label   = btn.innerHTML;
+    btn.disabled  = true;
+    let done = 0;
+    const progress = () => { btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Grading ${done} / ${total}…`; };
+    progress();
+
+    try {
+        for (const { d, rows } of jobs) {
+            const max = course.deliverablePoints?.[d.id] ?? aiGradeCriteria(d.id, courseKey).reduce((s, c) => s + c.max, 0);
+            const graded = [];
+            for (let i = 0; i < rows.length; i += 5) {
+                await Promise.allSettled(rows.slice(i, i + 5).map(async sub => {
+                    const st = nameOf(sub[0]);
+                    const r  = { label: d.label, name: st.name, period: st.period, max, score: null, status: 'failed', detail: '' };
+                    try {
+                        const out = await aiGradeSubmission(d.id, sub);
+                        if (!out) r.detail = 'No Google Doc or text to grade';
+                        else { r.score = out.total; graded.push({ email: sub[0], out, r }); }
+                    } catch (e) { r.detail = e.message || String(e); }
+                    results.push(r);
+                    done++; progress();
+                }));
+                if (i + 5 < rows.length) await new Promise(res => setTimeout(res, 600));
+            }
+            if (!graded.length) continue;
+            // Save this deliverable's grades in one request.
+            try {
+                const res = await fetch(course.apiUrl, {
+                    method: 'POST', redirect: 'follow',
+                    body: JSON.stringify({ action: 'saveGrades', grades: graded.map(g => ({
+                        email: g.email, type: 'deliverable', assignmentId: d.id,
+                        grade: g.out.total, feedback: g.out.feedbackText, title: d.label })) })
+                });
+                const data = await res.json();
+                const missed = new Set((data.missed || []).map(m => (m.email || m).toString()));
+                graded.forEach(g => {
+                    if (!data.success) { g.r.detail = 'Save failed: ' + (data.error || 'unknown'); return; }
+                    if (missed.has(g.email)) { g.r.detail = 'Save failed: no matching sheet row (wrong track?)'; return; }
+                    g.r.status = 'saved';
+                });
+            } catch (e) {
+                graded.forEach(g => { g.r.detail = 'Save failed: ' + e.message; });
+            }
+        }
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = label;
+    }
+
+    handGrade.forEach(({ d, rows }) => rows.forEach(sub => {
+        const st = nameOf(sub[0]);
+        results.push({ label: d.label, name: st.name, period: st.period, max: course.deliverablePoints?.[d.id] ?? '', score: null, status: 'hand', detail: 'Not AI-gradable: grade in Grade Entry' });
+    }));
+
+    if (total) { await loadCourseData(); }
+    showGradeAllReport(results, course.name || courseKey);
+}
+
+function showGradeAllReport(results, courseName) {
+    let modal = document.getElementById('gradeAllReportModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.id = 'gradeAllReportModal';
+        document.body.appendChild(modal);
+    }
+    const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const order = { failed: 0, hand: 1, saved: 2 };
+    results.sort((a, b) => order[a.status] - order[b.status] || a.label.localeCompare(b.label) ||
+        (a.name.split(' ').pop() || '').localeCompare(b.name.split(' ').pop() || ''));
+    const saved  = results.filter(r => r.status === 'saved').length;
+    const failed = results.filter(r => r.status === 'failed').length;
+    const hand   = results.filter(r => r.status === 'hand').length;
+    const badge = r => r.status === 'saved'
+        ? '<span style="color:#16a34a; font-weight:600;"><i class="fas fa-check"></i> Saved</span>'
+        : r.status === 'hand'
+        ? '<span style="color:#b45309; font-weight:600;"><i class="fas fa-user-edit"></i> Needs you</span>'
+        : '<span style="color:#dc2626; font-weight:600;"><i class="fas fa-exclamation-triangle"></i> Failed</span>';
+    const stamp = new Date().toLocaleString();
+    window._gradeAllReportText = [`Grade All Ungraded: ${courseName}, ${stamp}`,
+        `${saved} saved, ${failed} failed, ${hand} need hand grading`, '',
+        'Status\tDeliverable\tStudent\tPeriod\tScore\tNote',
+        ...results.map(r => [r.status, r.label, r.name, formatPeriod(r.period), r.score === null ? '' : `${r.score}/${r.max}`, r.detail].join('\t'))
+    ].join('\n');
+    modal.innerHTML = `
+      <div class="modal-content" style="max-width: 1000px; max-height: 90vh;">
+        <div class="modal-header">
+          <h2><i class="fas fa-robot"></i> Grade All Ungraded: Report</h2>
+          <button class="modal-close" onclick="document.getElementById('gradeAllReportModal').classList.remove('active')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:14px;">
+            <strong>${esc(courseName)}</strong><span style="color:var(--gray-500);">${esc(stamp)}</span>
+            <span style="color:#16a34a;">${saved} saved</span>
+            <span style="color:#dc2626;">${failed} failed</span>
+            <span style="color:#b45309;">${hand} need hand grading</span>
+            <button class="btn btn-secondary btn-small" style="margin-left:auto;" onclick="navigator.clipboard.writeText(window._gradeAllReportText).then(() => showToast('Report copied', 'success'))">
+              <i class="fas fa-copy"></i> Copy Report
+            </button>
+          </div>
+          ${results.length ? `
+          <div style="overflow:auto; max-height:65vh;">
+            <table class="student-table" style="font-size:13px;">
+              <thead><tr><th>Status</th><th>Deliverable</th><th>Student</th><th>Period</th><th>Score</th><th>Note</th></tr></thead>
+              <tbody>${results.map(r => `<tr>
+                <td style="white-space:nowrap;">${badge(r)}</td><td>${esc(r.label)}</td><td>${esc(r.name)}</td>
+                <td style="white-space:nowrap;">${esc(formatPeriod(r.period))}</td>
+                <td style="white-space:nowrap;">${r.score === null ? '' : `${r.score} / ${r.max}`}</td>
+                <td style="color:var(--gray-600);">${esc(r.detail)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>` : '<p>Nothing was graded.</p>'}
+        </div>
+      </div>`;
+    modal.classList.add('active');
 }
 
 // Re-runs the AI grader for one student (e.g. after they update a submitted doc).
