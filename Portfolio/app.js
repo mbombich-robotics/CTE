@@ -14,7 +14,7 @@ const URL_TRACK = _rawTrack;
 
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.14.96',
+    VERSION: 'v2.14.97',
 
     // Backend URL - swapped at login via setBackendForCourse(); default is HS AE&R
     SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbyDV5If2s_zHp2louBI8pE2J3rnC46q7OXEUWkGKCVgLP05iWjNN0x-4UKGzuBBGRLw/exec',
@@ -300,18 +300,18 @@ const DELIVERABLES = [
     {
         id: 147,
         shortLabel: 'A4.7–4.8',
-        title: 'A4.7–4.8 — Drive Straight + Drive a Square',
+        title: 'A4.7–4.8 — Drive Straight + Driving Course',
         unit: '04',
-        week: 15,
+        week: 16,
         points: 20,
         phase: 'programming',
         tracks: ['hsaer', '8aer'],
         type: 'googleDoc',
-        description: 'Your own work from Activities 4.7 and 4.8, not the group\'s. Fill in your tables, paste both of your programs (drive straight and drive a square), and answer the four questions at the end.',
+        description: 'Your own work from Activities 4.7 and 4.8, not the group\'s. Fill in your tables, then paste the code for your part of the driving course.',
         requirements: [
-            'Drive straight: the math table, your 25-foot runs, and your program with drive_cm()',
-            'Drive a square: your turn math, spin tests, square runs, and your program with drive_cm() and turn_left()',
-            'Questions Q1–Q4'
+            'Drive straight: the math table and your 25-foot runs',
+            'Turns: your turn math and spin tests (TURN_FIX)',
+            'Your code: a def for driving straight, a def for turning, and the calls that drive your part of the course'
         ]
     },
     // ── Unit 4: Programming Basics — D4.1 (Lessons 4.1–4.3) ────────────
