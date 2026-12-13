@@ -19,7 +19,7 @@
 // ============================================
 // CONFIGURATION
 // ============================================
-const BACKEND_VERSION = 'v2.15.3';
+const BACKEND_VERSION = 'v2.15.4';
 
 // Shared secret — must match CONFIG.TEACHER_TOKEN in teacher-portal.js
 const TEACHER_TOKEN = 'rp-portal-teach-2026';
@@ -2724,6 +2724,36 @@ function adminUnlinkDeliverableDoc() {
     return;
   }
   Logger.log('No student found matching ' + STUDENT);
+}
+
+/**
+ * Run from the editor: unlinks EVERY student's not-yet-submitted doc for one deliverable,
+ * so each student gets a fresh copy of the current template from Create My Document.
+ * Old docs are not deleted: the log lists each one so students can copy their work across.
+ * Submitted (completed) docs are left alone.
+ */
+function adminUnlinkAllInProgressDocs() {
+  var DELIVERABLE_ID = 147; // A4.7–4.8 (new Driving Course template)
+
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAMES.STUDENTS);
+  var rows  = sheet.getDataRange().getValues();
+  var unlinked = 0, kept = 0;
+  for (var i = 1; i < rows.length; i++) {
+    var email = String(rows[i][0] || '').toLowerCase().trim();
+    var raw = rows[i][8]; // col I — fullState JSON
+    if (!email || !raw || !String(raw).trim()) continue;
+    var state;
+    try { state = JSON.parse(raw); } catch (e) { Logger.log('Bad saved state for ' + email + ', skipped'); continue; }
+    var d = state.deliverables && state.deliverables[DELIVERABLE_ID];
+    if (!d) continue;
+    if (d.status === 'completed') { kept++; Logger.log('KEPT (submitted): ' + rows[i][1] + ' ' + email); continue; }
+    delete state.deliverables[DELIVERABLE_ID];
+    sheet.getRange(i + 1, 9).setValue(JSON.stringify(state));
+    unlinked++;
+    Logger.log('UNLINKED: ' + rows[i][1] + ' ' + email + ', old doc: ' + (d.docUrl || d.docId));
+  }
+  logActivity('ADMIN_UNLINK_DOC', 'teacher', 'Unlinked ' + unlinked + ' in-progress D' + DELIVERABLE_ID + ' docs');
+  Logger.log('✅ Done: ' + unlinked + ' unlinked, ' + kept + ' submitted docs kept. Students hard-refresh the portfolio (Ctrl+Shift+R), then click Create My Document.');
 }
 
 /**
