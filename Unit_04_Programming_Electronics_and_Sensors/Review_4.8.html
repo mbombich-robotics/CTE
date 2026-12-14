@@ -285,6 +285,16 @@
         .from-4-7 { color: #8be9fd; border-color: #8be9fd; background: rgba(139,233,253,0.12); }
         .from-4-8 { color: #ffb86c; border-color: #ffb86c; background: rgba(255,184,108,0.12); }
         .q-text { font-size: 1.6rem; color: #e0e6f0; max-width: 900px; margin: 18px auto 10px; line-height: 1.45; }
+        .code-wrap { position: relative; text-align: left; max-width: 900px; margin: 10px auto 0; }
+        .code-wrap pre.code-block { font-size: 0.95rem; line-height: 1.5; max-height: 68vh; overflow: auto; margin: 0; }
+        .copy-btn {
+            position: absolute; top: 10px; right: 14px; z-index: 1;
+            background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.35);
+            color: #00d4ff; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+            padding: 4px 12px; border-radius: 5px; cursor: pointer;
+        }
+        .copy-btn:hover { background: rgba(0,212,255,0.25); }
+        .copy-btn.copied { color: #50fa7b; border-color: rgba(80,250,123,0.5); }
         .q-code { display: inline-block; text-align: left; font-size: 1.45rem; padding: 18px 28px; min-width: 300px; }
         .answer-box {
             display: inline-block; text-align: left; max-width: 820px; margin-top: 6px;
@@ -430,6 +440,49 @@ TURN_FIX <span class="op">=</span> <span class="num">1.0</span></div></div>
     </div>
 </div>
 
+<!-- ─────────────────────────────────────────── Example program -->
+<div class="slide">
+    <div class="slide-content" style="text-align:center;">
+        <span class="from-tag from-4-8">From Lesson 4.8</span>
+        <h2>Example: Drive and Turn Functions</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre class="code-block"><span class="kw">from</span> robot <span class="kw">import</span> <span class="op">*</span>
+
+<span class="kw">def</span> DriveStraight(speed, distance_in):
+    distance_cm <span class="op">=</span> distance_in <span class="op">*</span> <span class="num">2.54</span>  <span class="cm">#convert</span>
+    driveTime <span class="op">=</span> distance_cm <span class="op">/</span> speed   <span class="cm">#calc how long</span>
+    <span class="fn">DriveSpd</span>(speed, speed)            <span class="cm">#Turn on motors</span>
+    <span class="fn">Wait</span>(driveTime <span class="op">*</span> <span class="num">1000</span>)            <span class="cm">#set drive time</span>
+    <span class="fn">Stop</span>()                            <span class="cm">#stop the bot</span>
+    <span class="fn">Wait</span>(<span class="num">300</span>)                         <span class="cm">#settle</span>
+
+TRACK <span class="op">=</span> <span class="num">11</span> <span class="op">*</span> <span class="num">2.54</span>                     <span class="cm"># cm, measure yours</span>
+TURN_FIX <span class="op">=</span> <span class="num">1.0</span>                        <span class="cm"># tune: bigger = turns farther</span>
+
+<span class="kw">def</span> turn_left(deg, speed):
+    arc <span class="op">=</span> <span class="num">3.14</span> <span class="op">*</span> TRACK <span class="op">*</span> deg <span class="op">/</span> <span class="num">360</span>
+    ms <span class="op">=</span> arc <span class="op">/</span> speed <span class="op">*</span> <span class="num">1000</span> <span class="op">*</span> TURN_FIX
+    <span class="fn">DriveSpd</span>(<span class="op">-</span>speed, speed)
+    <span class="fn">Wait</span>(ms)
+    <span class="fn">Stop</span>()
+    <span class="fn">Wait</span>(<span class="num">300</span>)                         <span class="cm"># let it settle</span>
+
+<span class="kw">def</span> turn_right(deg, speed):
+    arc <span class="op">=</span> <span class="num">3.14</span> <span class="op">*</span> TRACK <span class="op">*</span> deg <span class="op">/</span> <span class="num">360</span>
+    ms <span class="op">=</span> arc <span class="op">/</span> speed <span class="op">*</span> <span class="num">1000</span> <span class="op">*</span> TURN_FIX
+    <span class="fn">DriveSpd</span>(speed, <span class="op">-</span>speed)
+    <span class="fn">Wait</span>(ms)
+    <span class="fn">Stop</span>()
+    <span class="fn">Wait</span>(<span class="num">300</span>)                         <span class="cm"># let it settle</span>
+
+
+DriveStraight(<span class="num">40</span>, <span class="num">25</span> <span class="op">*</span> <span class="num">12</span>)
+turn_left(<span class="num">90</span>, <span class="num">30</span>)</pre>
+        </div>
+    </div>
+</div>
+
 </div><!-- /presentation -->
 
 <div class="slide-number" id="slideNum">1 / 8</div>
@@ -460,6 +513,15 @@ TURN_FIX <span class="op">=</span> <span class="num">1.0</span></div></div>
         if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
         if (e.key === ' ') { const b = slides[current].querySelector('.reveal-btn'); if (b) { e.preventDefault(); b.click(); } }
     });
+
+    function copyCode(btn) {
+        const text = btn.closest('.code-wrap').querySelector('pre').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+        });
+    }
 
     function toggleReveal(id) {
         document.getElementById(id).classList.toggle('shown');
