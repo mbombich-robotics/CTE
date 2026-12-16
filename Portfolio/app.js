@@ -14,7 +14,7 @@ const URL_TRACK = _rawTrack;
 
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.14.97',
+    VERSION: 'v2.14.98',
 
     // Backend URL - swapped at login via setBackendForCourse(); default is HS AE&R
     SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbyDV5If2s_zHp2louBI8pE2J3rnC46q7OXEUWkGKCVgLP05iWjNN0x-4UKGzuBBGRLw/exec',
@@ -1125,9 +1125,9 @@ const DELIVERABLES = [
         points: 25,
         phase: 'sign',
         tracks: ['dbl'],
-        description: 'Wire the ATtiny85 and WS2812B LED strip, upload a custom animation, and demonstrate to Mr. Bombich.',
+        description: 'Wire the ATtiny85 and WS2812E LED strip, upload a custom animation, and demonstrate to Mr. Bombich.',
         requirements: [
-            'ATtiny85 + WS2812B wired: power, ground, and data line identified',
+            'ATtiny85 + WS2812E wired: power, ground, and data line identified',
             'FastLED sketch uploaded: custom animation (not just the starter example)',
             'Demo to Mr. Bombich: LEDs light and animate on command',
             'Code submitted: CRGB array, FastLED.show(), at least one custom color or pattern',

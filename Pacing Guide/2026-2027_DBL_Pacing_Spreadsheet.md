@@ -39,7 +39,7 @@
 | — | Dec 21–Jan 3 | — | — | 🌿 Winter Break | | |
 | 17 | Jan 4–8 | 5 | P3 — LED Sign / Wall Art | | Finalize design; lay out in F360 sketch or vector art; prepare xTool toolpath or CNC file; teacher approval gate | **P3.2 — Design File Approved** |
 | 18 | Jan 11–15 | 5 | P3 — LED Sign / Wall Art | ⚡ Jan 13 (20-min period) | Cut substrate — xTool laser or CNC router; deburr, sand, prime, base coat | |
-| 19 | Jan 18–21 | 3 | P3 — LED Sign / Wall Art | 🔴 MLK Day Jan 18 · Records Day Jan 22 (no students) | Finish substrate; ATtiny85 + WS2812B intro: addressable LEDs, upload starter FastLED sketch | |
+| 19 | Jan 18–21 | 3 | P3 — LED Sign / Wall Art | 🔴 MLK Day Jan 18 · Records Day Jan 22 (no students) | Finish substrate; ATtiny85 + WS2812E intro: addressable LEDs, upload starter FastLED sketch | |
 | 20 | Jan 25–29 | 5 | P3 — LED Sign / Wall Art | | Customize animation pattern; wire and solder connections | **P3.3 — Wired LED Strip Demo** |
 | 21 | Feb 1–5 | 5 | P3 — LED Sign / Wall Art | | Mount LEDs to substrate; finalize wiring; test full assembly; photography; portfolio | **P3.4 — Completed Sign + Portfolio Photo** |
 | 22 | Feb 8–12 | 5 | P4 — Silicone Molds | | Project intro; Smooth-On Mold Star 15A overview (shore 15A, food-safe, 1:1 mix, 24-hr cure); design the positive in F360 — draft angles 2–3° required; partner design review checkpoint | **P4.1 — Design Brief + Partner Review** |
