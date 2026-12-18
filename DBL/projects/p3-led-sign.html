@@ -328,6 +328,13 @@
         .wiring-table th, .wiring-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid rgba(148,163,184,0.15); }
         .wiring-table th { color: #c084fc; }
         .wiring-table td:first-child { color: #e2e8f0; }
+        .starter-intro { color: #94a3b8; font-size: 1rem; line-height: 1.6; margin: 0 0 16px; }
+        .starter-intro a { color: #60a5fa; }
+        .code-wrap { position: relative; margin-bottom: 16px; }
+        .code-wrap pre.code-block { background: #0f172a; border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 18px 22px; color: #e2e8f0; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.9rem; line-height: 1.5; overflow-x: auto; margin: 0; white-space: pre; font-variant-ligatures: none; }
+        .copy-btn { position: absolute; top: 10px; right: 14px; background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.35); color: #93c5fd; font-size: 0.85rem; padding: 4px 12px; border-radius: 5px; cursor: pointer; }
+        .copy-btn:hover { background: rgba(96,165,250,0.25); }
+        .copy-btn.copied { color: #4ade80; border-color: rgba(74,222,128,0.5); }
 
         /* ── Deliverables ── */
         .deliverables-list { display: flex; flex-direction: column; gap: 22px; }
@@ -1082,6 +1089,70 @@
                 </div>
             </div>
 
+            <!-- Starter code -->
+            <div class="section-block">
+                <h2 class="section-title">Starter Code</h2>
+                <p class="starter-intro">Copy this into the Arduino IDE. Change the three lines under <strong>Change these for your sign</strong>: how many LEDs you have, how bright, and which pattern. Then make the patterns your own.</p>
+                <div class="code-wrap">
+                    <button class="copy-btn" onclick="copyCode(this)">copy</button>
+<pre class="code-block">// P3 LED Sign - starter sketch
+// Chip: ATtiny85 at 8 MHz (internal)    LEDs: WS2812E strip on 5V USB power
+// Wiring: ATtiny85 pin 5 (PB0) -&gt; 330 ohm resistor -&gt; strip DIN
+
+#include &lt;FastLED.h&gt;
+
+// ===== Change these for your sign =====
+#define NUM_LEDS    20    // how many LEDs on your strip (60 or fewer)
+#define BRIGHTNESS  60    // 0 to 255. Keep it low: USB can&#x27;t power full brightness
+#define PATTERN     2     // 1 = solid color, 2 = rainbow, 3 = chase
+
+// ===== Leave these alone =====
+#define DATA_PIN    0     // PB0 = physical pin 5
+
+CRGB leds[NUM_LEDS];      // one color for each LED
+uint8_t hue = 0;          // starting color for the rainbow
+
+void setup() {
+  FastLED.addLeds&lt;WS2812, DATA_PIN, GRB&gt;(leds, NUM_LEDS);  // WS2812E uses WS2812 timing
+  FastLED.setBrightness(BRIGHTNESS);
+  FastLED.setMaxPowerInVoltsAndMilliamps(5, 450);          // stay under the USB limit
+}
+
+void loop() {
+  if (PATTERN == 1) solidColor();
+  if (PATTERN == 2) rainbow();
+  if (PATTERN == 3) chase();
+}
+
+// Pattern 1: every LED the same color
+void solidColor() {
+  fill_solid(leds, NUM_LEDS, CRGB::Purple);  // try CRGB::Red or CRGB(255, 80, 0)
+  FastLED.show();
+  delay(100);
+}
+
+// Pattern 2: a rainbow that slides along the strip
+void rainbow() {
+  fill_rainbow(leds, NUM_LEDS, hue, 10);     // 10 = color change from one LED to the next
+  FastLED.show();
+  hue = hue + 1;                             // bigger number = faster slide
+  delay(20);
+}
+
+// Pattern 3: one dot runs down the strip
+void chase() {
+  for (int i = 0; i &lt; NUM_LEDS; i++) {
+    fill_solid(leds, NUM_LEDS, CRGB::Black); // turn everything off
+    leds[i] = CRGB::Blue;                    // light one LED
+    FastLED.show();
+    delay(50);                               // smaller number = faster dot
+  }
+}</pre>
+                </div>
+                <p class="starter-intro"><a href="p3_led_sign_starter/p3_led_sign_starter.ino" download>Download p3_led_sign_starter.ino</a> · Needs the <strong>FastLED</strong> library (Arduino IDE → Library Manager).</p>
+                <p class="starter-intro">First time programming a chip? Follow the <a href="ATtiny85_Programming_Guide.html" target="_blank">ATtiny85 Programming Guide</a> (setup, Burn Bootloader, upload).</p>
+            </div>
+
             <!-- Deliverables -->
             <div class="section-block">
                 <h2 class="section-title">Deliverables</h2>
@@ -1179,5 +1250,15 @@
         <p>Vicksburg High School | Design &amp; Build Lab</p>
         <p>Mr. Bombich | Room 70 | mbombich@vicksburgschools.org</p>
     </footer>
+<script>
+    function copyCode(btn) {
+        const text = btn.closest('.code-wrap').querySelector('pre').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+        });
+    }
+</script>
 </body>
 </html>
