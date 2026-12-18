@@ -3,7 +3,8 @@
 **School year:** Aug 31, 2026 – Jun 11, 2027  
 **Grades:** 9–12 (mixed)  
 **Instructional weeks:** ~38 (≈170 days)  
-**Last synced to the daily schedule:** Nov 24, 2026 (weeks 1–13 match what happened; week 14 on is the plan).  
+**Last synced to the daily schedule:** Dec 18, 2026 (weeks 1–15 match what happened; week 16 on is the plan).  
+**2026–27 note:** Unit 3 started Fri Dec 18 (L3.1), after P2 presentations ran Mon–Thu. The rest of Unit 3 runs the week of Jan 4, so P3 starts a week late this year. The table below is the plan for next year, with Unit 3 starting Monday of week 16.  
 **Note:** Full-year course; all students follow the same project sequence. CIP 15.0000 — EDP, CAD, manufacturing, electrical systems (Unit 7), and mechanical systems (Unit 8) satisfy the same standards as HS AER.
 
 ## Project Sequence
@@ -35,12 +36,12 @@
 | 13 | Nov 23–24 | 2 | P2 — Christmas Ornament | 🟡 Thanksgiving week | Develop ornament concepts; define scope, design intent and recipient (P2.1 scope document) | P2.1 due next Mon |
 | 14 | Nov 30–Dec 4 | 5 | P2 — Christmas Ornament | | **P2.1 due Mon Nov 30**; model the ornament in F360 with the LED pocket from P2.0; one-color test prints (don't count toward 100 g); slice + verify ≤ 100 g; submit to print queue | **P2.1 — Scope Document** (Mon Nov 30) · **P2.2 — F360 Model + Bambu Studio Screenshot** (before final print) |
 | 15 | Dec 7–11 | 5 | P2 — Christmas Ornament | | Post-process; install LED(s) (1 required, up to 3); test; photos; **project complete Fri Dec 11** | **P2.3 — Finished Ornament** (Fri Dec 11) |
-| 16 | Dec 14–18 | 5 | P3 — LED Sign / Wall Art | ⏩ P3 moved up one week | Project intro; design brief; concept sketches — name sign, wall art, or logo; choose substrate (plywood/acrylic/steel) | **P3.1 — Design Brief** |
+| 16 | Dec 14–18 | 5 | 3 — Shop Safety | 🎤 P2.4 presentations fit in around lessons | **Mon:** L3.1 Shop Safety Fundamentals (lab rules, OSHA, LOTO, PPE, SDS). **Tue:** L3.2 Case Review: Matthew Henne. **Wed:** L3.3 CNC Safety & Awareness. **Thu:** L3.5 Drill Safety + drill press / CNC sign-offs. **Fri:** Unit 3 Quiz | **Safety Quiz** (Fri) · **D3.1 — Tool Cert Card** |
 | — | Dec 21–Jan 3 | — | — | 🌿 Winter Break | | |
-| 17 | Jan 4–8 | 5 | P3 — LED Sign / Wall Art | | Finalize design; lay out in F360 sketch or vector art; prepare xTool toolpath or CNC file; teacher approval gate | **P3.2 — Design File Approved** |
-| 18 | Jan 11–15 | 5 | P3 — LED Sign / Wall Art | ⚡ Jan 13 (20-min period) | Cut substrate — xTool laser or CNC router; deburr, sand, prime, base coat | |
-| 19 | Jan 18–21 | 3 | P3 — LED Sign / Wall Art | 🔴 MLK Day Jan 18 · Records Day Jan 22 (no students) | Finish substrate; ATtiny85 + WS2812E intro: addressable LEDs, upload starter FastLED sketch | |
-| 20 | Jan 25–29 | 5 | P3 — LED Sign / Wall Art | | Customize animation pattern; wire and solder connections | **P3.3 — Wired LED Strip Demo** |
+| 17 | Jan 4–8 | 5 | P3 — LED Sign / Wall Art | ⏩ P3 design brief and design file share one week | Project intro; design brief; concept sketches (name sign, wall art, or logo); choose substrate (plywood/acrylic/steel); lay out in F360 sketch or vector art | **P3.1 — Design Brief** |
+| 18 | Jan 11–15 | 5 | P3 — LED Sign / Wall Art | ⚡ Jan 13 (20-min period) | Finalize design; prepare xTool toolpath or CNC file; teacher approval gate; begin cutting substrate | **P3.2 — Design File Approved** |
+| 19 | Jan 18–21 | 3 | P3 — LED Sign / Wall Art | 🔴 MLK Day Jan 18 · Records Day Jan 22 (no students) | Cut substrate — xTool laser or CNC router; deburr, sand, prime, base coat | |
+| 20 | Jan 25–29 | 5 | P3 — LED Sign / Wall Art | | ATtiny85 + WS2812E intro; students request LED count, pattern and color, teacher uploads the sketch; build and solder the board | **P3.3 — Wired LED Strip Demo** |
 | 21 | Feb 1–5 | 5 | P3 — LED Sign / Wall Art | | Mount LEDs to substrate; finalize wiring; test full assembly; photography; portfolio | **P3.4 — Completed Sign + Portfolio Photo** |
 | 22 | Feb 8–12 | 5 | P4 — Silicone Molds | | Project intro; Smooth-On Mold Star 15A overview (shore 15A, food-safe, 1:1 mix, 24-hr cure); design the positive in F360 — draft angles 2–3° required; partner design review checkpoint | **P4.1 — Design Brief + Partner Review** |
 | 23 | Feb 15–19 | 5 | P4 — Silicone Molds | | Complete mold assembly in F360 (positive inside box, walls ≥10mm); measure cavity volume ≥30 mL (Inspect → Measure); print mold assembly in PLA | **P4.2 — F360 Model + Cavity Volume Screenshot** |
@@ -70,7 +71,7 @@
 | Q1 | EDP Quiz | 3 | Unit 1 — Engineering Design Process |
 | Q2 | CAD Quiz | 9 (Tue Oct 27) | Unit 2 — Fundamentals of CAD |
 | Q3 | Unit 7 Quiz — Ohm's Law | 11 (Thu Nov 12) | Unit 7 — Electrical Systems |
-| — | Safety Quiz | *(deferred — TBD)* | Unit 3 — Shop Safety |
+| — | Safety Quiz | 16 (Fri) | Unit 3 — Shop Safety |
 | Q4 | Unit 8 Quiz | 29 | Unit 8 — Mechanisms |
 
 ---
@@ -88,7 +89,7 @@
 | D2.5 | Wedge Physics Activity | 9 (Thu Oct 29) |
 | D2.6 | Fusion Tutorials: Soda Bottle + Phone Case | 11 (Thu Nov 12) |
 | D2.7 | Fusion: Ice Cube Tray + Coat Hanger | 12 (Wed Nov 18) |
-| D3.1 | Tool Cert Card | *(deferred — TBD)* |
+| D3.1 | Tool Cert Card | 16 |
 | D7.1 | Ohm's Law & LED Circuits Activity | *(not on the schedule yet)* |
 | D7.2 | Unit 7 Lab Results | *(not on the schedule yet)* |
 | D8.1 | Fix Fran's Farm | 29 |
@@ -97,8 +98,8 @@
 | P2.2 | F360 Model + Bambu Studio Screenshot | 14 |
 | P2.3 | Finished Ornament | 15 (Fri Dec 11) |
 | P2.4 | Verbal Presentation *(10 pts, graded outside the portal)* | *(date TBD)* |
-| P3.1 | P3 Design Brief | 16 |
-| P3.2 | Design File Approved | 17 |
+| P3.1 | P3 Design Brief | 17 |
+| P3.2 | Design File Approved | 18 |
 | P3.3 | Wired LED Strip Demo | 20 |
 | P3.4 | Completed Sign + Portfolio Photo | 21 |
 | P4.1 | Design Brief + Partner Review | 22 |
