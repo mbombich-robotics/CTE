@@ -1,6 +1,6 @@
 // P3 LED Sign - starter sketch
 // Chip: ATtiny85 at 8 MHz (internal)    LEDs: WS2812E strip on 5V USB power
-// Wiring: ATtiny85 pin 5 (PB0) -> 330 ohm resistor -> strip DIN
+// Wiring: ATtiny85 pin 5 (PB0) -> 330 ohm resistor -> strip DIN   (Uno testing: D6)
 
 #include <FastLED.h>
 
@@ -13,7 +13,12 @@
 #define BRIGHTNESS 200   // 0 to 255. Keep it low: USB can't power full brightness
 
 // ===== Leave these alone =====
-#define DATA_PIN 0  // PB0 = physical pin 5
+// The pin is picked from the board selected in Tools > Board
+#if defined(__AVR_ATtiny85__)
+  #define DATA_PIN 0  // ATtiny85: PB0 = physical pin 5
+#else
+  #define DATA_PIN 6  // Arduino Uno (for testing): digital pin 6. Not D0, which is used for uploading
+#endif
 
 CRGB leds[NUM_LEDS];  // one color for each LED
 uint8_t hue = 0;      // starting color for the rainbow
