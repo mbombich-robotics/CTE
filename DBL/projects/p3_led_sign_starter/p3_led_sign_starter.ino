@@ -6,14 +6,11 @@
 
 // ===== Change these for each sign =====
 #define NUM_LEDS 19      // how many LEDs on the strip (60 or fewer)
-#define PATTERN 4        // 1 = solid, 2 = rainbow, 3 = chase, 4 = alternate halves
+#define PATTERN 4        // which pattern to upload (see the list in loop)
 #define COLOR CRGB::Red  // color for patterns 1, 3 and 4 (or CRGB(255, 80, 0))
 #define FIRST_GROUP 10   // pattern 4: LEDs in the first group (the rest are the second)
 #define FLASH_MS 500     // pattern 4: milliseconds each group stays on
 #define BRIGHTNESS 200   // 0 to 255. Keep it low: USB can't power full brightness
-unsigned long previousMillis = 0;
-const long interval = 10000;
-int pattern = 1;
 
 // ===== Leave these alone =====
 #define DATA_PIN 0  // PB0 = physical pin 5
@@ -27,26 +24,14 @@ void setup() {
   FastLED.setMaxPowerInVoltsAndMilliamps(5, 450);  // stay under the USB limit
 }
 
+// Only the pattern chosen above is uploaded, so adding more patterns
+// here doesn't take up more space on the chip.
+// To add one: write its function below, then add an "if" line here.
 void loop() {
-  unsigned long currentMillis = millis();
-
-  if (currentMillis - previousMillis >= interval) {
-    // switch case
-    previousMillis = currentMillis;
-    pattern += 1;
-    if (pattern == 5) {pattern = 1;}
-  }
-  switch (pattern) {
-    case 1: solidColor(); break;
-    case 2: rainbow();    break;
-    case 3: chase();      break;
-    case 4: alternate();  break;
-  }
-
-  // if (PATTERN == 1) solidColor();
-  // if (PATTERN == 2) rainbow();
-  // if (PATTERN == 3) chase();
-  // if (PATTERN == 4) alternate();
+  if (PATTERN == 1) solidColor();  // every LED the same color
+  if (PATTERN == 2) rainbow();     // rainbow slides along the strip
+  if (PATTERN == 3) chase();       // one dot runs down the strip
+  if (PATTERN == 4) alternate();   // first group, then second group
 }
 
 // Pattern 1: every LED the same color
