@@ -1078,7 +1078,23 @@
             <!-- Starter code -->
             <div class="section-block">
                 <h2 class="section-title">Starter Code</h2>
-                <p class="starter-intro">Your teacher programs the chip for you. Tell your teacher <strong>how many LEDs</strong> your strip has, which <strong>pattern</strong> you want, and your <strong>color</strong>. For pattern 4, also say how many LEDs are in the first group and how long each group stays on. Want a pattern that isn't on the list? Describe it, and it can be added.</p>
+                <p class="starter-intro">Your teacher programs the chip for you. Pick a pattern from the menu and tell your teacher: <strong>how many LEDs</strong> your strip has, the <strong>pattern number</strong>, and your <strong>color</strong> (two colors for pattern 8). For patterns 4 and 8, also say how many LEDs are in the first group. Want a pattern that isn't on the list? Describe it, and it can be added.</p>
+                <p class="starter-intro">Light spreads out inside the acrylic, so whole-panel color and slow changes look best on an edge-lit sign.</p>
+                <table class="wiring-table" style="margin-bottom:20px">
+                    <thead><tr><th>#</th><th>Pattern</th><th>What it looks like</th><th>Good for</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Solid</td><td>Steady glow in one color</td><td>Logos, names, anything</td></tr>
+                        <tr><td>2</td><td>Rainbow slide</td><td>Colors move across the design</td><td>Wide designs</td></tr>
+                        <tr><td>3</td><td>Chase</td><td>One dot runs along the edge (looks like a moving glow)</td><td>Arrows, motion</td></tr>
+                        <tr><td>4</td><td>Alternate</td><td>Two groups of LEDs take turns flashing</td><td>Two-part designs, attention-getters</td></tr>
+                        <tr><td>5</td><td>Breathe</td><td>Slow fade up and down</td><td>A calm, "alive" look</td></tr>
+                        <tr><td>6</td><td>Color cycle</td><td>Whole panel drifts slowly through the rainbow</td><td>Art pieces</td></tr>
+                        <tr><td>7</td><td>Sweep</td><td>Light wipes across, holds, then clears</td><td>Words (reads like writing)</td></tr>
+                        <tr><td>8</td><td>Two-color split</td><td>One group one color, the other group another</td><td>Two-part designs</td></tr>
+                        <tr><td>9</td><td>Twinkle</td><td>Main color with random white sparkles</td><td>Stars, snow, night scenes</td></tr>
+                        <tr><td>10</td><td>Flicker</td><td>Warm, random candle or fire flicker</td><td>Fire, lanterns, cozy themes</td></tr>
+                    </tbody>
+                </table>
                 <div class="code-wrap">
                     <button class="copy-btn" onclick="copyCode(this)">copy</button>
 <pre class="code-block">// P3 LED Sign - starter sketch
@@ -1088,12 +1104,18 @@
 #include &lt;FastLED.h&gt;
 
 // ===== Change these for each sign =====
-#define NUM_LEDS 19      // how many LEDs on the strip (60 or fewer)
-#define PATTERN 4        // which pattern to upload (see the list in loop)
-#define COLOR CRGB::Red  // color for patterns 1, 3 and 4 (or CRGB(255, 80, 0))
-#define FIRST_GROUP 10   // pattern 4: LEDs in the first group (the rest are the second)
-#define FLASH_MS 500     // pattern 4: milliseconds each group stays on
-#define BRIGHTNESS 200   // 0 to 255. Keep it low: USB can&#x27;t power full brightness
+#define NUM_LEDS 19          // how many LEDs on the strip (60 or fewer)
+#define PATTERN 4            // which pattern to upload:
+                             //   1 = solid          6 = color cycle (whole panel)
+                             //   2 = rainbow slide  7 = sweep (wipe left to right)
+                             //   3 = chase          8 = two-color split
+                             //   4 = alternate      9 = twinkle
+                             //   5 = breathe       10 = flicker (candle / fire)
+#define COLOR CRGB::Red      // main color (patterns 1, 3, 4, 5, 7, 8, 9)
+#define COLOR2 CRGB::Blue    // second color (pattern 8)
+#define FIRST_GROUP 10       // patterns 4 and 8: LEDs in the first group (the rest are the second)
+#define FLASH_MS 500         // pattern 4: milliseconds each group stays on
+#define BRIGHTNESS 200       // 0 to 255. The power limit below dims it if needed
 
 // ===== Leave these alone =====
 // The pin is picked from the board selected in Tools &gt; Board
@@ -1104,7 +1126,8 @@
 #endif
 
 CRGB leds[NUM_LEDS];  // one color for each LED
-uint8_t hue = 0;      // starting color for the rainbow
+uint8_t hue = 0;      // color wheel position for patterns 2 and 6
+uint8_t step = 0;     // position in the fade for pattern 5
 
 void setup() {
   FastLED.addLeds&lt;WS2812, DATA_PIN, GRB&gt;(leds, NUM_LEDS);  // WS2812E uses WS2812 timing
@@ -1116,10 +1139,16 @@ void setup() {
 // here doesn&#x27;t take up more space on the chip.
 // To add one: write its function below, then add an &quot;if&quot; line here.
 void loop() {
-  if (PATTERN == 1) solidColor();  // every LED the same color
-  if (PATTERN == 2) rainbow();     // rainbow slides along the strip
-  if (PATTERN == 3) chase();       // one dot runs down the strip
-  if (PATTERN == 4) alternate();   // first group, then second group
+  if (PATTERN == 1) solidColor();
+  if (PATTERN == 2) rainbow();
+  if (PATTERN == 3) chase();
+  if (PATTERN == 4) alternate();
+  if (PATTERN == 5) breathe();
+  if (PATTERN == 6) colorCycle();
+  if (PATTERN == 7) sweep();
+  if (PATTERN == 8) split();
+  if (PATTERN == 9) twinkle();
+  if (PATTERN == 10) flicker();
 }
 
 // Pattern 1: every LED the same color
@@ -1158,9 +1187,70 @@ void alternate() {
   fill_solid(leds + FIRST_GROUP, NUM_LEDS - FIRST_GROUP, COLOR);  // second group on
   FastLED.show();
   delay(FLASH_MS);
+}
+
+// Pattern 5: the whole sign fades up and down
+void breathe() {
+  uint8_t level;
+  if (step &lt; 128) level = step * 2;          // fading up
+  else            level = (255 - step) * 2;  // fading down
+  CRGB c = COLOR;
+  c.nscale8(level);                          // dim the color to this level
+  fill_solid(leds, NUM_LEDS, c);
+  FastLED.show();
+  step = step + 1;
+  delay(12);  // bigger number = slower breath (12 = about 3 seconds)
+}
+
+// Pattern 6: the whole sign drifts slowly through the rainbow
+void colorCycle() {
+  fill_solid(leds, NUM_LEDS, CHSV(hue, 255, 255));
+  FastLED.show();
+  hue = hue + 1;
+  delay(40);  // bigger number = slower (40 = about 10 seconds per cycle)
+}
+
+// Pattern 7: light wipes across, holds, then clears
+void sweep() {
+  for (int i = 0; i &lt; NUM_LEDS; i++) {
+    leds[i] = COLOR;
+    FastLED.show();
+    delay(60);  // smaller number = faster wipe
+  }
+  delay(1000);  // hold fully lit
+  fill_solid(leds, NUM_LEDS, CRGB::Black);
+  FastLED.show();
+  delay(400);   // dark pause before the next wipe
+}
+
+// Pattern 8: first group one color, second group another
+void split() {
+  fill_solid(leds, FIRST_GROUP, COLOR);
+  fill_solid(leds + FIRST_GROUP, NUM_LEDS - FIRST_GROUP, COLOR2);
+  FastLED.show();
+  delay(100);
+}
+
+// Pattern 9: main color with random white sparkles
+void twinkle() {
+  fill_solid(leds, NUM_LEDS, COLOR);
+  leds[random8(NUM_LEDS)] = CRGB::White;  // one random sparkle
+  FastLED.show();
+  delay(80);  // smaller number = busier sparkle
+}
+
+// Pattern 10: warm, random flicker like a candle or fire
+void flicker() {
+  for (int i = 0; i &lt; NUM_LEDS; i++) {
+    uint8_t r = random8(120, 255);    // random brightness for each LED
+    leds[i] = CRGB(r, r / 3, 0);      // orange-red
+  }
+  FastLED.show();
+  delay(random8(50, 120));            // random timing looks more natural
 }</pre>
                 </div>
                 <p class="starter-intro"><a href="p3_led_sign_starter/p3_led_sign_starter.ino" download>Download p3_led_sign_starter.ino</a> · Needs the <strong>FastLED</strong> library (Arduino IDE → Library Manager).</p>
+                <p class="starter-intro"><strong>Tinkercad Circuits:</strong> <a href="p3_led_sign_tinkercad/p3_led_sign_tinkercad.ino" download>Download p3_led_sign_tinkercad.ino</a>. Same patterns and numbers, written for the Adafruit NeoPixel library that Tinkercad has. Use it to try a pattern and measure its current before you request it.</p>
                 <p class="starter-intro">Teacher reference: <a href="ATtiny85_Programming_Guide.html" target="_blank">ATtiny85 Programming Guide</a></p>
             </div>
 
