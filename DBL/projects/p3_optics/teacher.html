@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P3 Optics Mini-Plan and 1E3 Compliance (Teacher)</title>
+<link rel="stylesheet" href="optics.css">
+</head>
+<body>
+<div class="page">
+    <div class="crumbs"><a href="../p3-led-sign.html">P3 LED Sign</a> › Teacher: Optics Mini-Plan</div>
+    <button class="print-btn" onclick="window.print()">Print</button>
+    <h1>P3 Optics Mini-Plan</h1>
+    <p class="subtitle">Design and Build Lab · Edge-lit acrylic sign · Academic Foundations Standard 1E3</p>
+
+    <div class="standard"><strong>1E3:</strong> Use the principles of ray optics to describe reflection and refraction of light.<br>
+    <strong>Goal:</strong> move 1E3 from Level 1 to Level 3–4 (applied and assessed mastery) with student evidence.</div>
+
+    <h2>Overview</h2>
+    <table>
+        <tr><th>Item</th><th>Link</th><th>Role in 1E3 evidence</th></tr>
+        <tr><td>Optics Lab (Parts A–F)</td><td><a href="lab.html">lab.html</a></td><td>Calculations, ray diagrams, measured θ<sub>c</sub>, coupon data</td></tr>
+        <tr><td>Design &amp; Engineering Brief</td><td><a href="brief.html">brief.html</a></td><td>Optics applied to the student's own design and verified on the build</td></tr>
+        <tr><td>Rubric</td><td><a href="rubric.html">rubric.html</a></td><td>Six criteria, Levels 1–4</td></tr>
+        <tr><td>Optics Check (individual)</td><td>Day 5, below</td><td>Individual, closed-notes assessment</td></tr>
+    </table>
+    <p><strong>Objectives.</strong> Students will:</p>
+    <ol>
+        <li>Apply Snell's Law to find refraction angles between air (n = 1.00) and PMMA (n = 1.49).</li>
+        <li>Derive the critical angle of PMMA (θ<sub>c</sub> = sin<sup>−1</sup>(1/1.49) ≈ 42.2°) and predict when total internal reflection occurs.</li>
+        <li>Draw ray diagrams contrasting TIR at a smooth face with escape at an engraved groove (tilted surface normal).</li>
+        <li>Measure θ<sub>c</sub> and n experimentally and explain error.</li>
+        <li>Justify edge finish, engraving depth and fill, and LED placement in their own sign with ray optics, then verify on the build.</li>
+    </ol>
+
+    <h2>Prep</h2>
+    <ul>
+        <li><strong>Cast</strong> acrylic (PMMA) for D-blocks, coupons and sign panels. Cast engraves frosty white; extruded engraves clearer with less contrast.</li>
+        <li>One D-block per group: half circle, about 80 mm diameter, cut on the xTool from 1/4" (6 mm) cast acrylic.</li>
+        <li>Coupon set per group (about 25 × 75 mm strips): laser-cut edge vs. sanded edge; light vs. deep engrave; solid fill vs. outline; one strip engraved near and far from the lit edge.</li>
+        <li>Short WS2812E test strip on the Uno (D6) running <code>PATTERN 1</code> in white or one color, to light coupons.</li>
+        <li>Class 2 laser pointers (&lt; 1 mW) or ray boxes; printed polar protractor sheets.</li>
+        <li>Teacher dual-layer demo sign (see Day 1).</li>
+    </ul>
+
+    <h2>Daily Plan</h2>
+
+    <div class="day">
+        <h3>Day 1 · Hook: the glowing sign <span class="tag">Phenomenon</span></h3>
+        <ul>
+            <li><strong>Demo (10 min):</strong> Dark room. Show the dual-layer sign running the alternate pattern (first LED group lights panel A, second lights panel B). Then hold an unlit clear panel up to the light.</li>
+            <li><strong>Notice and wonder:</strong> Why does only the engraving glow? Why doesn't panel A's light make panel B's engraving glow?</li>
+            <li><strong>Pre-assessment sketch:</strong> students draw how they think light travels in the panel. Keep it for the Level 1 → 3–4 comparison.</li>
+            <li><strong>Vocabulary:</strong> ray, normal, angle of incidence, law of reflection, refraction, index of refraction.</li>
+            <li><strong>Quick demos:</strong> laser into a tank of water (bent beam); pencil in water.</li>
+        </ul>
+        <div class="note"><strong>Demo talking point:</strong> the two panels need a small <strong>air gap</strong>. If they touch, the contact areas break TIR and light leaks between layers. This is a strong Day 5 question.</div>
+    </div>
+
+    <div class="day">
+        <h3>Day 2 · Snell's Law and the critical angle <span class="tag">Lab A–B</span></h3>
+        <ul>
+            <li>Model the worked example (air → acrylic at 30° → 19.6°). Check calculators are in degree mode.</li>
+            <li>Students complete A1–A5 and B1–B2 in pairs. Circulate for the two common errors: angle measured from the surface, and n₁/n₂ swapped.</li>
+            <li>Derive θ<sub>c</sub> together: set θ₂ = 90°, so sin θ<sub>c</sub> = 1/1.49.</li>
+            <li><strong>Exit ticket:</strong> light inside acrylic at 35°: escape or TIR? (Escapes at 58.7°.)</li>
+        </ul>
+    </div>
+
+    <div class="day">
+        <h3>Day 3 · Ray tracing and measurement <span class="tag">Lab C, E</span></h3>
+        <ul>
+            <li>Part C: students prove light entering a polished edge can't escape the faces (largest inside angle 42.2°, so face angle ≥ 47.8°).</li>
+            <li>Laser safety briefing, then the Part E D-block lab: refraction at 30/45/60°, then find θ<sub>c</sub> by rotating the block.</li>
+            <li>Groups calculate n and percent error. Expect θ<sub>c</sub> within a few degrees of 42.2°.</li>
+        </ul>
+    </div>
+
+    <div class="day">
+        <h3>Day 4 · Engraving breaks TIR <span class="tag">Lab D, F</span></h3>
+        <ul>
+            <li>Part D: model the groove close-up (60° ray, 40° wall → 20°, escapes at 30.6°). Students do D1–D3.</li>
+            <li>Part F: coupon tests with the LED test strip in a dim area. Rate glow 0–5 and photograph each test.</li>
+            <li>Debrief: connect each coupon result to TIR or the surface normal.</li>
+        </ul>
+    </div>
+
+    <div class="day">
+        <h3>Day 5 · Optics Check and brief <span class="tag">Assessment</span></h3>
+        <ul>
+            <li><strong>Optics Check</strong> (individual, closed notes, calculator allowed, 15 min). Questions below.</li>
+            <li>Start the Design &amp; Engineering Brief, sections 1–5. Sections 6–7 are due before cutting. Section 8 is due with the finished sign.</li>
+        </ul>
+    </div>
+
+    <h2>Optics Check (Day 5)</h2>
+    <p>Use n<sub>air</sub> = 1.00 and n<sub>acrylic</sub> = 1.49.</p>
+    <ol>
+        <li>Light in air hits an acrylic panel at 40° from the normal. Find the angle inside. Show your work. <em>(Rubric row 1)</em></li>
+        <li>Calculate the critical angle of acrylic. Use it to explain why light that enters the polished edge of your sign does not leave through the clear faces. <em>(Row 2)</em></li>
+        <li>Sketch a side view: one ray at a smooth face and one at an engraved groove. Label normals and angles, and say which escapes and why. <em>(Row 3)</em></li>
+        <li>A student stacks two engraved panels so they touch. The back panel's engraving looks washed out and the front panel glows where it touches. Explain with TIR, and give a fix. <em>(Rows 2–3)</em></li>
+    </ol>
+    <p>Answer key: kept out of the public site (<code>p3_optics/lab-key.html</code> on the teacher computer only).</p>
+
+    <h2>Evidence to Keep</h2>
+    <table>
+        <tr><th>Evidence</th><th>Shows</th><th>Where</th></tr>
+        <tr><td>Day 1 pre-assessment sketch</td><td>Baseline</td><td>Student folder (photo into portfolio)</td></tr>
+        <tr><td>Completed Optics Lab</td><td>Rows 1–4</td><td>Portfolio upload</td></tr>
+        <tr><td>Optics Check</td><td>Individual assessed mastery</td><td>Gradebook + scanned samples</td></tr>
+        <tr><td>Design &amp; Engineering Brief + sign photo</td><td>Rows 5–6 (applied)</td><td>Portfolio (P3 deliverables)</td></tr>
+        <tr><td>Scored rubrics</td><td>Level per criterion</td><td>Gradebook; class summary for the gap analysis</td></tr>
+    </table>
+
+    <h2 class="page-break">Gap Analysis Compliance Note</h2>
+    <div class="example">
+        <p><strong>Standard:</strong> Academic Foundations 1E3 — Use the principles of ray optics to describe reflection and refraction of light.</p>
+        <p><strong>Program:</strong> Design and Build Lab (CIP 15.0000).</p>
+        <p><strong>Previous status:</strong> Level 1.</p>
+        <p><strong>Action:</strong> 1E3 is now taught, applied and assessed in Project 3, a single-panel edge-lit LED acrylic sign (laser-engraved PMMA, n ≈ 1.49). A 3–5 day optics sequence covers reflection, refraction, Snell's Law (n₁ sin θ₁ = n₂ sin θ₂), the critical angle of PMMA (≈ 42.2°) and total internal reflection. Students draw ray diagrams of smooth faces (TIR) and engraved grooves (tilted surface normal breaks TIR and scatters light to the viewer). They measure the critical angle and index of refraction in a D-block lab, test edge finish, engraving and LED placement on coupons, and then justify those choices in a Design &amp; Engineering Brief for their own sign.</p>
+        <p><strong>Level 3 (applied):</strong> every student uses ray optics to make and defend edge-finish, engraving and LED-placement decisions in a fabricated product, and verifies predictions against the finished sign (rubric rows 5–6).</p>
+        <p><strong>Level 4 (assessed mastery):</strong> each student is individually assessed with a closed-notes Optics Check and a six-criterion rubric (Levels 1–4) covering calculation, critical angle and TIR, ray diagrams, measurement, design reasoning and verification. Mastery is Level 3 or higher on every criterion.</p>
+        <p><strong>Evidence on file:</strong> pre-assessment sketches, completed labs, Optics Checks, design briefs with ray diagrams, finished-sign photos and scored rubrics, kept in student portfolios and the gradebook. Class summary: ____ of ____ students (____%) at Level 3 or higher on all six criteria.</p>
+        <p><strong>First implemented:</strong> 2026–27, Project 3 (January 2027).</p>
+    </div>
+</div>
+</body>
+</html>

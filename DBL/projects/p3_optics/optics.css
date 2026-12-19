@@ -1,0 +1,128 @@
+/* P3 Edge-Lit Sign: optics pages (print-friendly) */
+:root {
+    --ink: #1b1f24;
+    --muted: #5a6370;
+    --line: #d5dae1;
+    --accent: #1d6fd8;
+    --accent-soft: #e8f1fd;
+    --warn: #b45309;
+    --warn-soft: #fff4e5;
+    --good-soft: #eaf7ee;
+    color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #eef1f5;
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+}
+.page {
+    max-width: 860px;
+    margin: 24px auto;
+    background: #fff;
+    padding: 36px 44px 48px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+.crumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+.crumbs a { color: var(--accent); }
+h1 { font-size: 1.9rem; margin: 0 0 4px; line-height: 1.2; }
+.subtitle { color: var(--muted); margin: 0 0 20px; }
+h2 {
+    font-size: 1.3rem;
+    margin: 32px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--accent);
+}
+h3 { font-size: 1.08rem; margin: 22px 0 6px; }
+p, li { margin: 6px 0; }
+.standard {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    margin: 14px 0;
+}
+.note {
+    background: var(--warn-soft);
+    border-left: 4px solid var(--warn);
+    padding: 10px 14px;
+    margin: 14px 0;
+}
+.formula {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.25rem;
+    text-align: center;
+    margin: 12px 0;
+}
+.example {
+    background: #f6f8fa;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin: 10px 0;
+}
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95rem; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #f3f5f8; }
+td.blank { height: 34px; }
+.answer-line {
+    border-bottom: 1px solid #9aa4b1;
+    height: 30px;
+    margin: 4px 0;
+}
+.sketch-box {
+    border: 1px dashed #9aa4b1;
+    border-radius: 4px;
+    height: 200px;
+    margin: 8px 0 14px;
+    position: relative;
+}
+.sketch-box span {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+figure { margin: 14px 0; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+.day { border: 1px solid var(--line); border-radius: 6px; padding: 4px 16px 10px; margin: 14px 0; }
+.day h3 { margin-top: 12px; }
+.tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-left: 6px;
+    vertical-align: middle;
+}
+.rubric td:first-child { font-weight: 600; width: 18%; }
+.rubric td { font-size: 0.88rem; }
+.print-btn {
+    float: right;
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+}
+@media print {
+    body { background: #fff; font-size: 12pt; }
+    .page { margin: 0; border: none; padding: 0; max-width: none; }
+    .crumbs, .print-btn { display: none; }
+    h2 { break-after: avoid; }
+    .day, .example, figure, table, .sketch-box { break-inside: avoid; }
+    .page-break { break-before: page; }
+}
+@media (max-width: 640px) {
+    .page { padding: 20px 16px 32px; margin: 0; border-radius: 0; }
+}

@@ -330,6 +330,7 @@
         .wiring-table td:first-child { color: #e2e8f0; }
         .starter-intro { color: #94a3b8; font-size: 1rem; line-height: 1.6; margin: 0 0 16px; }
         .starter-intro a { color: #60a5fa; }
+        .electronics-note a, .d-items a { color: #60a5fa; }
         .code-wrap { position: relative; margin-bottom: 16px; }
         .code-wrap pre.code-block { background: #0f172a; border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 18px 22px; color: #e2e8f0; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.9rem; line-height: 1.5; overflow-x: auto; margin: 0; white-space: pre; font-variant-ligatures: none; }
         .copy-btn { position: absolute; top: 10px; right: 14px; background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.35); color: #93c5fd; font-size: 0.85rem; padding: 4px 12px; border-radius: 5px; cursor: pointer; }
@@ -555,14 +556,15 @@
                 <div class="project-eyebrow">Design &amp; Build Lab · Project 3</div>
                 <h1 class="project-title">LED Sign &amp;<br>Wall Art</h1>
                 <p class="project-description">
-                    Design and fabricate an illuminated sign or piece of wall art using CNC machining and addressable LED lighting. Your artwork is engraved or cut into your chosen material — then lit from behind or the edge by an LED strip that you program to make the design glow. Every piece gets mounted and displayed.
+                    Design and build a single-panel edge-lit sign. Your artwork is laser-engraved into clear acrylic. LEDs shine into the bottom edge, the light stays trapped inside the panel, and only the engraving glows. First you learn the optics that make it work: refraction, the critical angle and total internal reflection.
                 </p>
                 <div class="meta-row">
                     <span class="meta-chip">4–5 Weeks</span>
-                    <span class="meta-chip">CNC Fabrication</span>
+                    <span class="meta-chip">Laser Engraving</span>
+                    <span class="meta-chip">Ray Optics</span>
                     <span class="meta-chip">LED Electronics</span>
                     <span class="meta-chip">CAD + Design</span>
-                    <span class="meta-chip">3 Deliverables</span>
+                    <span class="meta-chip">5 Deliverables</span>
                     <span class="meta-chip">Individual</span>
                 </div>
             </div>
@@ -595,50 +597,34 @@
                 </div>
             </div>
 
-            <!-- Fabrication pathways -->
+            <!-- Fabrication + optics -->
             <div class="section-block">
-                <h2 class="section-title">Choose Your Fabrication Path</h2>
+                <h2 class="section-title">How It Works: Edge Lighting</h2>
                 <div class="pathways-grid">
 
                     <div class="pathway-card pathway-laser">
                         <div class="pathway-icon">🔵</div>
-                        <div class="pathway-name">Laser Engraving</div>
+                        <div class="pathway-name">Laser-Engraved Acrylic</div>
                         <div class="pathway-tool">xTool laser → xTool Creative Space or Lightburn</div>
-                        <p class="pathway-desc">Engrave your design into clear acrylic. LEDs light the edge of the sheet — the etched lines scatter the light and glow. Cut the acrylic silhouette to match your design shape for maximum effect.</p>
+                        <p class="pathway-desc">One panel of clear <strong>cast</strong> acrylic. The laser cuts the outline and engraves your design in the same job. LEDs shine into the bottom edge. Smooth faces trap the light (total internal reflection). The rough engraving lets it out, so your design glows and the rest stays clear.</p>
                         <div class="pathway-tags">
-                            <span class="pathway-tag">Clear acrylic</span>
+                            <span class="pathway-tag">Cast acrylic (PMMA)</span>
                             <span class="pathway-tag">Edge-lit</span>
                             <span class="pathway-tag">SVG / DXF</span>
-                            <span class="pathway-tag">Most visual impact</span>
+                            <span class="pathway-tag">n = 1.49</span>
                         </div>
                     </div>
 
-                    <div class="pathway-card pathway-router">
-                        <div class="pathway-icon">🟡</div>
-                        <div class="pathway-name">CNC Router</div>
-                        <div class="pathway-tool">OMIO X8 → Fusion 360 CAM toolpath</div>
-                        <p class="pathway-desc">Mill your design into wood, MDF, or acrylic with a V-bit or ball-nose. Shallow relief carves catch light and shadow. Combine with LED backlighting or strip lighting around the perimeter.</p>
-                        <div class="pathway-tags">
-                            <span class="pathway-tag">Wood / MDF / acrylic</span>
-                            <span class="pathway-tag">Relief carving</span>
-                            <span class="pathway-tag">F360 CAM</span>
-                            <span class="pathway-tag">Paintable</span>
-                        </div>
-                    </div>
+                </div>
 
-                    <div class="pathway-card pathway-plasma">
-                        <div class="pathway-icon">🟠</div>
-                        <div class="pathway-name">CNC Plasma</div>
-                        <div class="pathway-tool">Crossfire Pro → F360 CAM toolpath</div>
-                        <p class="pathway-desc">Cut your design through sheet metal. Backlight with LED strips and the cutouts glow through the metal — a bold, industrial look. Design must account for "kerf" width and connected geometry.</p>
-                        <div class="pathway-tags">
-                            <span class="pathway-tag">Steel / aluminum</span>
-                            <span class="pathway-tag">Backlit cutouts</span>
-                            <span class="pathway-tag">F360 CAM</span>
-                            <span class="pathway-tag">Industrial look</span>
-                        </div>
-                    </div>
-
+                <div class="electronics-note">
+                    <strong>🔬 Optics (Standard 1E3)</strong>
+                    <ul class="electronics-list">
+                        <li><a href="p3_optics/lab.html">Optics Lab</a>: Snell's Law, the critical angle of acrylic, and ray diagrams of smooth faces vs. engraved grooves. Includes the D-block measurement and test coupons.</li>
+                        <li><a href="p3_optics/brief.html">Design &amp; Engineering Brief</a>: explain how your edge finish, engraving and LED placement control the light in <em>your</em> sign.</li>
+                        <li><a href="p3_optics/rubric.html">Optics Rubric</a>: how the lab, Optics Check and brief are graded.</li>
+                    </ul>
+                    <p class="electronics-tip">Keep the protective film on your panel until assembly. Fingerprints, scratches and dust break total internal reflection and glow just like engraving.</p>
                 </div>
             </div>
 
@@ -650,28 +636,28 @@
                         <div class="req-icon">🎨</div>
                         <div class="req-text">
                             <h5>Original Artwork</h5>
-                            <p>Your design. A logo, character, pattern, word, or scene — drawn or sourced and then adapted for your chosen fabrication method.</p>
+                            <p>Your design. A logo, character, pattern, word, or scene, drawn or sourced and then adapted for laser engraving.</p>
                         </div>
                     </div>
                     <div class="req-item">
                         <div class="req-icon">💡</div>
                         <div class="req-text">
                             <h5>LED Integration</h5>
-                            <p>A 5V WS2812E LED strip run by an ATtiny85 that you program. Place the strip to light your piece in a way that fits your material.</p>
+                            <p>A 5V WS2812E LED strip along one edge of the panel, run by an ATtiny85. You choose the pattern and color, and your teacher uploads it.</p>
                         </div>
                     </div>
                     <div class="req-item">
                         <div class="req-icon">🔩</div>
                         <div class="req-text">
                             <h5>Mounting / Stand</h5>
-                            <p>A method to display the finished piece — a stand, wall bracket, or frame. This is a designed component, not an afterthought. Fits within the size constraint.</p>
+                            <p>A base that holds the panel upright, presses the LEDs against the edge, and hides the board. This is a designed component, not an afterthought. Fits within the size constraint.</p>
                         </div>
                     </div>
                     <div class="req-item">
                         <div class="req-icon">🔁</div>
                         <div class="req-text">
                             <h5>Documented Iteration</h5>
-                            <p>At least one design change made after your first test — adjusted design, lighting position, mounting method, or assembly fit — documented in your iteration log.</p>
+                            <p>At least one design change made after your first test (engraving settings, edge finish, LED position, or base fit), documented in your iteration log.</p>
                         </div>
                     </div>
                 </div>
@@ -679,11 +665,11 @@
                 <div class="electronics-note">
                     <strong>⚡ Electronics</strong>
                     <ul class="electronics-list">
-                        <li><strong>Controller:</strong> ATtiny85. You upload an animation sketch to it.</li>
+                        <li><strong>Controller:</strong> ATtiny85. Your teacher uploads your pattern to it.</li>
                         <li><strong>LEDs:</strong> WS2812E strip, 5V. Every LED can be its own color.</li>
                         <li><strong>Board:</strong> ElectroCookie solderable breadboard. In each numbered column, holes A–E connect to each other, and holes F–J connect to each other. There are no power rails, so plan where 5V and GND go.</li>
                         <li><strong>Power:</strong> 5V from USB. <strong>Never use 12V.</strong> It destroys the strip and the ATtiny85.</li>
-                        <li><strong>Brightness:</strong> USB can't power a long strip at full brightness. Set brightness low in your code.</li>
+                        <li><strong>Brightness:</strong> USB can't power a long strip at full brightness, so the code keeps it limited.</li>
                     </ul>
 
                     <strong class="electronics-sub">🧰 Your parts</strong>
@@ -1185,59 +1171,90 @@ void alternate() {
 
                     <div class="deliverable-card">
                         <div class="d-left">
-                            <div class="d-id">D_P3A</div>
-                            <div class="d-week">Week 1–2</div>
+                            <div class="d-id">Optics</div>
+                            <div class="d-week">Week 1</div>
+                            <div class="d-type">Lab + Check</div>
+                        </div>
+                        <div>
+                            <div class="d-title">Optics Lab &amp; Optics Check</div>
+                            <p class="d-desc">Learn why an edge-lit panel glows only where it is engraved. Graded with the Optics Rubric.</p>
+                            <ul class="d-items">
+                                <li><a href="p3_optics/lab.html">Optics Lab</a> Parts A–F completed: Snell's Law, critical angle, ray diagrams, D-block measurement, test coupons</li>
+                                <li>Photos of your coupon tests (you will use them in your brief)</li>
+                                <li>Optics Check: short individual quiz, closed notes, calculator allowed</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="deliverable-card">
+                        <div class="d-left">
+                            <div class="d-id">P3.1</div>
+                            <div class="d-week">Week 2</div>
                             <div class="d-type">Planning</div>
                         </div>
                         <div>
-                            <div class="d-title">Design Brief &amp; Concept Plan</div>
-                            <p class="d-desc">Define your project before you touch any machine. Sketch your ideas, select your fabrication path, and plan how the sign, LEDs, and mount come together.</p>
+                            <div class="d-title">Design &amp; Engineering Brief</div>
+                            <p class="d-desc">Plan your sign and defend every choice with optics before you touch the laser.</p>
                             <ul class="d-items">
-                                <li>Problem statement and design statement (who is this for, what does it need to do)</li>
-                                <li>At least 2 concept sketches of your artwork and overall form</li>
-                                <li>Fabrication path selected: laser, router, or plasma — with written justification</li>
-                                <li>Mounting / stand method sketched with dimensions</li>
-                                <li>Decision matrix confirming your chosen concept</li>
-                                <li>Submitted to portfolio before starting any CAD or machine work</li>
+                                <li><a href="p3_optics/brief.html">Brief</a> sections 1–7: design statement, edge polishing, engraving depth/fill/side, LED placement, contrast, ray diagram of your sign, prediction</li>
+                                <li>At least 2 concept sketches of your artwork</li>
+                                <li>Base design sketched with dimensions</li>
+                                <li>Submitted before any machine work</li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="deliverable-card">
                         <div class="d-left">
-                            <div class="d-id">D_P3B</div>
-                            <div class="d-week">Week 2–3</div>
+                            <div class="d-id">P3.2</div>
+                            <div class="d-week">Week 2</div>
                             <div class="d-type">Digital Files</div>
                         </div>
                         <div>
-                            <div class="d-title">Fabrication Files &amp; Cut Preview</div>
-                            <p class="d-desc">Your complete set of machine-ready files, reviewed and ready to run. This deliverable is due before your first machine time.</p>
+                            <div class="d-title">Design File Approved</div>
+                            <p class="d-desc">Your machine-ready laser file, checked and approved before cutting.</p>
                             <ul class="d-items">
-                                <li>Final design file: F360 model with CAM toolpath (router/plasma) <em>or</em> SVG/DXF prepared in xTool Creative Space (laser)</li>
-                                <li>Screenshot: design preview showing cut/engrave paths</li>
-                                <li>Screenshot: mounting/stand design in F360 or as a separate sketch</li>
-                                <li>Material and stock dimensions documented</li>
-                                <li>LED strip placement plan — diagram showing where strips go relative to the sign</li>
-                                <li>Tinkercad Circuits screenshot — ATtiny85 + LED strip wired correctly (pins 1, 4, 5, 8; both resistors; both capacitors; 5V USB power)</li>
+                                <li>SVG/DXF prepared in xTool Creative Space: cut outline + engrave layer (mirrored if you engrave the back)</li>
+                                <li>Screenshot: preview showing cut and engrave paths, with power/speed settings</li>
+                                <li>Panel size and thickness documented</li>
+                                <li>Tinkercad Circuits screenshot: ATtiny85 + LED strip wired correctly (pins 1, 4, 5, 8; both resistors; both capacitors; 5V USB power)</li>
+                                <li>Teacher approval before cutting</li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="deliverable-card">
                         <div class="d-left">
-                            <div class="d-id">D_P3C</div>
-                            <div class="d-week">Week 4–5</div>
+                            <div class="d-id">P3.3</div>
+                            <div class="d-week">Week 4</div>
+                            <div class="d-type">Electronics</div>
+                        </div>
+                        <div>
+                            <div class="d-title">Wired LED Strip Demo</div>
+                            <p class="d-desc">Your soldered board lighting your strip with your requested pattern.</p>
+                            <ul class="d-items">
+                                <li>Pattern request: number of LEDs, pattern and color</li>
+                                <li>Board soldered: socket, both resistors, both capacitors, USB power, strip wires</li>
+                                <li>Demo: strip runs your pattern</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="deliverable-card">
+                        <div class="d-left">
+                            <div class="d-id">P3.4</div>
+                            <div class="d-week">Week 5</div>
                             <div class="d-type">Finished Product</div>
                         </div>
                         <div>
-                            <div class="d-title">Assembled &amp; Illuminated Sign</div>
-                            <p class="d-desc">Your finished, mounted, and lit sign — ready for the wall. Both a dark-room photo (lights on) and a daylight photo (lights off) required so the fabrication quality is visible.</p>
+                            <div class="d-title">Completed Sign + Verification</div>
+                            <p class="d-desc">Your finished, lit sign on its base, and a check of your optics prediction.</p>
                             <ul class="d-items">
-                                <li>Photo: sign fully lit in a darkened space — shows the LED effect</li>
-                                <li>Photo: sign in normal light — shows fabrication quality and mounting</li>
-                                <li>Photo: detail shot of the mounting / stand assembly</li>
-                                <li>Finished piece fits within the 12" × 12" × 6" size constraint</li>
-                                <li>Iteration log: at least one entry documenting a design or assembly change and its result</li>
+                                <li>Photo: sign lit in a dark room</li>
+                                <li>Photo: sign in normal light (shows the clear panel and the base)</li>
+                                <li>Brief section 8: prediction vs. result, explained with optics, plus one improvement</li>
+                                <li>Fits within the 12" × 12" × 6" size constraint</li>
+                                <li>Iteration log: at least one change and its result</li>
                             </ul>
                         </div>
                     </div>
@@ -1252,17 +1269,17 @@ void alternate() {
                     <div class="level-card level-c">
                         <div class="level-grade">C</div>
                         <div class="level-name">Level 1 — Complete</div>
-                        <p class="level-req">A finished, illuminated sign that fits the size constraint. Artwork is clearly readable, LEDs are functional, and a basic mounting method is included. All three deliverables submitted on time with an iteration log entry.</p>
+                        <p class="level-req">A finished, illuminated sign that fits the size constraint. Artwork is clearly readable, LEDs are functional, and a basic mounting method is included. All deliverables submitted on time with an iteration log entry.</p>
                     </div>
                     <div class="level-card level-b">
                         <div class="level-grade">B</div>
                         <div class="level-name">Level 2 — Refined</div>
-                        <p class="level-req">Complete Level 1, plus: design incorporates multiple elements or layers (e.g., silhouette + interior engraving, or sign + decorative frame). Lighting placement is intentional and enhances the design. Iteration log shows a meaningful change with before/after evidence.</p>
+                        <p class="level-req">Complete Level 1, plus: design uses more than one element (e.g., cut silhouette + interior engraving, or solid fill + outline). Lighting placement is intentional and enhances the design. Iteration log shows a meaningful change with before/after evidence.</p>
                     </div>
                     <div class="level-card level-a">
                         <div class="level-grade">A</div>
                         <div class="level-name">Level 3 — Exceptional</div>
-                        <p class="level-req">Complete Level 2, plus: the sign, electronics, and mounting form a cohesive, professional-quality piece. May include addressable LED color control, multi-material construction, or an original mounting system designed in F360. Documented with the rigor of a professional portfolio piece.</p>
+                        <p class="level-req">Complete Level 2, plus: the sign, electronics, and mounting form a cohesive, professional-quality piece. May include a custom pattern, a second panel with its own LEDs (with an air gap), or an original base designed in F360. Documented with the rigor of a professional portfolio piece.</p>
                     </div>
                 </div>
             </div>

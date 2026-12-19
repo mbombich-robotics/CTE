@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P3 Optics Lab: Snell's Law, Critical Angle and Ray Tracing</title>
+<link rel="stylesheet" href="optics.css">
+</head>
+<body>
+<div class="page">
+    <div class="crumbs"><a href="../p3-led-sign.html">P3 LED Sign</a> › Optics Lab</div>
+    <button class="print-btn" onclick="window.print()">Print</button>
+    <h1>Optics Lab: How an Edge-Lit Sign Works</h1>
+    <p class="subtitle">Snell's Law, critical angle and ray tracing in acrylic</p>
+
+    <p>Name: ______________________________ &nbsp; Hour: _____ &nbsp; Date: __________</p>
+
+    <div class="standard"><strong>Standard 1E3:</strong> Use the principles of ray optics to describe reflection and refraction of light.</div>
+
+    <p><strong>Your sign:</strong> LEDs shine into the <em>edge</em> of a clear acrylic panel. The clear parts stay dark. The engraved parts glow. By the end of this lab you can explain why, with math and ray diagrams.</p>
+
+    <!-- ===================== PART A ===================== -->
+    <h2>Part A: Refraction and Snell's Law</h2>
+    <p>Light bends when it crosses from one material into another. This is <strong>refraction</strong>. We measure every angle from the <strong>normal</strong>: an imaginary line at 90° to the surface.</p>
+    <ul>
+        <li><strong>Index of refraction (n)</strong> tells how much a material slows light. Air: n = 1.00. Acrylic (PMMA): n = 1.49.</li>
+        <li>Light going into a <em>higher</em> n bends <em>toward</em> the normal. Light going into a <em>lower</em> n bends <em>away</em> from it.</li>
+        <li><strong>Reflection:</strong> the angle of reflection equals the angle of incidence.</li>
+    </ul>
+    <div class="formula">n<sub>1</sub> sin θ<sub>1</sub> = n<sub>2</sub> sin θ<sub>2</sub></div>
+    <div class="example">
+        <strong>Worked example:</strong> Light in air hits acrylic at 30°. Find the angle inside.<br>
+        1.00 × sin 30° = 1.49 × sin θ<sub>2</sub><br>
+        sin θ<sub>2</sub> = 0.500 ÷ 1.49 = 0.336<br>
+        θ<sub>2</sub> = sin<sup>−1</sup>(0.336) = <strong>19.6°</strong> &nbsp;(bent toward the normal)
+    </div>
+    <p>Show your work. Round to one decimal place. Calculator in <strong>degree</strong> mode.</p>
+    <table>
+        <tr><th style="width:8%">#</th><th>Light goes…</th><th style="width:22%">θ<sub>1</sub></th><th style="width:40%">Work and answer θ<sub>2</sub></th></tr>
+        <tr><td>A1</td><td>air → acrylic</td><td>45°</td><td class="blank"></td></tr>
+        <tr><td>A2</td><td>air → acrylic</td><td>60°</td><td class="blank"></td></tr>
+        <tr><td>A3</td><td>acrylic → air</td><td>20°</td><td class="blank"></td></tr>
+        <tr><td>A4</td><td>acrylic → air</td><td>30°</td><td class="blank"></td></tr>
+    </table>
+    <p>A5. In A3 and A4, did the light bend toward or away from the normal? Why?</p>
+    <div class="answer-line"></div><div class="answer-line"></div>
+
+    <!-- ===================== PART B ===================== -->
+    <h2>Part B: The Critical Angle</h2>
+    <p>When light goes from acrylic into air, it bends away from the normal. At one angle, the light leaving bends all the way to 90°: it skims along the surface. That is the <strong>critical angle (θ<sub>c</sub>)</strong>.</p>
+    <p>If light inside hits the surface at <em>more</em> than θ<sub>c</sub>, none of it gets out. It all reflects back inside. This is <strong>Total Internal Reflection (TIR)</strong>.</p>
+    <div class="formula">n<sub>acrylic</sub> sin θ<sub>c</sub> = n<sub>air</sub> sin 90° &nbsp; → &nbsp; sin θ<sub>c</sub> = n<sub>air</sub> ÷ n<sub>acrylic</sub></div>
+    <p>B1. Calculate the critical angle of acrylic. Show your work.</p>
+    <div class="answer-line"></div><div class="answer-line"></div>
+    <p>θ<sub>c</sub> = ________ °</p>
+    <p>B2. Light inside acrylic hits the surface at each angle. Does it <strong>escape</strong> or get <strong>trapped (TIR)</strong>? If it escapes, find the angle in air.</p>
+    <table>
+        <tr><th style="width:8%">#</th><th style="width:22%">Angle inside</th><th>Escape or TIR?</th><th style="width:40%">Angle in air (if it escapes)</th></tr>
+        <tr><td>B2a</td><td>25°</td><td class="blank"></td><td></td></tr>
+        <tr><td>B2b</td><td>40°</td><td class="blank"></td><td></td></tr>
+        <tr><td>B2c</td><td>50°</td><td class="blank"></td><td></td></tr>
+        <tr><td>B2d</td><td>70°</td><td class="blank"></td><td></td></tr>
+    </table>
+
+    <!-- ===================== PART C ===================== -->
+    <h2>Part C: Why Light Stays Trapped in the Panel</h2>
+    <p>The LEDs shine into the polished bottom edge. Light bends toward the normal as it enters. Then it travels up the panel and hits the front and back faces.</p>
+    <figure>
+        <svg viewBox="0 0 680 200" role="img" aria-label="Side view of an edge-lit acrylic panel: a ray enters the left edge, refracts, then bounces between the front and back faces by total internal reflection.">
+            <text x="360" y="22" text-anchor="middle" font-size="13" fill="#5a6370">viewer side (front face) ↑</text>
+            <rect x="80" y="60" width="560" height="80" fill="#e3f0fb" stroke="#7aa7d8" stroke-width="2"/>
+            <text x="620" y="54" text-anchor="end" font-size="12" fill="#5a6370">front face (smooth)</text>
+            <text x="620" y="158" text-anchor="end" font-size="12" fill="#5a6370">back face (smooth)</text>
+            <rect x="26" y="128" width="26" height="22" rx="3" fill="#f59e0b"/>
+            <text x="39" y="168" text-anchor="middle" font-size="12" fill="#b45309">LED</text>
+            <line x1="62" y1="100" x2="130" y2="100" stroke="#9aa4b1" stroke-dasharray="4 3"/>
+            <polyline points="50,135.8 80,100 146.8,60 280.4,140 414,60 547.6,140 640,84.7" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <polygon points="640,84.7 628,86.5 633,95" fill="#dc2626"/>
+            <line x1="146.8" y1="60" x2="146.8" y2="110" stroke="#9aa4b1" stroke-dasharray="4 3"/>
+            <text x="152" y="104" font-size="12" fill="#1b1f24">59°</text>
+            <text x="88" y="120" font-size="12" fill="#1b1f24">31°</text>
+            <text x="300" y="186" font-size="13" fill="#1b1f24">Every bounce: 59° &gt; θ<tspan font-size="10" dy="3">c</tspan><tspan dy="-3">, so TIR. No light escapes the faces.</tspan></text>
+        </svg>
+        <figcaption>Side view, not to scale. Light enters at 50° from the edge's normal and bends to 31°. It meets the faces at 59°.</figcaption>
+    </figure>
+    <p>C1. Light enters the edge at each angle (from the edge's normal). Find the angle inside. The light then meets the front face at 90° minus that angle. Is that more or less than θ<sub>c</sub>?</p>
+    <table>
+        <tr><th>Angle entering edge</th><th>Angle inside (Snell's Law)</th><th>Angle at front face (90° − inside)</th><th>Trapped by TIR?</th></tr>
+        <tr><td>20°</td><td class="blank"></td><td></td><td></td></tr>
+        <tr><td>50°</td><td class="blank"></td><td></td><td></td></tr>
+        <tr><td>80°</td><td class="blank"></td><td></td><td></td></tr>
+        <tr><td>89.9° (largest possible)</td><td class="blank"></td><td></td><td></td></tr>
+    </table>
+    <p>C2. Look at your table. Can light that enters a polished edge ever escape through a smooth face? Explain using θ<sub>c</sub>.</p>
+    <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+
+    <!-- ===================== PART D ===================== -->
+    <h2 class="page-break">Part D: Engraving Breaks TIR</h2>
+    <p>Engraving makes the surface rough. A rough surface is thousands of tiny tilted walls. Each wall has its own normal. A ray that was trapped can now hit a wall at <em>less</em> than θ<sub>c</sub>, so it escapes. Rays escape in every direction, and some reach your eye. That is why the engraving glows.</p>
+    <figure>
+        <svg viewBox="0 0 680 210" role="img" aria-label="Side view of an engraved acrylic panel: the trapped ray hits a rough engraved patch on the front face and scatters out toward the viewer.">
+            <text x="360" y="18" text-anchor="middle" font-size="13" fill="#5a6370">viewer ↑</text>
+            <rect x="80" y="70" width="560" height="80" fill="#e3f0fb" stroke="#7aa7d8" stroke-width="2"/>
+            <polyline points="380,70 386,80 392,71 398,82 404,70 410,81 416,72 422,83 428,70 434,80 440,71 446,79 450,70" fill="#fff" stroke="#7aa7d8" stroke-width="1.5"/>
+            <text x="372" y="62" text-anchor="end" font-size="12" fill="#5a6370">engraved patch (rough) →</text>
+            <rect x="26" y="138" width="26" height="22" rx="3" fill="#f59e0b"/>
+            <text x="39" y="178" text-anchor="middle" font-size="12" fill="#b45309">LED</text>
+            <polyline points="50,145.8 80,110 146.8,70 280.4,150 412,72" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <g stroke="#dc2626" stroke-width="2">
+                <line x1="412" y1="72" x2="380" y2="32"/>
+                <line x1="412" y1="72" x2="404" y2="26"/>
+                <line x1="412" y1="72" x2="430" y2="27"/>
+                <line x1="412" y1="72" x2="456" y2="36"/>
+            </g>
+            <polyline points="412,72 545.6,150 640,94.7" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="470" y="44" font-size="12" fill="#1b1f24">light escapes and scatters</text>
+            <text x="500" y="186" font-size="12" fill="#5a6370">weaker ray continues</text>
+        </svg>
+        <figcaption>Side view, not to scale. The smooth faces trap the light. The engraved patch lets it out.</figcaption>
+    </figure>
+    <figure>
+        <svg viewBox="0 0 680 230" role="img" aria-label="Close-up of one tilted groove wall: the ray meets the wall at 20 degrees from the wall's normal and refracts out at 30.6 degrees.">
+            <polygon points="85.7,49.3 254.3,190.7 85.7,190.7" fill="#e3f0fb"/>
+            <line x1="85.7" y1="49.3" x2="254.3" y2="190.7" stroke="#1d6fd8" stroke-width="3"/>
+            <line x1="40" y1="120" x2="300" y2="120" stroke="#9aa4b1" stroke-dasharray="4 3"/>
+            <line x1="170" y1="20" x2="170" y2="210" stroke="#9aa4b1" stroke-dasharray="4 3"/>
+            <line x1="137.9" y1="158.3" x2="215" y2="66.4" stroke="#1d6fd8" stroke-dasharray="5 3"/>
+            <line x1="83.4" y1="170" x2="170" y2="120" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="170" y1="120" x2="273.8" y2="83.5" stroke="#dc2626" stroke-width="2.5"/>
+            <polygon points="273.8,83.5 261.4,84 264.6,92.6" fill="#dc2626"/>
+            <text x="200" y="210" font-size="12" fill="#1b1f24">acrylic</text>
+            <text x="304" y="124" font-size="12" fill="#5a6370">old flat face</text>
+            <text x="176" y="32" font-size="12" fill="#5a6370">old normal</text>
+            <text x="220" y="62" font-size="12" fill="#1d6fd8">new normal (groove wall)</text>
+            <text x="262" y="200" font-size="12" fill="#1d6fd8">groove wall tilted 40°</text>
+            <text x="380" y="70" font-size="13" fill="#1b1f24">Ray inside: 60° from the old normal.</text>
+            <text x="380" y="92" font-size="13" fill="#1b1f24">Flat face: 60° &gt; 42.2°, so TIR (trapped).</text>
+            <text x="380" y="126" font-size="13" fill="#1b1f24">Groove wall tilted 40°:</text>
+            <text x="380" y="148" font-size="13" fill="#1b1f24">new angle = 60° − 40° = 20°.</text>
+            <text x="380" y="170" font-size="13" fill="#1b1f24">20° &lt; 42.2°, so it escapes at 30.6°.</text>
+        </svg>
+        <figcaption>Close-up of one groove wall. Tilting the surface tilts the normal, so the angle changes.</figcaption>
+    </figure>
+    <p>D1. A ray inside the panel travels at 50° from the face's normal. It hits a groove wall tilted 30°. What is the new angle? Does it escape? If so, at what angle in air?</p>
+    <div class="answer-line"></div><div class="answer-line"></div>
+    <p>D2. Same ray (50°), but the groove wall is tilted only 5°. Does it escape? What does this tell you about shallow or very smooth engraving?</p>
+    <div class="answer-line"></div><div class="answer-line"></div>
+    <p>D3. <strong>Sketch</strong> a side view of a panel. Show one ray hitting a <strong>smooth</strong> face (TIR) and one ray hitting an <strong>engraved groove</strong> (escapes). Draw and label: the normal at each hit, the angle of incidence, θ<sub>c</sub>, the reflected ray and the escaping ray.</p>
+    <div class="sketch-box"><span>D3 sketch</span></div>
+
+    <!-- ===================== PART E ===================== -->
+    <h2 class="page-break">Part E: Measure It (D-Block Lab)</h2>
+    <div class="note"><strong>Laser safety:</strong> Class 2 laser pointer (under 1 mW) or ray box only. Keep the beam flat on the table. Never aim it at anyone's eyes or at shiny surfaces pointed at people.</div>
+    <p>Your group gets a half-circle (D-shaped) acrylic block. Light aimed at the <em>center</em> of the flat side always crosses the curved side straight on, so it bends only at the flat side.</p>
+    <ol>
+        <li>Trace the block on the protractor sheet. Mark the center of the flat side and draw its normal.</li>
+        <li><strong>Refraction:</strong> Shine the beam into the flat side, at the center mark, at 30°. Mark where it leaves the curved side. Measure the angle inside. Repeat at 45° and 60°.</li>
+        <li><strong>Critical angle:</strong> Now shine the beam into the <em>curved</em> side, aimed at the center mark. Slowly turn the block. Find the angle where the beam leaving the flat side disappears and all of it reflects. Measure that angle.</li>
+    </ol>
+    <table>
+        <tr><th>Angle in air (θ<sub>1</sub>)</th><th>Measured angle in acrylic (θ<sub>2</sub>)</th><th>Predicted θ<sub>2</sub> (Snell's Law)</th><th>n from your data = sin θ<sub>1</sub> ÷ sin θ<sub>2</sub></th></tr>
+        <tr><td>30°</td><td class="blank"></td><td></td><td></td></tr>
+        <tr><td>45°</td><td class="blank"></td><td></td><td></td></tr>
+        <tr><td>60°</td><td class="blank"></td><td></td><td></td></tr>
+    </table>
+    <p>E1. Measured critical angle: ________ ° &nbsp;&nbsp; Calculated (Part B): ________ °</p>
+    <p>E2. Percent error = |measured − calculated| ÷ calculated × 100 = ________ %</p>
+    <p>E3. Give one reason your measured value is not exactly the calculated value.</p>
+    <div class="answer-line"></div><div class="answer-line"></div>
+
+    <!-- ===================== PART F ===================== -->
+    <h2>Part F: Test Coupons</h2>
+    <p>Your group gets small acrylic test strips, lit from one edge with an LED strip. Rate the glow from 0 (dark) to 5 (very bright). Take a photo of each test for your brief.</p>
+    <table>
+        <tr><th>Test</th><th>Setup A</th><th>Glow (0–5)</th><th>Setup B</th><th>Glow (0–5)</th><th>Optics reason for the difference</th></tr>
+        <tr><td>Edge finish</td><td>Laser-cut (smooth) edge</td><td class="blank"></td><td>Sanded (rough) edge</td><td></td><td></td></tr>
+        <tr><td>Engraving depth</td><td>Light engrave</td><td class="blank"></td><td>Deep engrave</td><td></td><td></td></tr>
+        <tr><td>Engraving style</td><td>Solid fill</td><td class="blank"></td><td>Outline only</td><td></td><td></td></tr>
+        <tr><td>LED gap</td><td>LED touching edge</td><td class="blank"></td><td>LED 5 mm from edge</td><td></td><td></td></tr>
+        <tr><td>Distance</td><td>Engraving near LEDs</td><td class="blank"></td><td>Engraving far from LEDs</td><td></td><td></td></tr>
+        <tr><td>Clean face</td><td>Clean face</td><td class="blank"></td><td>Fingerprint on face</td><td></td><td></td></tr>
+    </table>
+    <p>F1. Which test surprised you most? Explain it with TIR or the surface normal.</p>
+    <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+</div>
+</body>
+</html>
