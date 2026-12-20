@@ -14,7 +14,7 @@ const URL_TRACK = _rawTrack;
 
 const CONFIG = {
     // App version - update when deploying changes
-    VERSION: 'v2.14.98',
+    VERSION: 'v2.14.99',
 
     // Backend URL - swapped at login via setBackendForCourse(); default is HS AE&R
     SHEETS_API_URL: 'https://script.google.com/macros/s/AKfycbyDV5If2s_zHp2louBI8pE2J3rnC46q7OXEUWkGKCVgLP05iWjNN0x-4UKGzuBBGRLw/exec',
@@ -1079,41 +1079,44 @@ const DELIVERABLES = [
             'Filament used: the actual grams for the finished piece'
         ]
     },
-    // ── DBL: Project 3 — LED Sign / Wall Art ─────────────────────────────
+    // ── DBL: Project 3 — Edge-Lit Acrylic LED Sign ───────────────────────
     {
         id: 491,
         shortLabel: 'P3.1',
-        title: 'P3.1 — Design Brief',
+        title: 'P3.1 — Design & Engineering Brief',
         unit: 'p3',
         week: 17,
         points: 20,
         phase: 'sign',
         tracks: ['dbl'],
-        description: 'Write a design brief for your LED sign or wall art project.',
+        description: 'Plan your edge-lit acrylic sign and explain every choice with ray optics (refraction, critical angle, total internal reflection) before any CNC work. Use the Design & Engineering Brief (sections 1–7) and your Optics Lab results.',
         requirements: [
-            'Project description: name sign, wall art, or logo — purpose and intended location',
-            'Substrate choice: plywood, acrylic, or steel — with reason',
-            'At least 2 measurable criteria (size, LED count, animation type)',
-            'At least 1 constraint (material available, time, or budget)',
-            'Concept sketch: labeled layout showing LED placement'
+            'Design statement: what the sign shows, who it is for, panel size and thickness, cast acrylic with its critical angle (about 42.2°)',
+            'Edge polishing: which edge is lit, how it will be finished, and why a smooth edge lets more light in, citing your edge-finish coupon',
+            'Engraving: bit (V-bit angle or ball end mill size) with the groove-wall tilt it makes, groove depth, lines vs. cleared areas, and front or back face (mirrored if back), each explained with surface normals and the critical angle',
+            'LED placement: which edge, number of LEDs, gap to the edge, and how hot spots are hidden, citing your coupon data',
+            'Contrast: two things that could make the clear areas glow (they break total internal reflection) and how you will prevent each',
+            'Ray diagram of your own sign with at least 3 labeled rays: trapped at a smooth face, escaping at a groove, reaching the far edge',
+            'Prediction: where the sign will be brightest and dimmest, and why',
+            'At least 2 concept sketches and a base sketch with dimensions'
         ]
     },
     {
         id: 492,
         shortLabel: 'P3.2',
-        title: 'P3.2 — Design File Approved',
+        title: 'P3.2 — CNC Toolpath Approved',
         unit: 'p3',
         week: 18,
         points: 20,
         phase: 'sign',
         tracks: ['dbl'],
-        description: 'Prepare and submit the xTool toolpath or CNC file for teacher approval before cutting.',
+        description: 'Prepare the Fusion 360 CAM toolpath for your acrylic panel and get teacher approval before cutting.',
         requirements: [
-            'Design finalized in F360 sketch or vector art software',
-            'xTool toolpath or CNC file prepared — correct material, power, and speed settings',
-            'Teacher approval signature before cutting begins',
-            'Material dimensions and quantity noted',
-            'Safety check: ventilation on, area clear, fire extinguisher accessible'
+            'Fusion 360 CAM setup: engrave toolpath (V-bit or ball end mill) and outline cut (end mill), mirrored if engraving the back face',
+            'Screenshot of the toolpath simulation, listing each bit, depth and feed rate',
+            'Panel size and thickness documented; design fits the 12" × 12" × 6" size limit with its base',
+            'Tinkercad Circuits screenshot: ATtiny85 + LED strip wired correctly (pins 1, 4, 5, 8; both resistors; both capacitors; 5V USB power)',
+            'Teacher approval before cutting; protective film stays on the acrylic while machining'
         ]
     },
     {
@@ -1125,31 +1128,32 @@ const DELIVERABLES = [
         points: 25,
         phase: 'sign',
         tracks: ['dbl'],
-        description: 'Wire the ATtiny85 and WS2812E LED strip, upload a custom animation, and demonstrate to Mr. Bombich.',
+        description: 'Request your LED pattern, test it in the Tinkercad simulation, and solder the ATtiny85 board that runs your strip. Mr. Bombich uploads your pattern to the chip.',
         requirements: [
-            'ATtiny85 + WS2812E wired: power, ground, and data line identified',
-            'FastLED sketch uploaded: custom animation (not just the starter example)',
-            'Demo to Mr. Bombich: LEDs light and animate on command',
-            'Code submitted: CRGB array, FastLED.show(), at least one custom color or pattern',
-            'Reflection: what does the FastLED library handle that you would otherwise have to write yourself?'
+            'Pattern request: number of LEDs, pattern number from the menu, color (two colors for pattern 8), and first-group size for patterns 4 and 8',
+            'Tinkercad simulation: your pattern running, with the ammeter reading (peak mA) and whether it stays under the 450 mA USB limit',
+            'Board soldered: DIP socket, 330 Ω and 10 kΩ resistors, 0.1 µF and 100 µF capacitors (stripe to GND), USB power and strip wires',
+            'Demo to Mr. Bombich: the strip runs your requested pattern',
+            'Reflection: how your measured current compares with your estimate, and why'
         ]
     },
     {
         id: 494,
         shortLabel: 'P3.4',
-        title: 'P3.4 — Completed Sign + Portfolio Photo',
+        title: 'P3.4 — Completed Sign + Verification',
         unit: 'p3',
         week: 21,
         points: 50,
         phase: 'sign',
         tracks: ['dbl'],
-        description: 'Mount LEDs to the finished substrate, finalize wiring, test, and photograph.',
+        description: 'Assemble your sign in its base, test it, photograph it, and check your optics prediction against the result (brief section 8).',
         requirements: [
-            'Substrate cut and finished: deburred, sanded, primed or painted',
-            'LEDs mounted and wired to substrate — connections secure and tidy',
-            'Full assembly test: LEDs animate correctly when powered',
-            'Portfolio photo: sign lit, clean shot showing the full design',
-            'Reflection: what would you change about your design or fabrication process?'
+            'Panel engraved and cut; lit edge sanded and polished',
+            'LEDs held against the panel edge in the base; board hidden; connections secure and tidy',
+            'Photo: sign lit in a dark room; photo: sign in normal light showing the clear panel and the base',
+            'Verification: compare your prediction with the photo, explain one match and one miss using optics',
+            'Improvement: one change to the edge, engraving or LEDs, with the optics reason',
+            'Iteration log: at least one change made after a test, and its result'
         ]
     },
     // ── DBL: Project 4 — Silicone Mold Making ────────────────────────────

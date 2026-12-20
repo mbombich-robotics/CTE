@@ -12,7 +12,7 @@
 |---|---------|--------|----------------|
 | P1 | 3D Printed Fidget Spinner | Individual | CAD, 3D printing, assembly |
 | P2 | Christmas Ornament / Gift (50 pts: P2.0–P2.4, 10 each) | Individual | 3D print assembly (≤ 100 g), 1–3 LEDs, LED circuits (Unit 7) |
-| P3 | Edge-Lit Acrylic LED Sign | Individual | Ray optics (Academic Foundations 1E3), xTool laser engraving, ATtiny85, soldering |
+| P3 | Edge-Lit Acrylic LED Sign | Individual | Ray optics (Academic Foundations 1E3), CNC router engraving (V-bit / ball end mill), ATtiny85, soldering |
 | P4 | Silicone Mold Making | Individual | CAD, Smooth-On pour, soap/wax casting |
 | P5 | Useless Box | Individual | Electronics, switch wiring, servo control, mechanism CAD |
 | P6 | Capstone | Individual or small group | Student-driven, integrated skills |
@@ -39,8 +39,8 @@
 | 16 | Dec 14–18 | 5 | 3 — Shop Safety | 🎤 P2.4 presentations fit in around lessons | **Mon:** L3.1 Shop Safety Fundamentals (lab rules, OSHA, LOTO, PPE, SDS). **Tue:** L3.2 Case Review: Matthew Henne. **Wed:** L3.3 CNC Safety & Awareness. **Thu:** L3.5 Drill Safety + drill press / CNC sign-offs. **Fri:** Unit 3 Quiz | **Safety Quiz** (Fri) · **D3.1 — Tool Cert Card** |
 | — | Dec 21–Jan 3 | — | — | 🌿 Winter Break | | |
 | 17 | Jan 4–8 | 5 | P3 — Edge-Lit Acrylic Sign | 🔬 Optics week (Standard 1E3) | **Mon:** hook (teacher dual-layer demo), pre-assessment sketch, reflection/refraction vocabulary. **Tue:** Snell's Law + critical angle of PMMA (≈ 42.2°), Lab A–B. **Wed:** edge-lit TIR proof + D-block lab (measure θc and n), Lab C, E. **Thu:** engraving breaks TIR (ray diagrams) + test coupons, Lab D, F. **Fri:** Optics Check; start the Design & Engineering Brief | **Optics Lab + Optics Check** (Fri; Optics Rubric rows 1–4) |
-| 18 | Jan 11–15 | 5 | P3 — Edge-Lit Acrylic Sign | ⚡ Jan 13 (20-min period) | Design & Engineering Brief sections 1–7 (edge finish, engraving depth/fill/side, LED placement, ray diagram, prediction); concept sketches; laser file (cut + engrave layers); teacher approval gate | **P3.1 — Design & Engineering Brief** · **P3.2 — Design File Approved** |
-| 19 | Jan 18–21 | 3 | P3 — Edge-Lit Acrylic Sign | 🔴 MLK Day Jan 18 · Records Day Jan 22 (no students) | Laser cut + engrave cast acrylic panels; finish the lit edge; design the base; submit LED pattern requests (LED count, pattern, color) | |
+| 18 | Jan 11–15 | 5 | P3 — Edge-Lit Acrylic Sign | ⚡ Jan 13 (20-min period) | Design & Engineering Brief sections 1–7 (edge finish, engraving depth/fill/side, LED placement, ray diagram, prediction); concept sketches; Fusion 360 CAM toolpath (engrave + outline cut); teacher approval gate | **P3.1 — Design & Engineering Brief** · **P3.2 — Design File Approved** |
+| 19 | Jan 18–21 | 3 | P3 — Edge-Lit Acrylic Sign | 🔴 MLK Day Jan 18 · Records Day Jan 22 (no students) | CNC engrave + cut cast acrylic panels; finish the lit edge; design the base; submit LED pattern requests (LED count, pattern, color) | |
 | 20 | Jan 25–29 | 5 | P3 — Edge-Lit Acrylic Sign | | ATtiny85 + WS2812E intro; build and solder the board; teacher uploads each student's pattern; print or cut the base | **P3.3 — Wired LED Strip Demo** |
 | 21 | Feb 1–5 | 5 | P3 — Edge-Lit Acrylic Sign | | Mount LEDs against the panel edge in the base; full assembly test; dark-room photo; brief section 8 (prediction vs. result) | **P3.4 — Completed Sign + Verification** (Optics Rubric rows 5–6) |
 | 22 | Feb 8–12 | 5 | P4 — Silicone Molds | | Project intro; Smooth-On Mold Star 15A overview (shore 15A, food-safe, 1:1 mix, 24-hr cure); design the positive in F360 — draft angles 2–3° required; partner design review checkpoint | **P4.1 — Design Brief + Partner Review** |
